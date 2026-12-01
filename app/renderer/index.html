@@ -37,7 +37,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .cap:hover{background:transparent;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .cap.x:hover{background:#c42b1c;color:#fff}
 .cap svg{width:12px;height:12px;stroke-width:1.3}
-.body{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:0}
+.body{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:0}
 nav{background:var(--nav);padding:8px 6px;display:flex;flex-direction:column;gap:2px}
 .nb{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border:0;background:none;border-radius:6px;cursor:pointer;position:relative;text-align:left}
 .nb:hover{background:transparent;background:color-mix(in srgb,var(--ink) 6%,transparent)}
@@ -954,6 +954,14 @@ i.tm.e{margin:0 0 0 6px;font-weight:600;opacity:.7}
 .lhead{padding:10px 18px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}.lhead b{color:var(--ink)}.lprog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.lprog i{display:block;height:100%;width:var(--w);background:var(--ok);transition:width .2s}
 .lbody{overflow:auto;max-height:min(60vh,520px);padding:6px 10px}.mob .lbody{max-height:none;flex:1}.lrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.lrow:last-child{border-bottom:0}.lrow .ln{flex:1;min-width:0;display:flex;flex-direction:column}.lrow .ln small{color:var(--mute);font-size:12.5px}.lrow .lq{font-weight:700;font-size:16px}.lck{width:26px;height:26px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff}.lck svg{width:16px;height:16px}.lrow.on .lck{background:var(--ok);border-color:var(--ok)}.lrow.on .ln b,.lrow.on .lq{color:var(--mute);text-decoration:line-through}.mob .lrow{padding:14px 6px}.mob .lck{width:32px;height:32px}
 .mob .htile.hnext{flex-wrap:wrap}.mob .htile.hnext>span:nth-child(2){flex:1;min-width:0}.mob .htile .hact{flex:1 1 100%}.mob .htile .hact .btn{width:100%;justify-content:center;height:46px;font-size:15px}div.htile.hclick{cursor:pointer}
+.setg{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;margin:26px 0 6px;padding-top:14px;border-top:1px solid var(--line)}.setg:first-child{margin-top:0;padding-top:0;border-top:0}.setg svg{width:20px;height:20px;color:var(--acc)}.setadv{margin:22px 0 6px;border-top:1px solid var(--line);padding-top:12px}.setadv>summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:16px;font-weight:600;color:var(--mute);list-style:none;padding:6px 0}.setadv>summary::-webkit-details-marker{display:none}.setadv>summary svg{width:18px;height:18px}.setadv[open]>summary{color:var(--ink)}
+.spill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}.spill i{width:9px;height:9px;border-radius:50%;background:#9ca3af;flex:none}.spill.st-ok{color:var(--ok)}.spill.st-ok i{background:var(--ok)}.spill.st-warn{color:#b45309;border-color:#f3c98b}.spill.st-warn i{background:#f59e0b}.spill.st-run i{background:var(--acc);animation:pls 1s infinite alternate}@keyframes pls{to{opacity:.3}}.mhead .spill{margin-left:auto}.mhh{position:relative}.mhh .spill{position:absolute;right:0;top:14px}
+.hero.three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}.mob .hero.three{grid-template-columns:1fr}.htile .bar{display:block}.qctop{margin-bottom:16px}
+.pc.hascat{border-top:4px solid var(--k)}.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k);margin-right:5px;vertical-align:1px}.cchips button.on .cdot{box-shadow:0 0 0 2px var(--card)}
+/* PC : un peu plus grand et aéré */
+html:not(.mob) nav .nb{height:46px;font-size:15px;gap:12px;padding:0 12px;white-space:nowrap}html:not(.mob) nav .nb svg{width:20px;height:20px}html:not(.mob) nav{gap:4px;padding:10px 8px}
+html:not(.mob) .dash .htile{padding:20px 22px}html:not(.mob) .dash .htile b{font-size:32px}html:not(.mob) .dash .htile b.hname{font-size:23px}html:not(.mob) .dash .htile small{font-size:13.5px}html:not(.mob) .dash .htile em{font-size:14px}html:not(.mob) .dash .hi{width:48px;height:48px}html:not(.mob) .dash .hi svg{width:24px;height:24px}
+html:not(.mob) .dash .dsh h2{font-size:18px}html:not(.mob) .dash .qctop .dsh h2{font-size:21px}html:not(.mob) .dash .qctop textarea{font-size:16px}html:not(.mob) .wkh b{font-size:14px}html:not(.mob) .wki b{font-size:14.5px}
 .qck.kit b{color:var(--acc)}.kr .kqb{font-size:20px;font-weight:600;flex:0 0 auto;width:36px;height:36px}.mob .kr .kqb{width:46px;height:46px;font-size:24px}.kr .q{text-align:center}.qck.kit b svg{width:13px;height:13px;vertical-align:-2px}
 .qcc.kit b{color:var(--acc)}.qcc.kit b svg{width:14px;height:14px;vertical-align:-2px}.edsug:empty{display:none}.edsug{margin-top:6px}
 .qcs{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding:12px;border-radius:10px;background:var(--card2)}
@@ -1573,15 +1581,16 @@ function dashNext(){const now=new Date(),hm=String(now.getHours()).padStart(2,'0
   const started=L.filter(x=>x.d===TODAY&&key(x)<=cur).pop(),next=L.find(x=>key(x)>cur);
   return started?{...started,now:true}:next||null}
 function wkList(d){const L=[];S.events.filter(ev=>counts(ev)&&retItems(ev)).forEach(ev=>{const r=rng(ev);if(r.s===d)L.push({ev,k:'out',t:ev.t0||''});if(ev.dm?r.ds===d:(r.e===d&&!ev.checked))L.push({ev,k:'in',t:ev.dm?(ev.dm.t0||''):(ev.t1||'')})});return L}
-function wkCount(k){let n=0;for(let i=0;i<5;i++)n+=wkList(add(TODAY,i)).filter(x=>x.k===k).length;return n}
-function weekHTML(){const days=[...Array(5)].map((_,i)=>add(TODAY,i)),M=U.wkm||'out';
+function wkCount(k){let n=0;for(let i=0;i<WKN();i++)n+=wkList(add(TODAY,i)).filter(x=>x.k===k).length;return n}
+const WKN=()=>!MOB&&window.innerWidth>=1500?7:5;
+function weekHTML(){const days=[...Array(WKN())].map((_,i)=>add(TODAY,i)),M=U.wkm||'out';
   const col=d=>{const L=wkList(d).filter(x=>x.k===M);
     L.sort((a,b)=>(a.t||'')<(b.t||'')?-1:(a.t||'')>(b.t||'')?1:a.k==='in'?-1:1);const j=diff(TODAY,d);
     return `<div class="wkd${j===0?' td':''}${L.length?'':' empty'}"><div class="wkh"><b>${j===0?'Aujourd\'hui':j===1?'Demain':fmt(d,{weekday:'long'})}</b><small>${fmt(d,{day:'numeric',month:'short'})}</small></div>
       ${L.map(({ev,k,t})=>`<button class="wki ${k==='out'?'wko':'wkr'}" data-act="openev" data-id="${ev.id}"><span>${ic(k==='out'?'ul':'back')}${k==='out'?'Montage':'Démontage'}${t?`<em class="wkt">${hh(t)}</em>`:''}</span><b>${esc(short(ev.title))}</b><small>${itemsTxt(ev)}</small></button>`).join('')}
       ${L.length?'':'<span class="h">Rien</span>'}</div>`};
   const pend=M==='in'?S.events.filter(e=>counts(e)&&dmTbd(e)).length:0;
-  return `${pend?`<button class="lnk" data-act="dmpend" style="display:block;margin:0 0 8px">${ic('alert')} ${pend} démontage${pend>1?'s':''} à planifier</button>`:''}<div class="wk">${days.map(col).join('')}</div>`}
+  return `${pend?`<button class="lnk" data-act="dmpend" style="display:block;margin:0 0 8px">${ic('alert')} ${pend} démontage${pend>1?'s':''} à planifier</button>`:''}<div class="wk"${MOB?'':` style="grid-template-columns:repeat(${days.length},minmax(0,1fr))"`}>${days.map(col).join('')}</div>`}
 // casse : le matériel cassé est retiré du stock et noté ici, pour pouvoir revenir en arrière
 function casseAdd(pr,q,note,src,evTitle){q=Math.max(0,Math.min(+q||0,pr.qty));if(!q)return 0;pr.qty-=q;S.casse=S.casse||[];S.casse.unshift({id:'c'+uid(),pid:pr.id,name:pr.name,q,date:TODAY,note:note||'',src:src||'stock',ev:evTitle||''});logP(pr,'casse',`${q} cassé${q>1?'s':''}, retiré${q>1?'s':''} du stock${note?' : '+note:''}${evTitle?' (retour de « '+evTitle+' »)':''}`);return q}
 function migrateCasse(){for(const p of S.products){const keep=[];for(const h of p.hs||[]){if(h.t==='cas'&&+h.q>0){if(casseAdd(p,+h.q,(h.note||'').replace(/^Casse · /,''),h.ret?'retour':'stock','')&&h.from)S.casse[0].date=h.from}else keep.push(h)}p.hs=keep}}
@@ -1617,16 +1626,17 @@ VIEWS.dash=()=>{
     fdm.length?`<button class="dalert warn" data-act="dmpend">${ic('alert')}<span><b>${fdm.length} chantier${fdm.length>1?'s':''} sans date de démontage</b><small>${fdm.slice(0,3).map(e=>esc(e.title)).join(', ')}${fdm.length>3?'…':''} · le matériel reste bloqué</small></span>${ic('r')}</button>`:''].filter(Boolean).join('');
   return `<div class="dash">
   ${al?`<div class="dalerts">${al}</div>`:''}
-  <div class="hero two">
+  ${sec('search','Dispo ?','Écris le matériel et choisis les dates : tu vois tout de suite si c\'est bon, puis tu crées le chantier',qcHTML(),{cls:'qc qcbig qctop'})}
+  <div class="hero three">
     ${(()=>{const it=dashNext();
       if(!it)return `<div class="htile"><span class="hi">${ic('truck')}</span><span><small>Prochain montage ou démontage</small><b class="hn">Aucun</b><em>Pas de chantier prévu avec du matériel.</em></span></div>`;
       const nx=it.ev,dd=diff(TODAY,it.d),when=(dd===0?'Aujourd\'hui':dd===1?'Demain':fmt(it.d,{weekday:'long',day:'numeric',month:'short'}))+(it.t?' à '+hh(it.t):''),pi=P(nx).items,np=Object.values(pi).reduce((n,q)=>n+q,0),nr=Object.keys(pi).length;
       return `<div class="htile hnext hclick" data-act="openev" data-id="${nx.id}" role="button" tabindex="0" title="Ouvrir ce chantier"><span class="hi">${ic(it.k==='mo'?'truck':'back')}</span><span><small>${it.now?'En ce moment':'Prochain'} : <span class="hk">${it.k==='mo'?'montage':'démontage'}</span> · <span class="hw">${when}</span></small><b class="hname">${esc(nx.title)}</b><em>${nr} produit${nr>1?'s':''} · ${np} pièce${np>1?'s':''}${nx.lieu?' · '+mapLnk(nx.lieu):''}</em></span><span class="hact"><button class="btn sm" data-act="loadlist" data-id="${nx.id}" data-m="${it.k==='mo'?'out':'back'}">${ic('check')}${it.k==='mo'?'Liste de chargement':'Liste du retour'}${(()=>{const o=nx[it.k==='mo'?'load':'backl']||{},n=Object.keys(pi).filter(id=>o[id]).length;return n?` <span class="h">${n}/${nr}</span>`:''})()}</button></span></div>`})()}
     ${(()=>{const lim=add(TODAY,30),sh=SH.filter(x=>x.from<=lim),evs=new Map();sh.forEach(x=>x.evs.forEach(e=>evs.set(e.id,e)));const n=evs.size,first=sh[0];
       return `<button class="htile${n?' bad':' good'}" data-act="dpanel" data-k="man"><span class="hi">${ic(n?'alert':'check')}</span><span><small>Manques à venir · 30 jours</small><b>${n?`${n} chantier${n>1?'s':''}`:'Aucun'}</b><em>${first?`Il manque ${first.miss} ${esc(first.p.name)} ${first.from===first.to?'le '+fmt(first.from,{day:'numeric',month:'short'}):'dès le '+fmt(first.from,{day:'numeric',month:'short'})}${sh.length>1?` · et ${sh.length-1} autre${sh.length>2?'s':''}`:''}`:'Tout le matériel est disponible.'}</em></span></button>`})()}
+    <button class="htile" data-act="view" data-v="stock"><span class="hi">${ic('box')}</span><span><small>Sorti aujourd'hui</small><b>${out} <i>/ ${tot} pièces</i></b><span class="bar"><i class="${pct>85?'ko':pct>60?'lo':'ok'}" style="width:${pct}%"></i></span><em>${act.length} chantier${act.length>1?'s':''} en cours · ${pct} % du stock</em></span></button>
   </div>
-  ${sec('search','Vérif rapide pour un devis','Écris le matériel, l\'appli vérifie le stock sur les dates choisies',qcHTML(),{cls:'qc qcbig'})}
-  ${sec('truck','À venir','5 prochains jours',weekHTML(),{link:`<button class="lnk" data-act="view" data-v="plan" style="margin-left:auto">Ouvrir le planning</button><div class="seg wks" role="tablist"><button class="${(U.wkm||'out')==='out'?'on':''}" data-act="wkm" data-v="out" role="tab">Montages <span class="wkn">${wkCount('out')}</span></button><button class="${U.wkm==='in'?'on':''}" data-act="wkm" data-v="in" role="tab">Démontages <span class="wkn">${wkCount('in')}</span></button></div>`})}
+  ${sec('truck','À venir',WKN()+' prochains jours',weekHTML(),{link:`<button class="lnk" data-act="view" data-v="plan" style="margin-left:auto">Ouvrir le planning</button><div class="seg wks" role="tablist"><button class="${(U.wkm||'out')==='out'?'on':''}" data-act="wkm" data-v="out" role="tab">Montages <span class="wkn">${wkCount('out')}</span></button><button class="${U.wkm==='in'?'on':''}" data-act="wkm" data-v="in" role="tab">Démontages <span class="wkn">${wkCount('in')}</span></button></div>`})}
   ${(()=>{const allEv=S.events.filter(ev=>rng(ev).e>=TODAY).sort((a,b)=>evKey(a)<evKey(b)?-1:1),hsN=S.products.reduce((n,p)=>n+(p.hs||[]).filter(h=>h.t!=='cas'&&(!h.from||h.from<=TODAY)&&(!h.until||h.until>=TODAY)).reduce((m,h)=>m+(+h.q||0),0),0);
     const lossN=(S.casse||[]).filter(c=>c.date>=add(TODAY,-30)&&byId(c.pid)).reduce((n,c)=>n+c.q,0)+S.events.filter(ev=>ev.checked&&ev.checked.date>=add(TODAY,-30)).reduce((n,ev)=>n+(ev.checked.losses||[]).filter(l=>l.fate==='perdu'&&!l.undone&&(!l.pid||byId(l.pid))).reduce((m,l)=>m+l.q,0),0);
     DPANELS={
@@ -1666,8 +1676,8 @@ function perBlock(p,I,cls){
 function pcard(p,I){
   const lo=Math.max(1,Math.round(p.qty*.2)),cls=I.a<0||I.a===0?'ko':I.a<=lo&&I.u>0?'lo':'ok',pct=p.qty?Math.max(0,Math.min(100,I.a/p.qty*100)):0;
   const whoT=I.who.map(ev=>`${short(ev.title)} ×${P(ev).items[p.id]}`).join(', ');
-  return `<div class="pc ${cls}" role="button" tabindex="0" data-act="openp" data-id="${p.id}">
-    <span class="pctop">${p.photo?`<span class="pcth ph"><img src="${p.photo}" alt=""></span>`:`<button class="pcth nop" data-act="qphoto" data-id="${p.id}" title="Ajouter une photo" aria-label="Ajouter une photo de ${esc(p.name)}">${ic('cam')}<small>Photo</small></button>`}<span class="pct"><b class="pcn">${esc(p.name)}</b><small>${p.ref?`Réf. ${esc(p.ref)} · `:''}${esc(p.cat||'Sans catégorie')}${p.unit?` · ${String(usz(p)).replace('.',',')} ${esc(unitLabel(p))}/pièce`:''}${I.a<0?` · <span class="pcbad2">Manque ${-I.a}</span>`:''}</small></span><button class="ib addto" data-act="addto" data-id="${p.id}" title="Ajouter à un chantier" aria-label="Ajouter ${esc(p.name)} à un chantier">${ic('plus')}</button></span>
+  return `<div class="pc ${cls}${p.cat?' hascat':''}" role="button" tabindex="0" data-act="openp" data-id="${p.id}" style="--k:${catCol(p.cat||'')}">
+    <span class="pctop">${p.photo?`<span class="pcth ph"><img src="${p.photo}" alt=""></span>`:`<button class="pcth nop" data-act="qphoto" data-id="${p.id}" title="Ajouter une photo" aria-label="Ajouter une photo de ${esc(p.name)}">${ic('cam')}<small>Photo</small></button>`}<span class="pct"><b class="pcn">${esc(p.name)}</b><small>${p.ref?`Réf. ${esc(p.ref)} · `:''}${p.cat?`<i class="cdot"></i>`:''}${esc(p.cat||'Sans catégorie')}${p.unit?` · ${String(usz(p)).replace('.',',')} ${esc(unitLabel(p))}/pièce`:''}${I.a<0?` · <span class="pcbad2">Manque ${-I.a}</span>`:''}</small></span><button class="ib addto" data-act="addto" data-id="${p.id}" title="Ajouter à un chantier" aria-label="Ajouter ${esc(p.name)} à un chantier">${ic('plus')}</button></span>
     <span class="pcb">
       ${U.mode==='periode'&&I.per.best!==undefined?perBlock(p,I,cls):`<span class="pcv"><b>${I.a}</b><span>/ ${p.qty} dispo</span></span>
       <span class="bar"><i class="${cls}" style="width:${pct}%"></i></span>`}
@@ -1688,7 +1698,7 @@ VIEWS.stock=()=>{
   const cats=[...new Set(S.products.map(p=>p.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
   const all=S.products.map(p=>({p,I:stockInfo(p)})),miss=all.filter(x=>x.I.a<0),out=all.reduce((n,x)=>n+x.I.u,0);
   return `<div class="tools"><label class="search">${ic('search')}<input id="q" data-in="q" placeholder="Rechercher un produit ou une référence" value="${esc(U.q)}" autocomplete="off"></label><select id="sort" data-in="sort" aria-label="Trier par">${[['az','Nom A → Z'],['za','Nom Z → A'],['dispo','Le moins dispo d\'abord'],['qty','Plus grand stock d\'abord']].map(([v,l])=>`<option value="${v}"${U.sort===v?' selected':''}>${l}</option>`).join('')}</select><span class="sp"></span><button class="btn" data-act="impopen">${ic('ul')}Importer</button><button class="btn pri" data-act="addp">${ic('plus')}Ajouter un produit</button></div>
-  ${cats.length?`<div class="cchips"><button class="${!U.cat?'on':''}" data-act="catf" data-v="">Tout <small>${S.products.length}</small></button>${cats.map(c=>`<button class="${U.cat===c?'on':''}" data-act="catf" data-v="${esc(c)}">${esc(c)} <small>${S.products.filter(p=>p.cat===c).length}</small></button>`).join('')}</div>`:''}
+  ${cats.length?`<div class="cchips"><button class="${!U.cat?'on':''}" data-act="catf" data-v="">Tout <small>${S.products.length}</small></button>${cats.map(c=>`<button class="${U.cat===c?'on':''}" data-act="catf" data-v="${esc(c)}" style="--k:${catCol(c)}"><i class="cdot"></i>${esc(c)} <small>${S.products.filter(p=>p.cat===c).length}</small></button>`).join('')}</div>`:''}
   <p class="note">${U.mode==='periode'?`Du <b>${fmt(U.a,{weekday:'long',day:'numeric',month:'long'})}</b> au <b>${fmt(U.b,{weekday:'long',day:'numeric',month:'long'})}</b> : en grand, ce que tu auras une fois les retours faits ; en dessous, le jour le plus juste`:`Le <b>${fmt(U.date,{weekday:'long',day:'numeric',month:'long'})}</b> : ${out} pièce${out>1?'s':''} sortie${out>1?'s':''}`}${miss.length?` · <b style="color:var(--red)">${miss.length} produit${miss.length>1?'s':''} en manque</b>`:' · aucun manque'}. <span class="h">Clique sur la date en haut pour choisir un jour ou une période.</span></p>
   <div id="plist">${plistHTML()}</div>`};
 function monthHTML(){
@@ -2222,7 +2232,7 @@ function qrSvg(txt){try{const q=qrcode(0,'M');q.addData(txt);q.make();const n=q.
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
   return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path d="${d}" fill="#000"/></svg>`}catch(e){return ''}}
 function printInv(mode){
-  const R2=invRows(),tq=R2.reduce((n,r)=>n+r.p.qty,0),th=R2.reduce((n,r)=>n+r.hs,0),co=(S.cfg.company||'').trim(),N=n=>n.toLocaleString('fr-FR');
+  const R2=invRows(),tq=R2.reduce((n,r)=>n+r.p.qty,0),th=R2.reduce((n,r)=>n+r.hs,0),co='',N=n=>n.toLocaleString('fr-FR');
   const sh=invSheetSave(R2),L=INVL,mm=v=>v+'mm',np=sh.pages.length;
   const F=d=>fmt(d,{day:'numeric',month:'short'}),hsShort=h=>`${h.q} HS${h.until?` jusqu'au ${F(h.until)}`:''}`;
   const col=(k,html,cls='')=>`<div class="c ${k} ${cls}" style="left:${mm(L.c[k][0])};width:${mm(L.c[k][1]-L.c[k][0])}">${html}</div>`;
@@ -2249,38 +2259,43 @@ function printInv(mode){
 }
 VIEWS.set=()=>{const cals=S.cfg.cals;
   return `<div class="setw">
+  <h2 class="setg">${ic('sync')}Synchro et Google</h2>
   <h3 class="seth">Base de données</h3>
   ${dbSetHTML()}
-  ${MOB?'':`<h3 class="seth">Aide</h3>`}
-  ${MOB?'':setRow('eye','Visite guidée','Fait le tour de l\'appli, page par page, avec une explication pour chaque partie.','<button class="btn sm pri" data-act="tour">Lancer la visite</button>')}
   <h3 class="seth">Google Agenda</h3>
   ${gSetHTML()}
   ${cals.length?`<h3 class="seth">Anciens liens iCal</h3><p class="note" style="margin:-4px 0 8px">Ces liens marchent encore, mais ne sont plus nécessaires : tu peux les retirer. Les chantiers qu'ils ont importés disparaîtront de l'appli.</p>${cals.map(c=>`<div class="setr"><span class="seti" style="color:${esc(c.color)}">${ic('cal')}</span><span class="sett"><b>${esc(c.name)}</b><small>${c.err?`<span style="color:var(--red)">Échec : ${esc(c.err)}</span>`:`${S.events.filter(e=>e.cal===c.id).length} événement(s)`}</small></span><span class="setc">${U.delcal===c.id?`<button class="btn sm" data-act="caldel-no">Annuler</button><button class="btn sm pri" data-act="caldel-yes" data-id="${c.id}">Retirer</button>`:`<button class="btn sm" data-act="caldel" data-id="${c.id}">Retirer</button>`}</span></div>`).join('')}`:''}
-  <h3 class="seth">Fonctions</h3>
 
-  <h3 class="seth">Apparence</h3>
-  ${setRow('home','Nom de l\'entreprise','Affiché dans la barre de titre',`<input class="in" id="s-co" data-cfg="company" value="${esc(S.cfg.company||'')}" placeholder="Ex : Location Martin" style="width:220px">`)}
+  <h2 class="setg">${ic('sun')}Affichage</h2>
   ${setRow('sun','Thème','',`<div class="seg">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([v,l])=>`<button class="${S.theme===v?'on':''}" data-act="theme" data-v="${v}">${l}</button>`).join('')}</div>`)}
+  ${setRow('eye','Taille de l\'affichage','Auto : grossit un peu sur un grand écran',`<div class="seg">${[['auto','Auto'],['s','Petit'],['n','Normal'],['l','Grand']].map(([v,l])=>`<button class="${((S.ui&&S.ui.zoom)||'auto')===v?'on':''}" data-act="zoom" data-v="${v}">${l}</button>`).join('')}</div>`)}
 
-  <h3 class="seth">Données</h3>
+  <h2 class="setg">${ic('box')}Mes données</h2>
   ${setRow('box','Mes données',`${S.products.length} produits · ${(S.packs||[]).length} kits · ${S.events.length} chantiers`,`<button class="btn sm" data-act="folder">Ouvrir le dossier</button>`)}
   ${setRow('ul','Importer un stock','Depuis un fichier Excel (.xlsx), CSV ou PDF : les colonnes sont reconnues automatiquement',`<button class="btn sm" data-act="impopen">Importer un fichier</button>`)}
   ${setRow('back','Sauvegarde','Une copie est faite automatiquement chaque jour (30 jours gardés)',`<button class="btn sm" data-act="export">Exporter</button><button class="btn sm" data-act="import">Importer</button>`)}
+  <details class="setadv"><summary>${ic('gear')}Avancé</summary>
+  ${MOB?'':setRow('eye','Visite guidée','Fait le tour de l\'appli, page par page, avec une explication pour chaque partie.','<button class="btn sm" data-act="tour">Lancer la visite</button>')}
   ${setRow('trash','Supprimer tout le stock',`${S.products.length} produit${S.products.length>1?'s':''} et ${(S.packs||[]).length} kit${(S.packs||[]).length>1?'s':''}. Les chantiers restent.`,`<button class="btn sm dan" data-act="wipe" data-v="stock"${S.products.length||(S.packs||[]).length?'':' disabled'}>Supprimer tout le stock</button>`)}
   ${setRow('trash','Supprimer tous les chantiers',`${S.events.length} chantier${S.events.length>1?'s':''}. Aussi supprimés de Google Agenda (« Chantiers StockInfos ») et des autres PC.`,`<button class="btn sm dan" data-act="wipe" data-v="ev"${S.events.length?'':' disabled'}>Supprimer tous les chantiers</button>`)}
+  </details>
   <div class="updrow"><span class="note">StockInfos ${API?'v'+esc(API.version):''}${MOB?' · moteur web Chrome '+((/Chrome\/(\d+)/.exec(navigator.userAgent)||[])[1]||'?'):''} · ${MOB||/app\.asar/.test(location.href)?updTxt():'version de test (Lancer.bat)'}</span>${API&&API.updateCheck?`<button class="btn sm" data-act="updcheck"${UPDS.state==='checking'||UPDS.state==='downloading'?' disabled':''}>${ic('sync')}Rechercher une mise à jour</button>`:''}${UPDS.state==='ready'?`<button class="btn sm pri" data-act="updgo">${MOB?'Installer la mise à jour':'Redémarrer et mettre à jour'}</button>`:''}</div>
   </div>`};
 
 if(S&&S.cfg&&(S.cfg.logo||S.cfg.site)){delete S.cfg.logo;delete S.cfg.site}
-function render(){setTimeout(()=>{tgScroll();if($("#qcsug")){qcSuggest();qcGrow()}},0);
+// taille de l'affichage : Auto (grossit sur grand écran) / Petit / Normal / Grand
+let ZF=1;function applyZoom(){const z=(S.ui&&S.ui.zoom)||'auto',w=window.innerWidth;let f=z==='s'?0.9:z==='n'?1:z==='l'?(MOB?1.1:1.15):(MOB?1:w>=1800?1.15:w>=1500?1.07:1);
+  if(f!==ZF||document.documentElement.style.zoom!==String(f)){ZF=f;document.documentElement.style.zoom=f===1?'':String(f)}}
+window.addEventListener('resize',()=>{const o=ZF;applyZoom();if(o!==ZF)render()});
+function render(){applyZoom();setTimeout(()=>{tgScroll();if($("#qcsug")){qcSuggest();qcGrow()}},0);
   if(!VIEWS[U.view])U.view=MOB?'home':'dash';if(!MOB&&['home','qc','avenir'].includes(U.view))U.view='dash';
   {const t=iso(new Date());if(t!==TODAY){if(U.date===TODAY)U.date=t;TODAY=t;PC.clear()}}
   SH=shortages();
   document.querySelector('.win').className='win'+(S.theme==='auto'?'':' t-'+S.theme);
   $('#nav').innerHTML=navHTML();
   API&&API.theme(isDark());
-  {const t=$('#tbname');if(t)t.innerHTML='<b>StockInfos</b>'+(S.cfg.company?' · '+esc(S.cfg.company):'');document.title='StockInfos'+(S.cfg.company?' – '+S.cfg.company:'')}
-  const sc=$('#main').scrollTop;$('#main').innerHTML=(MOB&&U.view!=='home'?`<div class="mhead"><button class="ib" data-act="view" data-v="home" aria-label="Accueil">${ic('l')}</button><b>${MTITLE[U.view]||''}</b></div>`:'')+(MOB&&U.view==='home'?'':topHTML())+VIEWS[U.view]();$('#main').scrollTop=sc;
+  {const t=$('#tbname');if(t)t.innerHTML='<b>StockInfos</b>';document.title='StockInfos'}
+  const sc=$('#main').scrollTop;$('#main').innerHTML=(MOB&&U.view!=='home'?`<div class="mhead"><button class="ib" data-act="view" data-v="home" aria-label="Tableau de bord">${ic('l')}</button><b>${MTITLE[U.view]||''}</b>${syncPill()}</div>`:'')+(MOB&&U.view==='home'?'':topHTML())+VIEWS[U.view]();$('#main').scrollTop=sc;
 }
 let UPDS={state:'idle'};
 function updTxt(){const v=UPDS.version;return {checking:'recherche…',downloading:`téléchargement de la version ${v}…`,ready:`version ${v} prête`,available:`version ${v} disponible sur GitHub`,none:'à jour',error:'mise à jour impossible : '+(UPDS.error||'')}[UPDS.state]||'mises à jour automatiques'}
@@ -2418,7 +2433,7 @@ function drawR(){
       ${rows?`<div class="rlist">${rows}</div>`:`<div class="empty">Aucun matériel pour ce chantier. <button class="btn sm" data-act="redit" data-id="${ev.id}" style="margin-left:8px">${ic('plus')}Ajouter du matériel</button></div>`}
       ${ev.desc&&ev.desc.trim()?`<details class="rdesc"><summary>Description${ev.src==='google'?' (de l\'agenda)':''}</summary><div class="quote">${esc(ev.desc)}</div></details>`:''}
     </div>
-    <div class="df">${items.length?`<span class="l" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-act="loadlist" data-id="${ev.id}" data-m="${r.e<=TODAY||(r.ds&&r.ds<=TODAY)?'back':'out'}" title="Liste à cocher">${ic('check')}${r.e<=TODAY||(r.ds&&r.ds<=TODAY)?'Liste du retour':'Liste de chargement'}</button>${MOB?'':`<button class="btn" data-act="pdfload" data-id="${ev.id}" title="Enregistrer la liste de chargement en PDF">${ic('dl')}PDF</button><button class="btn" data-act="printload" data-id="${ev.id}" title="Imprimer la liste de chargement">${ic('print')}Imprimer</button>`}</span>`:''}<button class="btn" data-act="close">Fermer</button><button class="btn pri" data-act="redit" data-id="${ev.id}">${ic('cal')}Modifier</button></div>
+    <div class="df">${items.length?`<span class="l" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-act="loadlist" data-id="${ev.id}" data-m="${r.e<=TODAY||(r.ds&&r.ds<=TODAY)?'back':'out'}" title="Liste à cocher">${ic('check')}${r.e<=TODAY||(r.ds&&r.ds<=TODAY)?'Liste du retour':'Liste de chargement'}</button>${MOB?'':`<button class="btn" data-act="pdfload" data-id="${ev.id}" title="Enregistrer la liste de chargement en PDF">${ic('dl')}PDF</button><button class="btn" data-act="printload" data-id="${ev.id}" title="Imprimer la liste de chargement">${ic('print')}Imprimer</button>`}</span>`:''}${ev.src!=='google'?`<button class="btn" data-act="edup" data-id="${ev.id}" title="Nouveau chantier avec le même nom, lieu et matériel">${ic('plus')}Dupliquer</button>`:''}<button class="btn" data-act="close">Fermer</button><button class="btn pri" data-act="redit" data-id="${ev.id}">${ic('cal')}Modifier</button></div>
   </div></div>`;
 }
 // ---- retours de matériel ----
@@ -2525,7 +2540,7 @@ function drawRet(){const ev=S.events.find(e=>e.id===MD.id);
     <div class="retsum">${retSumTxt()}</div></div>
     <div class="df"><button class="btn l" data-act="retall">Tout est revenu en bon état</button><button class="btn" data-act="retback" data-id="${ev.id}">Annuler</button><button class="btn pri" data-act="retok">Valider le retour</button></div>
   </div></div>`}
-function printLoad(id,mode){const ev=S.events.find(e=>e.id===id),r=rng(ev),p=P(ev),co=(S.cfg.company||'').trim();
+function printLoad(id,mode){const ev=S.events.find(e=>e.id===id),r=rng(ev),p=P(ev),co='';
   const items=Object.entries(p.items).map(([pid,q])=>({pr:byId(pid),q})).filter(x=>x.pr).sort((a,b)=>(a.pr.cat||'~').localeCompare(b.pr.cat||'~','fr')||a.pr.name.localeCompare(b.pr.name,'fr'));
   const cats=new Set(items.map(x=>x.pr.cat||'')).size>1;let cat=null,k=0,rows='';
   for(const x of items){if(cats&&(x.pr.cat||'')!==cat){cat=x.pr.cat||'';rows+=`<tr class="cat"><td colspan="6">${esc(cat||'Sans catégorie')}</td></tr>`}k++;
@@ -2884,8 +2899,8 @@ function closePal(){PAL.on=false;drawPal()}
 /* ---------- visite guidée ---------- */
 const TSTEPS=[
   {v:'dash',s:'.hero',t:'Le tableau de bord',x:'En haut, deux infos : le <b>prochain montage ou démontage</b> (clique sur son nom pour l\'ouvrir, ou sur « Liste de chargement » pour l\'imprimer) et les <b>manques à venir</b> sur 30 jours (clique pour voir ce qui manque et quand).'},
-  {v:'dash',s:'.qc',t:'Vérif rapide pour un devis',x:'Choisis les dates, puis écris le matériel, par exemple « 120 chaises, 2 barnums ». À droite, l\'appli dit tout de suite s\'il y en a assez. Un produit choisi dans les propositions devient un bloc : tu peux changer sa quantité ou le retirer avec la croix. « Créer un chantier avec ce matériel » reprend tout.'},
-  {v:'dash',s:'.dsec:has(.wks)',t:'À venir',x:'Les 5 prochains jours. Le bouton « Montages » montre les montages, « Démontages » les démontages. « Ouvrir le planning » mène au planning complet.'},
+  {v:'dash',s:'.qc',t:'Dispo ?',x:'Choisis les dates, puis écris le matériel, par exemple « 120 chaises, 2 barnums ». À droite, l\'appli dit tout de suite s\'il y en a assez. Un produit choisi dans les propositions devient un bloc : tu peux changer sa quantité ou le retirer avec la croix. « Créer un chantier avec ce matériel » reprend tout.'},
+  {v:'dash',s:'.dsec:has(.wks)',t:'À venir',x:'Les prochains jours. Le bouton « Montages » montre les montages, « Démontages » les démontages. « Ouvrir le planning » mène au planning complet.'},
   {v:'dash',s:'.dbar',t:'La barre du bas',x:'Un clic ouvre chaque liste : « Matériel le plus demandé », « À réparer » (clique sur une ligne quand c\'est réparé ou cassé) et « Casse et pertes » (l\'historique de ce qui a été retiré du stock, avec « Annuler » en cas d\'erreur). « Mots non reconnus » apparaît quand un chantier contient un mot que l\'appli ne comprend pas.'},
   {v:'stock',s:'.pgrid,.stbl,.plist',t:'Le stock',x:'Tout ton matériel, avec ce qui est dispo à la date choisie en haut. Clique sur un produit pour changer sa quantité, utiliser « Déclarer à réparer » ou « Déclarer cassé », et voir sur quels chantiers il est réservé. « Ajouter un produit » en crée un nouveau.'},
   {v:'stock',s:'[data-act=impopen]',t:'Importer',x:'Remplis ton stock d\'un coup depuis un fichier Excel, CSV ou PDF. L\'appli devine les colonnes, et tu vérifies avant de valider.'},
@@ -2939,10 +2954,10 @@ function dbApply(row){const {kind,id,data}=row,arr=kind==='product'?S.products:k
   if(row.deleted){if(i>=0)arr.splice(i,1);if(kind==='event'){S.cfg.gdel=[...(S.cfg.gdel||[]),id].slice(-2000)}return}
   const v={...data,id};if(kind==='event'){delete v.gb;delete v.gbd}if(i>=0)arr[i]=v;else arr.push(v)}
 async function dbStatus(){if(!API||!API.dbStatus)return null;try{DB.st=await API.dbStatus()}catch(e){DB.st=null}return DB.st}
-function dbSoon(ms){if(DB.applying||!(DB.st&&DB.st.connected))return;clearTimeout(DB.timer);DB.timer=setTimeout(()=>dbSync(false),ms??600)}
+function dbSoon(ms){if(DB.applying||!(DB.st&&DB.st.connected))return;DB.dirty=true;pillUp();clearTimeout(DB.timer);DB.timer=setTimeout(()=>dbSync(false),ms??600)}
 async function dbSync(manual,first){
   if(!API||!API.dbReq||!(DB.st&&DB.st.connected))return;
-  if(DB.busy){DB.again=true;return}DB.busy=true;DB.err=null;let pulled=0,pushed=0;
+  if(DB.busy){DB.again=true;return}DB.busy=true;DB.err=null;pillUp();let pulled=0,pushed=0;
   const req=async(method,path,body,prefer)=>{const r=await API.dbReq({method,path,body,prefer});if(r.status>=300)throw new Error((r.json&&(r.json.message||r.json.hint))||('erreur '+r.status));return r.json};
   try{
     S.dbm=S.dbm||{};
@@ -2970,18 +2985,23 @@ async function dbSync(manual,first){
     for(const k of Object.keys(S.dbm)){if(!cur.has(k)){const [kind,...rest]=k.split(':');up.push({kind,id:rest.join(':'),data:{},deleted:true,_k:k})}}
     for(let i=0;i<up.length;i+=200){const part=up.slice(i,i+200);await req('POST','si_items?on_conflict=kind,id',part.map(({_h,_k,...x})=>x),'resolution=merge-duplicates,return=minimal');
       part.forEach(x=>{if(x.deleted)delete S.dbm[x._k];else S.dbm[x._k]=x._h});pushed+=part.length}
-    DB.last=Date.now();
+    DB.last=Date.now();DB.dirty=false;
     if(pulled||pushed){DB.applying=true;save();DB.applying=false}
     // un chantier arrivé du téléphone part aussi sur Google Agenda (si ce PC est relié à Google)
     if(DB.evc){DB.evc=false;if(!gSrvOn()&&typeof gSoon==='function'&&API&&API.gApi&&GS.st&&GS.st.connected)gSoon(800)}
     if(pulled){const a=document.activeElement;if(!MD&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))render()}
     if(manual)toast(pulled||pushed?`Base de données : ${pushed} envoyé${pushed>1?'s':''}, ${pulled} reçu${pulled>1?'s':''}`:'Base de données : déjà à jour');
   }catch(e){DB.applying=false;DB.err=String(e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,'');if(manual)toast('Base de données : '+DB.err)}
-  DB.busy=false;{const n=document.querySelector('.dbs');if(n)n.outerHTML=dbNavHTML()}
+  DB.busy=false;{const n=document.querySelector('.dbs');if(n)n.outerHTML=dbNavHTML()}pillUp();
   if(U.view==='set'&&!MD){const a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))render()}
   if(DB.again){DB.again=false;dbSoon(200)}}
 setInterval(()=>{if(!document.hidden&&DB.st&&DB.st.connected&&!DB.busy)dbSync(false)},6000);
 window.addEventListener('focus',()=>{if(DB.st&&DB.st.connected&&Date.now()-DB.last>3000)dbSync(false)});
+// pastille de synchro (téléphone) : verte = à jour, orange = modifs pas encore envoyées / pas de réseau, grise = base pas reliée
+function syncPill(){if(!MOB)return '';const c=DB.st&&DB.st.connected;
+  const [k,t]=!c?['off','Base non reliée']:DB.err?['warn',DB.dirty?'Pas de réseau · modifs en attente':'Pas de réseau']:DB.busy?['run','Synchro…']:DB.dirty?['warn','Modifs en attente']:['ok','À jour'];
+  return `<button class="spill st-${k}" data-act="${c?'dbsyncnow':'view'}"${c?'':' data-v="set"'} title="Synchronisation avec la base"><i></i>${t}</button>`}
+function pillUp(){document.querySelectorAll('.spill').forEach(n=>{n.outerHTML=syncPill()})}
 function dbNavHTML(){if(!(DB.st&&DB.st.connected))return '<div class="dbs" style="display:none"></div>';
   return `<div class="dbs gs" title="Base de données"><i class="dot${DB.err?' err':''}"></i><span>${DB.err?'Base : synchro en échec':DB.busy?'Base : synchro…':'Base · synchro '+(DB.last?new Date(DB.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—')}</span></div>`}
 function dbSetHTML(){const st=DB.st;
@@ -3001,12 +3021,12 @@ async function dbAudit(){MD={k:'audit'};$('#modal').innerHTML=`<div class="ov"><
 function auDraw(){const l=$('#aul');if(!l)return;const q=norm(($('#auq')||{}).value||'');const L=(DB.audit||[]).filter(x=>!q||norm([x.label,x.device,AUK[x.kind],AUA[x.action]].join(' ')).includes(q));
   l.innerHTML=L.length?L.map(x=>{const d=new Date(x.at),dev=(()=>{try{return decodeURIComponent(x.device||'')}catch(e){return x.device||''}})();return `<div class="aur ${x.action}"><span class="aut">${d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}<b>${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</b></span><div><span class="aua">${AUA[x.action]||x.action}</span> <span class="auk">${AUK[x.kind]||x.kind}</span> <b>${esc(x.label||'')}</b><small>${[x.action==='modification'?auDiff(x.before,x.after):x.action==='ajout'&&x.kind==='product'?'Quantité : '+esc(String(x.after&&x.after.qty)):'',dev?esc(dev):''].filter(Boolean).join(' · ')}</small></div></div>`}).join(''):'<div class="empty">Aucun changement enregistré.</div>'}
 /* ---------- téléphone : accueil à gros boutons ---------- */
-const MTITLE0={stock:'Stock',qc:'Vérif rapide',minv:'Inventaire',avenir:'À venir',plan:'Planning',ret:'Retours',set:'Paramètres',packs:'Kits',dash:'Tableau de bord'};
+const MTITLE0={stock:'Stock',qc:'Dispo ?',minv:'Inventaire',avenir:'À venir',plan:'Planning',ret:'Retours',set:'Paramètres',packs:'Kits',dash:'Tableau de bord'};
 // accueil du téléphone : le tableau de bord, avec une rangée de raccourcis en haut
 const MTITLE=MTITLE0;
 VIEWS.home=()=>{const dr=S.cfg.minvDraft,rc=retToCheck().length;
   const Q=(act,v,icon,t,tone)=>`<button class="mq${tone?' '+tone:''}" data-act="${act}"${v?` data-v="${v}"`:''}>${ic(icon)}<span>${t}</span></button>`;
-  return `<div class="mhh"><b>Tableau de bord</b><small>${fmt(TODAY,{weekday:'long',day:'numeric',month:'long'})}${DB.st&&DB.st.connected?(DB.err?' · base hors ligne':' · base à jour'):' · base non reliée'}</small></div>
+  return `<div class="mhh"><b>Tableau de bord</b><small>${fmt(TODAY,{weekday:'long',day:'numeric',month:'long'})}</small>${syncPill()}</div>
   <div class="mqs" hidden>${Q('view','stock','box','Stock')}${Q('view','minv','check',dr?'Inventaire…':'Inventaire','acc')}${Q('addp','','plus','Ajouter')}${Q('view','plan','cal','Planning')}${Q('view','ret','back',rc?`Retours (${rc})`:'Retours',rc?'warn':'')}${Q('view','set','gear','Réglages')}</div>
   ${VIEWS.dash()}`};
 VIEWS.qc=()=>`<section class="card dsec qc qcbig"><div class="dsb" style="padding:12px">${qcHTML()}</div></section>`;
@@ -3088,7 +3108,7 @@ function invSummary(D){const L=D.list.map(pid=>{const p=byId(pid);if(!p)return n
     ${miss.length?`<p class="h">Non comptés (leur quantité ne change pas) : ${miss.slice(0,12).map(x=>esc(x.p.name)).join(', ')}${miss.length>12?'…':''}</p>`:''}
     <div class="mbtns col"><button class="btn pri big" data-act="minvok">${ic('check')}Valider l'inventaire</button><button class="btn" data-act="minvback">Revenir au comptage</button><button class="btn" data-act="minvcancel">Abandonner</button></div></div>`}
 function invRepHTML(){const L=S.invRep||[];return L.length?L.map(r=>`<div class="lrow2"><div><b>Inventaire du ${fmt(r.date,{day:'numeric',month:'long',year:'numeric'})}</b><small>${r.time||''}${r.device?' · '+esc(r.device):''} · ${r.lines.length} produits · ${r.lines.filter(l=>l.d).length} écart(s)${r.cat?' · '+esc(r.cat):''}</small></div><button class="btn sm" data-act="minvpdf" data-id="${r.id}">${ic('print')}PDF</button></div>`).join(''):'<div class="empty">Aucun inventaire fait au téléphone.</div>'}
-function invReportPrint(r,mode){const co=(S.cfg.company||'').trim();const tot=r.lines.reduce((a,l)=>{a.e+=l.e;a.c+=l.c??0;if(l.d)a.n++;return a},{e:0,c:0,n:0});
+function invReportPrint(r,mode){const co='';const tot=r.lines.reduce((a,l)=>{a.e+=l.e;a.c+=l.c??0;if(l.d)a.n++;return a},{e:0,c:0,n:0});
   $('#print').innerHTML=`<div class="ld ir"><div class="lhead"><div class="lco">${co?esc(co):'&nbsp;'}</div><div class="ldate">Fait le ${fmt(r.date,{day:'numeric',month:'long',year:'numeric'})} à ${r.time||''}${r.device?' · '+esc(r.device):''}</div></div>
     <div class="ltitle"><h1>Rapport d'inventaire</h1><h2>${r.cat?esc(r.cat):'Tout le stock'}</h2></div>
     <div class="linfo"><div><span>Produits</span><b>${r.lines.length}</b></div><div><span>Comptés</span><b>${r.lines.filter(l=>l.c!==null).length}</b></div><div><span>Écarts</span><b>${tot.n}</b></div></div>
@@ -3166,7 +3186,7 @@ document.addEventListener('touchmove',e=>{if(MV.on)e.preventDefault()},{passive:
 document.addEventListener('contextmenu',e=>{if(MV.on||MV.pend)e.preventDefault()});
 document.addEventListener('pointermove',e=>{if(!MV.on)return;const dx=e.clientX-MV.sx,dy=e.clientY-MV.sy;if(!MV.moved&&Math.hypot(dx,dy)<5)return;
   if(!MV.moved){MV.moved=true;MV.el.classList.add('mv');document.body.classList.add('mving')}
-  MV.dd=MV.rs?0:Math.round(dx/MV.cw);MV.dm=MV.timed?Math.round(dy/TGH*4)*15:0;
+  MV.dd=MV.rs?0:Math.round(dx/ZF/MV.cw);MV.dm=MV.timed?Math.round(dy/ZF/TGH*4)*15:0;
   if(MV.rs){MV.el.style.height=Math.max(18,parseFloat(MV.el.dataset.h0||(MV.el.dataset.h0=MV.el.offsetHeight))+MV.dm/60*TGH)+'px'}
   else MV.el.style.transform=`translate(${MV.dd*MV.cw}px,${MV.dm/60*TGH}px)`;
   const tt=MV.el.querySelector('.tt');if(tt){if(!MV.lab0)MV.lab0=tt.textContent;const g=mvGet();tt.textContent=g.t0?hh(g.t0)+(g.t1?' – '+hh(g.t1):''):MV.lab0}});
@@ -3184,7 +3204,7 @@ document.addEventListener('pointerup',()=>{clearTimeout(MV.timer);MV.pend=null;i
   ev.used=Date.now();save();render();gSoon();
   toast(`${MV.seg==='dm'?'Démontage':ev.dm?'Montage':'Chantier'} : ${fmt(g.s,{weekday:'short',day:'numeric',month:'short'})}${g.t0?' · '+hh(g.t0)+(g.t1?' – '+hh(g.t1):''):''}`,()=>{Object.keys(ev).forEach(k=>delete ev[k]);Object.assign(ev,prev);ev.used=Date.now();save();render();gSoon()})});
 document.addEventListener('click',e=>{if(MV.swallow){e.stopPropagation();e.preventDefault();MV.swallow=false}},true);
-document.addEventListener('mousedown',e=>{if(e.button!==0||MD||PAL.on)return;const t=e.target.closest('[data-dd]');if(!t||e.target.closest('.ev,.cev,.tge,.tgbar'))return;DRAG.on=true;DRAG.a=DRAG.b=t.dataset.dd;DRAG.moved=false;DRAG.cell=t.matches('.cbg,.tgab,.tgc');DRAG.t=null;if(t.classList.contains('tgc')){const m=Math.floor((e.clientY-t.getBoundingClientRect().top)/TGH*2)*30,f=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');DRAG.t=[f(Math.min(m,1410)),f(Math.min(m+120,1439))]}dragPaint();e.preventDefault()});
+document.addEventListener('mousedown',e=>{if(e.button!==0||MD||PAL.on)return;const t=e.target.closest('[data-dd]');if(!t||e.target.closest('.ev,.cev,.tge,.tgbar'))return;DRAG.on=true;DRAG.a=DRAG.b=t.dataset.dd;DRAG.moved=false;DRAG.cell=t.matches('.cbg,.tgab,.tgc');DRAG.t=null;if(t.classList.contains('tgc')){const m=Math.floor((e.clientY-t.getBoundingClientRect().top)/(TGH*ZF)*2)*30,f=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');DRAG.t=[f(Math.min(m,1410)),f(Math.min(m+120,1439))]}dragPaint();e.preventDefault()});
 document.addEventListener('mouseover',e=>{if(!DRAG.on)return;const t=e.target.closest('[data-dd]');if(t&&t.dataset.dd!==DRAG.b){DRAG.b=t.dataset.dd;DRAG.moved=DRAG.b!==DRAG.a;dragPaint()}});
 document.addEventListener('mouseup',()=>{if(!DRAG.on)return;DRAG.on=false;const x=DRAG.a<DRAG.b?DRAG.a:DRAG.b,y=DRAG.a<DRAG.b?DRAG.b:DRAG.a;dragPaint();if(DRAG.moved||DRAG.cell){DRAG.skip=true;setTimeout(()=>{DRAG.skip=false},0);openE(null,x,y,DRAG.moved?null:DRAG.t)}});
 
@@ -3411,6 +3431,12 @@ const A={
       if(lost>0){losses.push({pid:r.pid,name:pr.name,q:lost,fate:'perdu'});pr.qty=Math.max(0,pr.qty-lost);logP(pr,'perte',`${lost} perdu${lost>1?'s':''} au retour de « ${t} »${note?' : '+note:''}`)}
       if(note&&!r.cs&&!lost)logP(pr,'note',`Retour de « ${t} » : ${note}`)}
     },
+  // dupliquer : même nom, lieu, matériel et heures ; les dates sont à choisir (rien n'est réservé tant qu'on n'enregistre pas)
+  dbsyncnow:()=>{dbSync(true);pillUp()},
+  zoom:b=>{S.ui=S.ui||{};S.ui.zoom=b.dataset.v;save();render()},
+  edup:b=>{const o=S.events.find(e=>e.id===b.dataset.id);if(!o)return;closeM();openE(null);const d=MD.d;
+    Object.assign(d,{title:o.title||'',lieu:o.lieu||'',desc:o.desc||'',t0:o.t0||'',t1:o.t1||'',man:JSON.parse(JSON.stringify(o.man||{packs:{},items:{}})),ci:o.ci,dm:o.dm&&!dmTbd(o)?{tbd:1}:(o.dm?{tbd:1}:undefined)});if(!o.dm)delete d.dm;
+    U.edp=true;U.edm=d.start.slice(0,7);drawE();toast('Copie prête : choisis les dates puis Enregistrer')},
   loadlist:b=>{if(MD)closeM();openL(b.dataset.id,b.dataset.m)},
   ltog:b=>{const ev=S.events.find(e=>e.id===MD.id);if(!ev)return;const key=MD.mode==='back'?'backl':'load',o={...(ev[key]||{})};if(o[b.dataset.id])delete o[b.dataset.id];else o[b.dataset.id]=1;ev[key]=o;ev.used=Date.now();save();render();drawL()},
   lclear:()=>{const ev=S.events.find(e=>e.id===MD.id);if(!ev)return;delete ev[MD.mode==='back'?'backl':'load'];save();render();drawL()},
@@ -3506,8 +3532,8 @@ if(MOB)setTimeout(fabInit,0);
 if(!S.packs)S.packs=[];
 U.sort=S.ui.sort||'az';
 render();
-if(FIRST){MD={k:'w'};$('#modal').innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt" style="width:min(460px,100%)"><div class="dh"><h3 id="mt">Bienvenue dans StockInfos</h3></div><div class="wel"><div class="f" style="margin:0"><label for="w-co">Nom de ton entreprise</label><input class="in" id="w-co" placeholder="Ex : Location Martin" autocomplete="off"><span class="h">Il s'affichera en haut de l'app. Tu pourras le changer dans Paramètres.</span></div><p style="margin:8px 0 0">Comment veux-tu commencer ?</p><button class="btn" data-act="welcome" data-v="ex"><span><b>Avec des exemples</b><small>Du matériel, des kits et des chantiers fictifs pour tout essayer. Tu pourras les effacer dans Paramètres.</small></span></button><button class="btn" data-act="welcome" data-v="vide"><span><b>Avec un stock vide</b><small>Pour saisir directement ton vrai matériel et relier Google Agenda.</small></span></button></div></div></div>`}
-else{if(!S.cfg.coAsked){MD={k:'co'};$('#modal').innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt" style="width:min(420px,100%)"><div class="dh"><h3 id="mt">Nom de ton entreprise</h3></div><div class="wel"><p style="margin:0">L'app s'appelle maintenant <b>StockInfos</b>. Quel nom d'entreprise veux-tu afficher en haut ?</p><input class="in" id="w-co" value="${esc(S.cfg.company||'')}" placeholder="Ex : Location Martin" autocomplete="off"><span class="h">Tu pourras le changer dans Paramètres.</span></div><div class="df"><button class="btn" data-act="co-skip">Ne rien afficher</button><button class="btn pri" data-act="co-ok">Valider</button></div></div></div>`;setTimeout(()=>$('#w-co')?.focus(),50)}
+if(FIRST){S={...S,products:[],packs:[],events:[]};S.cfg.coAsked=true;save();render();if(!MOB)setTimeout(tourStart,400)}
+else{
   if(!S.cfg.tourDone&&!MD&&!MOB)setTimeout(()=>{if(!MD&&!TOUR.on)tourStart()},700);
   if(S.cfg.cals.length)syncNow(false);}
 // au démarrage, premier lancement compris : état de la base et de Google
