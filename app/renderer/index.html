@@ -1424,8 +1424,6 @@ function rng(ev){const p=P(ev);let s=p.dates?.start||ev.start,e=p.dates?.end||ev
 // morceaux affichés dans le planning et envoyés à Google : le montage, puis le démontage
 function segs(ev){const r=rng(ev);if(!ev.dm)return [{ev,r:{s:r.s,e:r.e},t0:ev.t0||'',t1:ev.t1||'',tag:''}];
   const L=[{ev,r:{s:r.ms,e:r.me},t0:ev.t0||'',t1:ev.t1||'',tag:'Montage'}];
-  // les jours entre les deux : le matériel est sur place (ligne fine dans le planning)
-  if(r.ds&&diff(r.me,r.ds)>1)L.push({ev,r:{s:add(r.me,1),e:add(r.ds,-1)},t0:'',t1:'',tag:'Sur place',gap:1});
   if(r.ds)L.push({ev,r:{s:r.ds,e:r.de},t0:ev.dm.t0||'',t1:ev.dm.t1||'',tag:'Démontage',dm:1});return L}
 // lieu → itinéraire Google Maps (s'ouvre dans le navigateur sur PC, dans Maps sur le téléphone)
 const mapURL=l=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(l);
