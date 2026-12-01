@@ -1641,7 +1641,7 @@ VIEWS.dash=()=>{
       loss:{t:'Casse et pertes',i:'alert',h:lossHTML()},
       invs:{t:'Rapports d\'inventaire',i:'print',h:invRepHTML()}};
     const B=(k,l,n,tone)=>`<button class="dbar-b${tone?' '+tone:''}" data-act="dpanel" data-k="${k}">${ic(DPANELS[k].i)}<span>${l}</span>${n!==''?`<b>${n}</b>`:''}</button>`;
-    return `<div class="dbar" role="navigation" aria-label="Autres informations">${unk.length?B('al','Mots non reconnus',unk.length,'warn'):''}${tc.length?B('ret','Retours à vérifier',tc.length,'warn'):''}${B('top','Matériel le plus demandé','')}${B('hs','À réparer',hsN,hsN?'warn':'')}${B('loss','Casse et pertes',lossN,lossN?'bad':'')}</div>`})()}
+    return `<div class="dbar" role="navigation" aria-label="Autres informations">${unk.length?B('al','Mots non reconnus',unk.length,'warn'):''}${B('top','Matériel le plus demandé','')}${B('hs','À réparer',hsN,hsN?'warn':'')}${B('loss','Casse et pertes',lossN,lossN?'bad':'')}</div>`})()}
   </div>`;
 };
 function stockInfo(p){
@@ -2886,7 +2886,7 @@ const TSTEPS=[
   {v:'dash',s:'.hero',t:'Le tableau de bord',x:'En haut, deux infos : le <b>prochain montage ou démontage</b> (clique sur son nom pour l\'ouvrir, ou sur « Liste de chargement » pour l\'imprimer) et les <b>manques à venir</b> sur 30 jours (clique pour voir ce qui manque et quand).'},
   {v:'dash',s:'.qc',t:'Vérif rapide pour un devis',x:'Choisis les dates, puis écris le matériel, par exemple « 120 chaises, 2 barnums ». À droite, l\'appli dit tout de suite s\'il y en a assez. Un produit choisi dans les propositions devient un bloc : tu peux changer sa quantité ou le retirer avec la croix. « Créer un chantier avec ce matériel » reprend tout.'},
   {v:'dash',s:'.dsec:has(.wks)',t:'À venir',x:'Les 5 prochains jours. Le bouton « Montages » montre les montages, « Démontages » les démontages. « Ouvrir le planning » mène au planning complet.'},
-  {v:'dash',s:'.dbar',t:'La barre du bas',x:'Un clic ouvre chaque liste : « Retours à vérifier », « Matériel le plus demandé », « À réparer » (clique sur une ligne quand c\'est réparé ou cassé) et « Casse et pertes » (l\'historique de ce qui a été retiré du stock, avec « Annuler » en cas d\'erreur). « Mots non reconnus » apparaît quand un chantier contient un mot que l\'appli ne comprend pas.'},
+  {v:'dash',s:'.dbar',t:'La barre du bas',x:'Un clic ouvre chaque liste : « Matériel le plus demandé », « À réparer » (clique sur une ligne quand c\'est réparé ou cassé) et « Casse et pertes » (l\'historique de ce qui a été retiré du stock, avec « Annuler » en cas d\'erreur). « Mots non reconnus » apparaît quand un chantier contient un mot que l\'appli ne comprend pas.'},
   {v:'stock',s:'.pgrid,.stbl,.plist',t:'Le stock',x:'Tout ton matériel, avec ce qui est dispo à la date choisie en haut. Clique sur un produit pour changer sa quantité, utiliser « Déclarer à réparer » ou « Déclarer cassé », et voir sur quels chantiers il est réservé. « Ajouter un produit » en crée un nouveau.'},
   {v:'stock',s:'[data-act=impopen]',t:'Importer',x:'Remplis ton stock d\'un coup depuis un fichier Excel, CSV ou PDF. L\'appli devine les colonnes, et tu vérifies avant de valider.'},
   {v:'minv',s:'.minv',t:'Inventaire',x:'Compte le stock produit par produit, à l\'écran ou sur le téléphone, ou utilise la « Feuille papier » à imprimer puis scanner. À la fin, l\'appli met les quantités à jour et garde un rapport PDF de chaque inventaire.'},
@@ -3006,7 +3006,7 @@ const MTITLE0={stock:'Stock',qc:'Vérif rapide',minv:'Inventaire',avenir:'À ven
 const MTITLE=MTITLE0;
 VIEWS.home=()=>{const dr=S.cfg.minvDraft,rc=retToCheck().length;
   const Q=(act,v,icon,t,tone)=>`<button class="mq${tone?' '+tone:''}" data-act="${act}"${v?` data-v="${v}"`:''}>${ic(icon)}<span>${t}</span></button>`;
-  return `<div class="mhh"><b>${esc(S.cfg.company||'StockInfos')}</b><small>${fmt(TODAY,{weekday:'long',day:'numeric',month:'long'})}${DB.st&&DB.st.connected?(DB.err?' · base hors ligne':' · base à jour'):' · base non reliée'}</small></div>
+  return `<div class="mhh"><b>Tableau de bord</b><small>${fmt(TODAY,{weekday:'long',day:'numeric',month:'long'})}${DB.st&&DB.st.connected?(DB.err?' · base hors ligne':' · base à jour'):' · base non reliée'}</small></div>
   <div class="mqs" hidden>${Q('view','stock','box','Stock')}${Q('view','minv','check',dr?'Inventaire…':'Inventaire','acc')}${Q('addp','','plus','Ajouter')}${Q('view','plan','cal','Planning')}${Q('view','ret','back',rc?`Retours (${rc})`:'Retours',rc?'warn':'')}${Q('view','set','gear','Réglages')}</div>
   ${VIEWS.dash()}`};
 VIEWS.qc=()=>`<section class="card dsec qc qcbig"><div class="dsb" style="padding:12px">${qcHTML()}</div></section>`;
@@ -3098,7 +3098,7 @@ function invReportPrint(r,mode){const co=(S.cfg.company||'').trim();const tot=r.
   outPrint(mode||'pdf',`Inventaire-${r.date}${r.cat?'-'+r.cat.replace(/[^\w\-]+/g,'_'):''}.pdf`)}
 /* ---------- téléphone : logo flottant déplaçable + menu en cercle ---------- */
 const FAB={x:null,y:null,open:false,drag:null};
-function fabItems(){const rc=retToCheck().length;return [['home','home','Accueil'],['stock','box','Stock'],['minv','check','Inventaire'],['packs','pack','Kits'],['+','plus','Ajouter'],['plan','cal','Planning'],['ret','back',rc?`Retours (${rc})`:'Retours'],['set','gear','Réglages']]}
+function fabItems(){const rc=retToCheck().length;return [['home','home','Tableau de bord'],['stock','box','Stock'],['minv','check','Inventaire'],['packs','pack','Kits'],['plan','cal','Planning'],['ret','back',rc?`Retours (${rc})`:'Retours'],['set','gear','Paramètres'],['+','plus','Ajouter un produit']]} // même ordre et mêmes noms que le menu du PC
 function fabInit(){if(!MOB||$('#fab'))return;
   try{const p=JSON.parse(localStorage.getItem('si-fab')||'null');if(p){FAB.x=p.x;FAB.y=p.y}}catch(e){}
   const f=document.createElement('button');f.id='fab';f.setAttribute('aria-label','Menu');f.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></svg>';
