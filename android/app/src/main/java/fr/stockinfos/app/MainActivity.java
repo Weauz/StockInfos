@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         web = new WebView(this);
+        web.setBackgroundColor(android.graphics.Color.TRANSPARENT); // pas de flash blanc avant le logo animé
         // La WebView ne tient pas compte de sa propre marge intérieure : on la met dans un cadre, et c'est le cadre
         // qui laisse la place à la barre d'état (en haut) et aux boutons ou à la barre de navigation (en bas).
         root = new android.widget.FrameLayout(this);
