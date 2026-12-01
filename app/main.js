@@ -85,6 +85,35 @@ function overlay(dark) {
   return { color: dark ? '#202021' : '#e6e8ec', symbolColor: dark ? '#f2f2f2' : '#1a1a1a', height: 32 };
 }
 
+// ---- écran de chargement : le logo qui se dessine, sur le fond d'écran (fenêtre transparente sans bord) ----
+let splash = null, splashAt = 0;
+function showSplash(text) {
+  try {
+    if (splash && !splash.isDestroyed()) { splash.loadFile(path.join(__dirname, 'renderer', 'splash.html'), { hash: text || '' }); return; }
+    splash = new BrowserWindow({
+      width: 320, height: 300, frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false,
+      resizable: false, minimizable: false, maximizable: false, fullscreenable: false, skipTaskbar: true, alwaysOnTop: true,
+      focusable: false, show: false, title: 'StockInfos', icon: path.join(__dirname, 'icon.png'),
+      webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
+    });
+    splash.setIgnoreMouseEvents(true);
+    splash.loadFile(path.join(__dirname, 'renderer', 'splash.html'), { hash: text || '' });
+    splash.once('ready-to-show', () => { if (splash && !splash.isDestroyed()) { splash.showInactive(); splashAt = Date.now(); } });
+    splash.on('closed', () => { splash = null; });
+    splashAt = Date.now();
+  } catch (e) { journal('écran de chargement impossible : ' + e); splash = null; }
+}
+function closeSplash() { if (splash && !splash.isDestroyed()) splash.destroy(); splash = null; }
+// texte du démarrage : « Mise à jour installée » juste après une mise à jour
+function startText() {
+  try {
+    const f = path.join(app.getPath('userData'), 'derniere-version.txt'), v = app.getVersion();
+    const old = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : '';
+    if (old !== v) fs.writeFileSync(f, v);
+    return old && old !== v ? `Mise à jour installée · version ${v}` : 'Démarrage…';
+  } catch (e) { return 'Démarrage…'; }
+}
+
 function createWindow() {
   win = new BrowserWindow({
     width: 1280,
@@ -114,8 +143,12 @@ function createWindow() {
     if (input.control && input.key.toLowerCase() === 'r') { win.webContents.reloadIgnoringCache(); e.preventDefault(); }
     if (input.key === 'F12') { win.webContents.toggleDevTools(); e.preventDefault(); }
   });
-  // Affiche la fenêtre dès qu'elle est prête, et au plus tard après 5 secondes
-  const showNow = () => { if (win && !win.isDestroyed() && !win.isVisible()) win.show(); };
+  // Affiche la fenêtre dès qu'elle est prête (le logo reste au moins 1,4 s), et au plus tard après 5 secondes
+  const showNow = () => {
+    if (!win || win.isDestroyed() || win.isVisible()) return;
+    const wait = splash ? Math.max(0, 1400 - (Date.now() - splashAt)) : 0;
+    setTimeout(() => { if (win && !win.isDestroyed() && !win.isVisible()) { win.show(); win.focus(); } closeSplash(); }, wait);
+  };
   win.once('ready-to-show', showNow);
   win.webContents.once('did-finish-load', showNow);
   setTimeout(showNow, 5000);
@@ -306,7 +339,10 @@ ipcMain.handle('update-install', () => {
     UPD.installing = true;
     try { app.relaunch({ execPath: UPD.file, args: ['/S', '/RELANCER'] }); journal('mise à jour lancée avec redémarrage'); }
     catch (e) { UPD.installing = false; journal('relance impossible : ' + e); if (!runInstaller(true)) return; }
-    setTimeout(() => app.quit(), 200);
+    // le logo s'affiche pendant qu'on ferme, puis l'installation se fait et l'app se rouvre avec le logo
+    showSplash('Installation de la mise à jour…');
+    if (win && !win.isDestroyed()) win.hide();
+    setTimeout(() => app.quit(), 1600);
   } else if (runInstaller(true)) setTimeout(() => app.quit(), 300);
 });
 ipcMain.on('update-state', e => { e.returnValue = { state: UPD.state, version: UPD.version, notes: UPD.notes, error: UPD.error }; });
@@ -492,6 +528,7 @@ app.whenReady().then(() => {
   journal(`démarrage v${app.getVersion()} · Electron ${process.versions.electron} · Windows ${require('os').release()}`);
   Menu.setApplicationMenu(null);
   dailyBackup();
+  showSplash(startText());
   createWindow();
   setTimeout(() => checkUpdate(false), 8000);
   setInterval(() => checkUpdate(false), 4 * 3600 * 1000);
