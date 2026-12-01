@@ -51,6 +51,7 @@ import java.util.regex.Pattern;
 
 /** StockInfos sur téléphone : l'interface de l'appli PC dans une WebView, branchée sur la même base de données. */
 public class MainActivity extends Activity {
+    private android.widget.FrameLayout root;
     private static final int REQ_FILE = 41, REQ_CAM_PERM = 42;
     private WebView web;
     private ValueCallback<Uri[]> fileCb;
@@ -70,17 +71,25 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         web = new WebView(this);
-        setContentView(web);
-        // Android 15 affiche l'appli sous la barre d'état : on garde une marge pour que rien ne passe dessous
-        web.setOnApplyWindowInsetsListener((v, insets) -> {
-            int top, bottom;
+        // La WebView ne tient pas compte de sa propre marge intérieure : on la met dans un cadre, et c'est le cadre
+        // qui laisse la place à la barre d'état (en haut) et aux boutons ou à la barre de navigation (en bas).
+        root = new android.widget.FrameLayout(this);
+        root.setBackgroundColor(0xFFEEF0F3);
+        root.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        setContentView(root);
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int l, t, r, bo;
             if (Build.VERSION.SDK_INT >= 30) {
-                android.graphics.Insets i = insets.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
-                top = i.top; bottom = i.bottom;
-            } else { top = insets.getSystemWindowInsetTop(); bottom = insets.getSystemWindowInsetBottom(); }
-            v.setPadding(0, top, 0, bottom);
-            return insets;
+                android.graphics.Insets i = insets.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout() | android.view.WindowInsets.Type.ime());
+                l = i.left; t = i.top; r = i.right; bo = i.bottom;
+            } else { l = insets.getSystemWindowInsetLeft(); t = insets.getSystemWindowInsetTop(); r = insets.getSystemWindowInsetRight(); bo = insets.getSystemWindowInsetBottom(); }
+            v.setPadding(l, t, r, bo);
+            return Build.VERSION.SDK_INT >= 30 ? android.view.WindowInsets.CONSUMED : insets.consumeSystemWindowInsets();
         });
+        // même affichage sur toutes les versions d'Android : l'appli occupe tout l'écran et le cadre ci-dessus garde les marges
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+        else getWindow().getDecorView().setSystemUiVisibility(android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE | android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        setBars(false);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -334,7 +343,29 @@ public class MainActivity extends Activity {
         return r;
     }
 
+    // fond derrière les barres du système + icônes claires ou foncées, selon le thème (clair / sombre) de l'appli
+    void setBars(boolean dark) {
+        int bg = dark ? 0xFF1B1B1C : 0xFFEEF0F3;
+        if (root != null) root.setBackgroundColor(bg);
+        android.view.Window w = getWindow();
+        if (Build.VERSION.SDK_INT < 35) { w.setStatusBarColor(0); w.setNavigationBarColor(0); }
+        if (Build.VERSION.SDK_INT >= 29) { w.setNavigationBarContrastEnforced(false); w.setStatusBarContrastEnforced(false); }
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowInsetsController c = w.getInsetsController();
+            if (c != null) {
+                int f = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                c.setSystemBarsAppearance(dark ? 0 : f, f);
+            }
+        } else {
+            int f = w.getDecorView().getSystemUiVisibility();
+            f = dark ? (f & ~android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) : (f | android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+            if (Build.VERSION.SDK_INT >= 26) f = dark ? (f & ~android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR) : (f | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+            w.getDecorView().setSystemUiVisibility(f);
+        }
+    }
+
     class Bridge {
+        @JavascriptInterface public void theme(boolean dark) { ui.post(() -> setBars(dark)); }
         @JavascriptInterface public String updState() { return upd.toString(); }
         @JavascriptInterface public void updCheck() { ui.post(() -> checkUpdate(true)); }
         @JavascriptInterface public void updInstall() { ui.post(MainActivity.this::installUpdate); }

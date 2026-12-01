@@ -10,7 +10,7 @@
     save:function(d){return B.save(JSON.stringify(d))?true:'enregistrement impossible'},
     backupNow:function(){return B.backup()},
     fetchICS:function(){return Promise.resolve('')},
-    theme:function(){},
+    theme:function(d){try{B.theme(!!d)}catch(e){}},
     updateState:function(){try{return JSON.parse(B.updState())}catch(e){return{state:'idle'}}},
     onUpdate:function(cb){window.__abUpd=cb},
     updateCheck:function(){B.updCheck();return Promise.resolve(true)},
