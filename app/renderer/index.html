@@ -1781,7 +1781,7 @@ function timeGrid(days){
 function tgFollow(el){const st=el.scrollTop;el.querySelectorAll('.tge').forEach(b=>{const t=b.querySelector('.tgt');if(!t)return;const top=parseFloat(b.style.top),room=b.clientHeight-t.offsetHeight-6;t.style.transform=st>top&&room>0?`translateY(${Math.min(st-top,room)}px)`:''})}
 // la grille horaire prend toute la hauteur de la fenêtre (moins la petite note dessous)
 function tgFit(){const el=document.getElementById('tgb');if(!el)return;
-  const h=Math.max(320,Math.min(24*TGH,window.innerHeight-el.getBoundingClientRect().top-56));el.style.height=h+'px'}
+  const h=Math.max(320,Math.min(24*TGH,(window.innerHeight-el.getBoundingClientRect().top-56)/ZF));el.style.height=h+'px'}
 window.addEventListener('resize',()=>{clearTimeout(window.__tgf);window.__tgf=setTimeout(tgFit,80)});
 function tgScroll(){tgFit();const el=document.getElementById('tgb');if(!el||el.dataset.done)return;el.dataset.done=1;el.addEventListener('scroll',()=>tgFollow(el),{passive:true});
   const mins=[...el.querySelectorAll('.tge')].map(e=>parseFloat(e.style.top)).filter(t=>t>0);const first=mins.length?Math.min(...mins):7*TGH;el.scrollTop=Math.max(0,Math.min(first,7*TGH)-TGH*.5);tgFollow(el)}
@@ -2306,7 +2306,7 @@ VIEWS.set=()=>{const cals=S.cfg.cals;
 if(S&&S.cfg&&(S.cfg.logo||S.cfg.site)){delete S.cfg.logo;delete S.cfg.site}
 // taille de l'affichage : Auto (grossit sur grand écran) / Petit / Normal / Grand
 let ZF=1;function applyZoom(){const z=(S.ui&&S.ui.zoom)||'auto',w=window.innerWidth;let f=z==='s'?0.9:z==='n'?1:z==='l'?(MOB?1.1:1.15):(MOB?1:w>=1800?1.15:w>=1500?1.07:1);
-  if(f!==ZF||document.documentElement.style.zoom!==String(f)){ZF=f;document.documentElement.style.zoom=f===1?'':String(f)}}
+  if(f!==ZF||document.documentElement.style.zoom!==String(f)){ZF=f;document.documentElement.style.zoom=f===1?'':String(f);if(MOB)setTimeout(()=>{if(typeof fabPlace==='function')fabPlace()},0)}}
 window.addEventListener('resize',()=>{const o=ZF;applyZoom();if(o!==ZF)render()});
 function render(){applyZoom();setTimeout(()=>{tgScroll();if($("#qcsug")){qcSuggest();qcGrow()}},0);
   if(!VIEWS[U.view])U.view=MOB?'home':'dash';if(!MOB&&['home','qc','avenir'].includes(U.view))U.view='dash';
@@ -3143,10 +3143,10 @@ function fabInit(){if(!MOB||$('#fab'))return;
   const f=document.createElement('button');f.id='fab';f.setAttribute('aria-label','Menu');f.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></svg>';
   document.body.appendChild(f);const m=document.createElement('div');m.id='fabm';m.hidden=true;document.body.appendChild(m);fabPlace();
   f.addEventListener('pointerdown',e=>{f.setPointerCapture(e.pointerId);FAB.drag={sx:e.clientX,sy:e.clientY,ox:f.offsetLeft,oy:f.offsetTop,moved:false};f.classList.add('on')});
-  f.addEventListener('pointermove',e=>{const d=FAB.drag;if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(!d.moved&&Math.hypot(dx,dy)<8)return;d.moved=true;if(FAB.open)fabClose();
-    f.style.transition='none';f.style.left=Math.min(innerWidth-f.offsetWidth,Math.max(0,d.ox+dx))+'px';f.style.top=Math.min(innerHeight-f.offsetHeight,Math.max(0,d.oy+dy))+'px'});
+  f.addEventListener('pointermove',e=>{const d=FAB.drag;if(!d)return;const dx=(e.clientX-d.sx)/ZF,dy=(e.clientY-d.sy)/ZF;if(!d.moved&&Math.hypot(dx,dy)<8)return;d.moved=true;if(FAB.open)fabClose();
+    f.style.transition='none';f.style.left=Math.min((innerWidth/ZF)-f.offsetWidth,Math.max(0,d.ox+dx))+'px';f.style.top=Math.min((innerHeight/ZF)-f.offsetHeight,Math.max(0,d.oy+dy))+'px'});
   f.addEventListener('pointerup',()=>{const d=FAB.drag;FAB.drag=null;f.classList.remove('on');if(!d)return;
-    if(d.moved){const W=innerWidth,H=innerHeight,s=f.offsetWidth,cx=f.offsetLeft+s/2;FAB.x=cx<W/2?0:1;FAB.y=Math.min(1,Math.max(0,f.offsetTop/(H-s)));try{localStorage.setItem('si-fab',JSON.stringify({x:FAB.x,y:FAB.y}))}catch(e){}f.style.transition='';fabPlace()}
+    if(d.moved){const W=(innerWidth/ZF),H=(innerHeight/ZF),s=f.offsetWidth,cx=f.offsetLeft+s/2;FAB.x=cx<W/2?0:1;FAB.y=Math.min(1,Math.max(0,f.offsetTop/(H-s)));try{localStorage.setItem('si-fab',JSON.stringify({x:FAB.x,y:FAB.y}))}catch(e){}f.style.transition='';fabPlace()}
     else FAB.open?fabClose():fabOpen()});
   m.addEventListener('pointerdown',e=>{if(!FAB.g||!FAB.g.wheel)return;FAB.spin={y:e.clientY,r:FAB.rot,moved:false}});
   m.addEventListener('pointermove',e=>{const d=FAB.spin;if(!d)return;const dy=e.clientY-d.y;if(!d.moved&&Math.abs(dy)<8)return;
@@ -3156,12 +3156,12 @@ function fabInit(){if(!MOB||$('#fab'))return;
   m.addEventListener('pointerup',spinEnd);m.addEventListener('pointercancel',spinEnd);
   m.addEventListener('click',e=>{if(FAB.justSpun)return;const b=e.target.closest('[data-fv]');fabClose();if(!b)return;const v=b.dataset.fv;if(v==='+')A.addp();else setView(v)});
   window.addEventListener('resize',fabPlace)}
-function fabPlace(){const f=$('#fab');if(!f)return;const s=f.offsetWidth||56,W=innerWidth,H=innerHeight,x=FAB.x??1,y=FAB.y??0.82;
+function fabPlace(){const f=$('#fab');if(!f)return;const s=f.offsetWidth||56,W=(innerWidth/ZF),H=(innerHeight/ZF),x=FAB.x??1,y=FAB.y??0.82;
   f.style.left=(x?W-s-8:8)+'px';f.style.top=Math.round(Math.min(H-s-8,Math.max(8,y*(H-s))))+'px'}
 // menu du logo : une molette. 4 boutons visibles sur l'arc, les suivants dépassent en transparence aux deux bouts ;
 // on glisse le doigt vers le haut ou le bas pour la faire tourner (elle boucle), et elle se cale en relâchant.
 const FABW=4;
-function fabGeo(){const f=$('#fab'),s=f.offsetWidth,cx=f.offsetLeft+s/2,right=cx>innerWidth/2,n=fabItems().length,H=innerHeight,W=innerWidth;
+function fabGeo(){const f=$('#fab'),s=f.offsetWidth,cx=f.offsetLeft+s/2,right=cx>(innerWidth/ZF)/2,n=fabItems().length,H=(innerHeight/ZF),W=(innerWidth/ZF);
   const vis=Math.min(n,FABW),span=n>vis?120:150,step=span/Math.max(1,vis-1),st=step*Math.PI/180;
   const R=Math.min(Math.max(150,(72+8)/(2*Math.sin(st/2))),W-60,(H-100)/2),cy=Math.min(H-R-44,Math.max(R+44,f.offsetTop+s/2));
   const bs=Math.max(56,Math.min(72,Math.floor(2*R*Math.sin(st/2))-8));
