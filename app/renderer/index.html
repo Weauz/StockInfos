@@ -1244,6 +1244,243 @@ body:has(#modal .ov) #fab,body:has(#modal .ov) #fabm{display:none!important}
 .msum{display:flex;gap:8px}.msum span{flex:1;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:center;font-size:13px}.msum b{display:block;font-size:24px}.msum .bad b{color:var(--red)}
 .mdl{border:1px solid var(--line);border-radius:12px;background:var(--card)}.mdr{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}.mdr:last-child{border-bottom:0}.mdr b{flex:1}.mdr span{color:var(--mute);font-size:13px}.mdr em{font-style:normal;font-weight:700;min-width:40px;text-align:right}.mdr .neg{color:var(--red)}.mdr .pos{color:var(--ok)}
 @media print{#print .irnote{font-size:9pt;color:#444;margin-top:8px}}
+
+/* widgets du tableau de bord (PC) */
+.wdash{display:block;position:relative;--wgap:16px;--wrow:16px}
+.wgperso{position:absolute;right:0;top:-58px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.wgperso:hover,.wgperso:focus-visible{background:var(--card);border-color:var(--line);color:var(--ink)}
+.wgperso .i{width:16px;height:16px}
+.wgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:var(--wrow);gap:var(--wgap);position:relative}
+.wg{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;container-type:inline-size;border-radius:18px}
+.wg>*:first-child{flex:1 1 auto;min-height:0;margin:0!important;border-radius:18px}
+.wg>.dsec{display:flex;flex-direction:column;overflow:hidden}
+.wg>.dsec>.dsb{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin}
+.wg>.htile{height:100%;box-sizing:border-box;overflow:hidden}
+.wg>.dalerts{overflow:auto;align-content:flex-start}
+.wg>.dbar{overflow:auto;align-content:center}
+.wgok{display:flex;align-items:center;gap:10px;padding:12px 16px;color:var(--mute)}
+.wgok .i{color:var(--ok)}
+.wgtabs{flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none}
+.wgtab{flex:none}
+.wgtabs>.wgtab:first-child{margin-left:-4px}
+.wgtab{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;font-size:14px;padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.wgtab:hover{color:var(--ink);background:var(--card2)}
+.wgtab .i{width:16px;height:16px}
+.wgtab.on{background:var(--accbg);color:var(--acc)}
+.wgpb>.htile,.wgpb>.wgok,.wgpb .wgsc>.dbar{box-shadow:none!important;border:0!important;background:none!important}
+/* mêmes titres pour tous les cadres */
+html:not(.mob) .dash.wdash .wg .dsh h2{font-size:17px}
+.wdash .wg .dsh h2 small{font-size:12.5px}
+/* mode personnaliser : grille de points, cadres attrapables entiers */
+.wdash.editing{padding-bottom:90px}
+.wgrid.edit::before{content:"";position:absolute;inset:-8px;border-radius:22px;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--mute) 45%,transparent) 1.2px,transparent 1.6px);
+  background-size:calc((100% - 16px + var(--wgap)) / 12) calc(var(--wrow) + var(--wgap));background-position:8px 8px;opacity:.55}
+.wgrid.edit .wg{z-index:1;transition:box-shadow .2s,scale .2s}
+.wgrid.edit .wg>*:first-child{pointer-events:none;user-select:none;filter:saturate(.85)}
+.wgrid.edit .wg:hover{scale:1.005}
+.wgrid.edit .wg:has(.wgpop){z-index:40;scale:none}
+.wged{position:absolute;inset:0;z-index:5;border-radius:18px;cursor:grab;touch-action:none;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 0%,transparent);transition:box-shadow .18s,background .18s}
+.wgrid.edit .wg:hover .wged,.wged:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 55%,transparent),0 14px 34px -12px rgba(0,0,0,.28)}
+.wgname{position:absolute;left:50%;bottom:10px;translate:-50% 4px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 70px);padding:5px 12px 5px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 82%,transparent);color:var(--card);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .18s,translate .18s;pointer-events:none;backdrop-filter:blur(6px)}
+.wgname .i{width:14px;height:14px;flex:none;stroke-width:3.4}
+.wgrid.edit .wg:hover .wgname{opacity:1;translate:-50% 0}
+.wgbtn{position:absolute;top:-10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.16);transition:transform .15s,background .15s,color .15s}
+.wgbtn .i{width:15px;height:15px;stroke-width:2.6}
+.wgbtn:hover,.wgbtn:focus-visible{transform:scale(1.1)}
+.wgdel{left:-10px;background:var(--red);border-color:var(--red);color:#fff}
+.wgtabsb{right:10px;top:10px;width:30px;height:30px;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .18s,transform .15s,background .15s}
+.wgrid.edit .wg:hover .wgtabsb,.wgtabsb.on,.wgtabsb:focus-visible{opacity:1}
+.wgtabsb.on,.wgtabsb:hover{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.wgpop{position:absolute;top:46px;right:8px;z-index:50;min-width:230px;max-height:320px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -10px rgba(0,0,0,.3);cursor:default;animation:wgin .16s ease-out}
+.wgpop small,.wgmenu small{display:block;padding:6px 10px 4px;color:var(--mute);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.wgpop button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 10px;border-radius:9px;border:0;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.wgpop button:hover,.wgpop button:focus-visible{background:var(--card2)}
+.wgpop .i{width:16px;height:16px;color:var(--mute)}
+.wgrs{position:absolute;right:6px;bottom:6px;width:18px;height:18px;cursor:nwse-resize;opacity:0;transition:opacity .18s;border-right:3px solid var(--acc);border-bottom:3px solid var(--acc);border-radius:0 0 10px 0}
+.wgrid.edit .wg:hover .wgrs{opacity:.9}
+.wgph{border-radius:18px;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--acc) 9%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 40%,transparent)}
+.wg.wgmv{z-index:30}
+.wg.wgmv .wged{cursor:grabbing;box-shadow:0 0 0 2px var(--acc),0 26px 50px -14px rgba(0,0,0,.4)}
+.wg.wgmv>*:first-child{opacity:.94}
+.wg.wgtarget .wged{background:color-mix(in srgb,var(--acc) 10%,transparent);box-shadow:0 0 0 3px var(--acc)}
+.wg.wgtarget .wged::after{content:"Déposer ici pour mettre en onglets";position:absolute;left:50%;top:14px;translate:-50% 0;padding:8px 14px;border-radius:999px;background:var(--acc);color:var(--accink);font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+body.wgdrag,body.wgdrag *{cursor:grabbing!important;user-select:none}
+/* barre flottante en bas */
+.wgdock{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:60;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);box-shadow:0 18px 44px -12px rgba(0,0,0,.35);backdrop-filter:blur(14px) saturate(1.3);animation:wgup .25s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 260px)}
+.wgdtip{display:flex;align-items:center;gap:7px;padding:0 10px 0 12px;color:var(--mute);font-size:12.5px;min-width:0}
+.wgdtip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wgdtip .i{width:16px;height:16px;flex:none}
+.wgdb{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:0;background:var(--card2);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,transform .15s}
+.wgdb:hover{transform:translateY(-1px)}
+.wgdb .i{width:16px;height:16px}
+.wgdb.pri{background:var(--acc);color:var(--accink)}
+.wgaddw{position:relative}
+.wgmenu{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 0;z-index:70;width:min(560px,calc(100vw - 300px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px -14px rgba(0,0,0,.35);padding:8px;animation:wgin .18s ease-out}
+.wgmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;padding:4px}
+.wgmg button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.wgmg button:hover,.wgmg button:focus-visible{border-color:var(--acc);background:var(--accbg);transform:translateY(-1px)}
+.wgmi{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--accbg);color:var(--acc)}
+.wgmi .i{width:17px;height:17px}
+.wgmenu .h{display:block;padding:8px 10px}
+@keyframes wgin{from{opacity:0;transform:translateY(6px) scale(.98)}}
+@keyframes wgup{from{opacity:0;translate:-50% 16px}}
+@media (prefers-reduced-motion:reduce){.wgdock,.wgmenu,.wgpop{animation:none}.wgrid.edit .wg:hover{scale:none}}
+/* ---- chaque widget s'adapte à la taille de son cadre (requêtes de conteneur) ---- */
+.wgrid .wg{container-type:size;container-name:wg}
+:is(.wg,.wgpb)>.dalerts,.wg>.wgsc,.wg>.dbar{border-radius:0!important;overflow:visible}
+/* tuiles : tout grandit avec le cadre */
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile{align-items:center;align-content:center;padding:clamp(12px,6cqmin,34px);gap:clamp(10px,4cqi,26px);border-radius:18px}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile .hi{width:clamp(40px,26cqmin,96px);height:clamp(40px,26cqmin,96px);border-radius:clamp(11px,6cqmin,26px)}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile .hi svg{width:50%;height:50%}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile small{font-size:clamp(12px,min(4.6cqi,7.5cqh),20px)}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile b{font-size:clamp(22px,min(14cqi,22cqh),72px)}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile b.hname{font-size:clamp(17px,min(7.5cqi,15cqh),48px)}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile b i{font-size:.45em}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile em{font-size:clamp(12px,min(4.6cqi,7.5cqh),20px)}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile .bar{height:clamp(6px,2.4cqh,12px)}
+@container (max-width:250px){:is(.wg,.wgpb)>.htile .hi{display:none}}
+@container (max-width:280px) or (max-height:125px){:is(.wg,.wgpb)>.htile .hi,:is(.wg,.wgpb)>.htile em,:is(.wg,.wgpb)>.htile .bar,:is(.wg,.wgpb)>.htile .hact{display:none!important}html:not(.mob) .wdash :is(.wg,.wgpb)>.htile{justify-content:center;text-align:center}html:not(.mob) .wdash :is(.wg,.wgpb)>.htile>span:nth-child(2){flex:0 1 auto}}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile b.hname{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip}
+html:not(.mob) .wdash :is(.wg,.wgpb)>.htile small{white-space:normal}
+:is(.wg,.wgpb) .dsh h2{white-space:normal;overflow:visible;text-overflow:clip}
+@container (max-height:120px){:is(.wg,.wgpb)>.htile .hact{display:none}}
+@container (max-height:85px){:is(.wg,.wgpb)>.htile em,:is(.wg,.wgpb)>.htile .bar{display:none}}
+@container (max-width:360px) and (min-height:230px){html:not(.mob) .wdash :is(.wg,.wgpb)>.htile{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center}html:not(.mob) .wdash :is(.wg,.wgpb)>.htile>span:nth-child(2){flex:0 0 auto;width:100%}:is(.wg,.wgpb)>.htile .hact{margin-left:0!important}}
+/* alertes : remplissent le cadre, côte à côte quand c'est large */
+:is(.wg,.wgpb)>.dalerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));grid-auto-rows:minmax(0,1fr);gap:10px;height:100%;margin:0;overflow:auto;padding:1px}
+:is(.wg,.wgpb)>.dalerts .dalert{height:100%;border-radius:16px;padding:clamp(10px,4cqmin,26px) clamp(12px,4cqi,28px);gap:clamp(10px,3cqi,18px)}
+:is(.wg,.wgpb)>.dalerts .dalert b{font-size:clamp(14px,min(4.4cqi,14cqh),32px)}
+:is(.wg,.wgpb)>.dalerts .dalert small{font-size:clamp(12px,min(3.2cqi,9cqh),21px);white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+:is(.wg,.wgpb)>.dalerts .dalert svg{width:clamp(18px,min(5cqi,16cqh),40px);height:auto}
+:is(.wg,.wgpb)>.wgok{border-radius:18px;justify-content:center;text-align:center;font-size:clamp(13px,min(3cqi,10cqh),20px)}
+:is(.wg,.wgpb)>.wgok .i{width:clamp(18px,min(4cqi,14cqh),34px);height:auto}
+/* raccourcis : grille qui remplit, liste déroulante quand c'est petit */
+.wgsc{height:100%;position:relative}
+.wg .wgsc>.dbar{height:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:minmax(30px,1fr);align-content:stretch;gap:6px;padding:6px;border-radius:18px;overflow:auto}
+.wg .wgsc .dbar-b{font-size:clamp(13px,min(2.6cqi,9cqh),17px);padding:6px 10px}
+.wg .wgsc .dbar-b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dbarm{display:none;height:100%;margin:0!important;padding:0}
+@container (max-height:80px){.wgname{display:none}}
+.dbarm>summary{margin:0!important;color:var(--ink);list-style:none;height:100%;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-weight:600}
+.dbarm>summary::-webkit-details-marker{display:none}
+.dbarm>summary span{flex:1}
+.dbarm>summary .i{width:16px;height:16px}
+.dbarm>summary .i:last-child{transform:rotate(90deg);transition:transform .15s;color:var(--mute)}
+.dbarm[open]>summary .i:last-child{transform:rotate(-90deg)}
+.dbarml{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:45;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.3);min-width:220px}
+.dbarml .dbar-b{flex:none}
+.wg:has(.dbarm[open]){z-index:40}
+@container (max-width:250px) or (max-height:64px){.wgsc>.dbar{display:none!important}.dbarm{display:block}}
+/* sections : titres qui se replient, nouvelle demande sur une colonne quand c'est étroit */
+.wg .dsh{flex-wrap:wrap;row-gap:8px}
+@container (max-width:560px){.wg .dsh h2 small{display:none}.wg .qcmain{grid-template-columns:1fr}}
+/* à venir : colonnes qui remplissent toute la place, liste quand c'est étroit */
+.wg .dsb:has(>.wk){display:flex;flex-direction:column}
+html:not(.mob) .wdash .wg .wk{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;flex:1 0 auto;align-items:stretch}
+@container (max-width:520px){
+  html:not(.mob) .wdash .wg .wk{grid-template-columns:1fr!important;flex:0 0 auto;gap:6px}
+  .wg .wkd{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:start;min-height:0;gap:6px 10px;padding:8px 10px}
+  .wg .wkd>*:not(.wkh){grid-column:2}
+  .wg .wkh{grid-column:1;grid-row:1;align-self:start;padding-top:2px}
+  .wg .wkd.empty>.h{font-size:12px}
+  .wg .seg.wks{order:5;width:100%;display:flex}
+  .wg .seg.wks>button{flex:1 1 0;justify-content:center}
+}
+/* groupes de widgets */
+.wgrp>.wgpanes{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:12px;overflow:hidden}
+.wgpane{display:none;min-width:0;min-height:0;flex-direction:column;border-radius:14px}
+.wgpane.on{display:flex}
+.wgpb{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;scrollbar-width:thin;container-type:size}
+.wgpane.tl>.wgpb>*{flex:1 1 auto;min-height:0}
+.wgph2{display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:0 2px 8px;margin-bottom:8px;border-bottom:1px solid var(--line);font-size:14px}
+.wgph2>.i{width:16px;height:16px;color:var(--acc)}
+.wgph2>b{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgph2 .lnk{margin-left:0!important;font-size:12.5px}
+.wgph2 .seg{transform:scale(.9);transform-origin:right center}
+.wgtsel{display:none;flex:1 1 auto;min-width:0;height:auto;padding:6px 10px;font-weight:600}
+.wgtl{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* côte à côte ou l'un sous l'autre selon la place */
+@container wg (min-width:620px){.wgn2>.wgtabs{display:none}.wgbig.wgn2 .wgpane{background:color-mix(in srgb,var(--card2) 60%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:10px 12px;border-radius:14px}.wgn2 .wgpanes{grid-template-columns:repeat(2,minmax(0,1fr))}.wgn2 .wgpane{display:flex}.wgn2 .wgph2{display:flex}}
+@container wg (max-width:619px) and (min-width:260px) and (min-height:440px){.wgn2>.wgtabs{display:none}.wgbig.wgn2 .wgpane{background:color-mix(in srgb,var(--card2) 60%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:10px 12px;border-radius:14px}.wgn2 .wgpanes{grid-template-rows:repeat(2,minmax(0,1fr))}.wgn2 .wgpane{display:flex}.wgn2 .wgph2{display:flex}}
+@container wg (min-width:900px){.wgn3>.wgtabs{display:none}.wgbig.wgn3 .wgpane{background:color-mix(in srgb,var(--card2) 60%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:10px 12px;border-radius:14px}.wgn3 .wgpanes{grid-template-columns:repeat(3,minmax(0,1fr))}.wgn3 .wgpane{display:flex}.wgn3 .wgph2{display:flex}}
+@container wg (max-width:899px) and (min-width:260px) and (min-height:660px){.wgn3>.wgtabs{display:none}.wgbig.wgn3 .wgpane{background:color-mix(in srgb,var(--card2) 60%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:10px 12px;border-radius:14px}.wgn3 .wgpanes{grid-template-rows:repeat(3,minmax(0,1fr))}.wgn3 .wgpane{display:flex}.wgn3 .wgph2{display:flex}}
+@container wg (min-width:1100px){.wgn4>.wgtabs{display:none}.wgbig.wgn4 .wgpane{background:color-mix(in srgb,var(--card2) 60%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:10px 12px;border-radius:14px}.wgn4 .wgpanes{grid-template-columns:repeat(4,minmax(0,1fr))}.wgn4 .wgpane{display:flex}.wgn4 .wgph2{display:flex}}
+@container wg (max-width:1099px) and (min-width:600px) and (min-height:440px){.wgn4>.wgtabs{display:none}.wgbig.wgn4 .wgpane{background:color-mix(in srgb,var(--card2) 60%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:10px 12px;border-radius:14px}.wgn4 .wgpanes{grid-template-columns:repeat(2,minmax(0,1fr))}.wgn4 .wgpane{display:flex}.wgn4 .wgph2{display:flex}}
+/* tout petit : liste déroulante au lieu des onglets ; avec les raccourcis, les autres widgets vont dans leur liste */
+@container wg (max-width:300px) or (max-height:130px){.wgtabs>.wgtab,.wgtabs>.wgtl{display:none}.wgtsel{display:block}.wgrp>.wgpanes{padding-top:8px}
+  .wgrp.wgadb>.wgtabs{display:none}.wgrp.wgadb,.wgrp.wgadb>.wgpanes,.wgrp.wgadb .wgpane,.wgrp.wgadb .wgpb{overflow:visible!important}.wgrp:not(.wgadb)>.wgtabs{padding-top:6px;padding-bottom:6px}.wgrp.wgadb>.wgpanes{padding:0}.wgrp.wgadb{background:none;border:0;box-shadow:none}.wgrp.wgadb .wgpb .dbarm>summary{border:1px solid var(--line)!important;background:var(--card)!important}}
+.wgxb{border-style:dashed!important}
+/* groupe de petits widgets : une page à la fois avec flèches ; groupe avec Nouvelle demande / À venir : boutons en pastilles */
+.wgsm>.wgtabs{display:none}
+.wgrp{position:relative}
+.wgpg{position:absolute;inset:0;pointer-events:none;z-index:3}
+.wgpa{pointer-events:auto;position:absolute;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12);opacity:.85;transition:opacity .15s,transform .15s}
+.wgpa:hover,.wgpa:focus-visible{opacity:1;transform:scale(1.08)}
+.wgpa .i{width:16px;height:16px}
+.wgpa.l{left:6px}.wgpa.r{right:6px}
+.wgdots{pointer-events:auto;position:absolute;left:50%;bottom:7px;translate:-50% 0;display:flex;gap:6px}
+.wgdots button{width:7px;height:7px;padding:0;border-radius:50%;border:0;background:color-mix(in srgb,var(--mute) 45%,transparent);cursor:pointer;transition:width .2s,background .2s}
+.wgdots button.on{width:18px;border-radius:4px;background:var(--acc)}
+.wgsm>.wgpanes{padding:10px 42px 20px}
+.wgsm .wgpane:not(.tl) .wgph2{display:flex}
+.wgbig>.wgtabs .wgseg{flex:none}
+.wgbig>.wgtabs .wgseg button span{white-space:nowrap}
+@container wg (min-width:620px){.wgn2 .wgpg{display:none}.wgn2 .wgpa2{display:none}.wgsm.wgn2>.wgpanes{padding:12px 16px 16px}}
+@container wg (max-width:619px) and (min-width:260px) and (min-height:440px){.wgn2 .wgpg{display:none}.wgn2 .wgpa2{display:none}.wgsm.wgn2>.wgpanes{padding:12px 16px 16px}}
+@container wg (min-width:900px){.wgn3 .wgpg{display:none}.wgn3 .wgpa2{display:none}.wgsm.wgn3>.wgpanes{padding:12px 16px 16px}}
+@container wg (max-width:899px) and (min-width:260px) and (min-height:660px){.wgn3 .wgpg{display:none}.wgn3 .wgpa2{display:none}.wgsm.wgn3>.wgpanes{padding:12px 16px 16px}}
+@container wg (min-width:1100px){.wgn4 .wgpg{display:none}.wgn4 .wgpa2{display:none}.wgsm.wgn4>.wgpanes{padding:12px 16px 16px}}
+@container wg (max-width:1099px) and (min-width:600px) and (min-height:440px){.wgn4 .wgpg{display:none}.wgn4 .wgpa2{display:none}.wgsm.wgn4>.wgpanes{padding:12px 16px 16px}}
+@container wg (max-width:300px) or (max-height:130px){.wgrp:not(.wgsx)>.wgpg{display:none}.wgsm:not(.wgadb):not(.wgsx)>.wgtabs{display:flex}.wgsm:not(.wgsx)>.wgpanes{padding:8px 12px 12px}.wgtabs>.wgseg{display:none}}
+/* rectangle bas : rendu raccourcis ; avec de la hauteur : pages */
+.wgsx>.wgsc{display:none}
+.wgsx>.wgpanes{padding:10px 30px 20px}
+.wgsx .wgpa{width:24px;height:24px;opacity:.9}
+.wgsx .wgpa .i{width:14px;height:14px}
+.wgsx .wgpa.l{left:4px}.wgsx .wgpa.r{right:4px}
+.wgsx .wgpa2{display:none}
+.wgsx .wgpane .wgph2{display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}
+.wgsx .wgpane.tl .wgph2{display:none}
+.wgpt{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px}
+.wgpt b{white-space:normal;text-align:center;line-height:1.2;font-size:13.5px;min-width:0}
+.wgpt .i{width:16px;height:16px;color:var(--acc);flex:none}
+.wgpa2{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .15s,transform .15s}
+.wgpa2:hover,.wgpa2:focus-visible{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+.wgpa2 .i{width:15px;height:15px}
+.wgsx .wgdots{bottom:6px}
+/* contenu des pages : s'adapte à la largeur de la page */
+@container (max-width:360px){.tops{grid-template-columns:22px minmax(0,1fr) auto;gap:8px}.tops>.h{display:none}}
+@container (max-width:250px){.tops .pill{font-size:0;width:10px;height:10px;padding:0;border-radius:50%;min-width:0}.tops .pill.ok{background:var(--ok)}.tops .pill.ko{background:var(--red)}.tops .tn{width:18px;height:18px;font-size:11px}}
+@container (max-width:320px){.lrow2{flex-wrap:wrap;gap:6px}.lrow2>.btn{width:100%;justify-content:center}.lsum{gap:10px;padding:8px}}
+@container (max-height:220px){.wgpb>p.h{display:none}}
+@container (max-height:170px){.tops{padding:5px 2px}.hsr2{padding:6px 8px}.lrow2{padding:6px 4px}}
+:is(.wg,.wgpb) .dlist{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+:is(.wg,.wgpb) .dcard{padding:10px 12px}
+.wgpb>.empty{padding:16px 8px;text-align:center}
+@container wg (max-height:130px){.wgsx>.wgsc{display:block;height:100%}.wgsx>.wgpanes,.wgsx>.wgpg{display:none!important}.wgrp.wgsx{background:none;border:0;box-shadow:none;overflow:visible!important}}
+.wgsx .wgpb>.dlist,.wgsx .wgpb>.al-card{margin:0}
+/* groupe large : jusqu'à 3 widgets côte à côte par page */
+.wgpgw{display:none}
+@container wg (min-width:580px){.wgm2>.wgpanes,.wgm3>.wgpanes{grid-template-columns:repeat(var(--ck),minmax(0,1fr));gap:14px}.wgm2 .wgpane,.wgm3 .wgpane{display:none}.wgm2 .wgpane.ck,.wgm3 .wgpane.ck{display:flex}}
+@container wg (min-width:580px){.wgm2>.wgpg:not(.wgpgw){display:none}.wgm2>.wgpanes{padding:10px 16px 16px}.wgm2 .wgpane.ck{background:color-mix(in srgb,var(--card2) 60%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:10px 12px;border-radius:14px}}
+@container wg (max-width:839px){.wgm3>.wgpanes{grid-template-columns:minmax(0,1fr)!important}.wgm3 .wgpane.ck{display:none}.wgm3 .wgpane.on{display:flex}}
+@container wg (min-width:840px){.wgm3>.wgpg:not(.wgpgw){display:none}.wgm3>.wgpgw{display:block}.wgm3 .wgpane.ck{background:color-mix(in srgb,var(--card2) 60%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:10px 12px;border-radius:14px}.wgm3>.wgpanes{padding-bottom:22px}}
+/* pastilles des widgets d'un groupe (mode personnaliser) : une gélule à cheval sur le haut du cadre */
+.wgchips{position:absolute;left:50%;top:-15px;translate:-50% 0;z-index:6;display:flex;align-items:center;gap:2px;padding:3px;max-width:calc(100% - 70px);border-radius:999px;
+  background:color-mix(in srgb,var(--ink) 86%,transparent);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 10px 26px -10px rgba(0,0,0,.55),inset 0 0 0 1px color-mix(in srgb,var(--card) 12%,transparent);pointer-events:auto}
+.wgchip{position:relative;flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;color:var(--card);font-size:12px;font-weight:600;letter-spacing:.01em;cursor:grab;touch-action:none;transition:background .15s,color .15s,transform .15s}
+.wgchip>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wgchip .i{width:13px;height:13px;flex:none;opacity:.7;stroke-width:2.4}
+.wgchip+.wgchip::before{content:"";position:absolute;left:-2px;top:7px;bottom:7px;width:1px;background:color-mix(in srgb,var(--card) 22%,transparent)}
+.wgchip:hover{background:color-mix(in srgb,var(--card) 16%,transparent)}
+.wgchip:hover .i{opacity:1}
+.wgchip:hover::before,.wgchip:hover+.wgchip::before,.wgchip.grab::before,.wgchip.grab+.wgchip::before{opacity:0}
+.wgchip.grab{background:var(--acc);color:var(--accink);transform:scale(1.04)}
+.wgchip.grab .i{opacity:1}
+.wgrid.edit .wg:has(.wgchips) .wgname{display:none}
+@media (max-width:900px){.wgrid .wg{container-type:inline-size}}
+@media (max-width:900px){.wgrid{display:flex;flex-direction:column;gap:14px}.wg{height:auto}.wg>.dsec>.dsb{overflow:visible}.wgperso,.wgdock{display:none}}
 </style>
 </head>
 <body>
@@ -1298,7 +1535,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const $=s=>document.querySelector(s);
 const COLORS=['#2563eb','#c2410c','#15803d','#7c3aed','#b45309','#be185d','#0e7490'];
 const CATC={'Chapiteaux':'#0e7490','Plancher':'#78716c','Mobilier':'#2563eb','Éclairage':'#b45309','Chauffage':'#c2410c','Scène':'#7c3aed','Décoration':'#be185d','Électroportatif':'#c2410c','Accès':'#2563eb','Gros matériel':'#52525b','Électricité':'#b45309','Mesure':'#7c3aed'};
-const IC={db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',box:'M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9',cal:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 13a7.5 7.5 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 3.6h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.3-1-2 3.4 2 1.5a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.3 1 2-3.4z',plus:'M12 5v14M5 12h14',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',sync:'M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',alert:'M12 3 2 20h20zM12 10v4M12 17v.5',back:'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6 6 18',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',pack:'M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5',chart:'M4 20V10M10 20V4M16 20v-7M2 20h20',dl:'M12 4v11M7 10l5 5 5-5M5 20h14',ul:'M12 15V4M7 9l5-5 5 5M5 20h14',star:'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z',truck:'M3 6h11v9H3zM14 9h4l3 3v3h-7M7 18.5a1.5 1.5 0 1 0 0 .01M17 18.5a1.5 1.5 0 1 0 0 .01',tool:'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',print:'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',hand:'M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4a8 8 0 0 1-8 8 6 6 0 0 1-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.6-1.5L7 14'};
+const IC={minus:'M6 12h12',tabs:'M3 9h18v11H3zM3 9V5h6l1.5 4M10.5 9 12 5h5l1.5 4',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',grip:'M9 5.5h.01M15 5.5h.01M9 12h.01M15 12h.01M9 18.5h.01M15 18.5h.01',db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',box:'M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9',cal:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 13a7.5 7.5 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 3.6h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.3-1-2 3.4 2 1.5a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.3 1 2-3.4z',plus:'M12 5v14M5 12h14',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',sync:'M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',alert:'M12 3 2 20h20zM12 10v4M12 17v.5',back:'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6 6 18',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',pack:'M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5',chart:'M4 20V10M10 20V4M16 20v-7M2 20h20',dl:'M12 4v11M7 10l5 5 5-5M5 20h14',ul:'M12 15V4M7 9l5-5 5 5M5 20h14',star:'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z',truck:'M3 6h11v9H3zM14 9h4l3 3v3h-7M7 18.5a1.5 1.5 0 1 0 0 .01M17 18.5a1.5 1.5 0 1 0 0 .01',tool:'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',print:'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',hand:'M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4a8 8 0 0 1-8 8 6 6 0 0 1-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.6-1.5L7 14'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 
 /* ---------- données ---------- */
@@ -1436,13 +1673,17 @@ function rng(ev){const p=P(ev);let s=p.dates?.start||ev.start,e=p.dates?.end||ev
     else{ds=ev.dm.start<ms?ms:ev.dm.start;de=ev.dm.end&&ev.dm.end>=ds?ev.dm.end:ds;if(de>e)e=de}}
   return {s,e,re:e,back:e,free:add(e,1),ms,me,ds,de,tbd}}
 // morceaux affichés dans le planning et envoyés à Google : le montage, puis le démontage
-function segs(ev){const r=rng(ev);if(!ev.dm)return [{ev,r:{s:r.s,e:r.e},t0:ev.t0||'',t1:ev.t1||'',tag:''}];
-  const L=[{ev,r:{s:r.ms,e:r.me},t0:ev.t0||'',t1:ev.t1||'',tag:'Montage'}];
-  if(r.ds)L.push({ev,r:{s:r.ds,e:r.de},t0:ev.dm.t0||'',t1:ev.dm.t1||'',tag:'Démontage',dm:1});return L}
+// catégorie du chantier : montage (montage puis démontage) ou livraison (livraison puis reprise)
+const isLiv=ev=>!!ev&&ev.cat==='liv';
+const K1=ev=>isLiv(ev)?'Livraison':'Montage',K2=ev=>isLiv(ev)?'Reprise':'Démontage';
+const KW=ev=>isLiv(ev)?{a:'livraison',b:'reprise',du_a:'de la livraison',du_b:'de la reprise',au_b:'à la reprise'}:{a:'montage',b:'démontage',du_a:'du montage',du_b:'du démontage',au_b:'au démontage'};
+function segs(ev){const r=rng(ev);if(!ev.dm)return [{ev,r:{s:r.s,e:r.e},t0:ev.t0||'',t1:ev.t1||'',tag:isLiv(ev)?'Livraison':''}];
+  const L=[{ev,r:{s:r.ms,e:r.me},t0:ev.t0||'',t1:ev.t1||'',tag:K1(ev)}];
+  if(r.ds)L.push({ev,r:{s:r.ds,e:r.de},t0:ev.dm.t0||'',t1:ev.dm.t1||'',tag:K2(ev),dm:1});return L}
 // lieu → itinéraire Google Maps (s'ouvre dans le navigateur sur PC, dans Maps sur le téléphone)
 const mapURL=l=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(l);
 const mapLnk=(l,txt)=>l?`<a class="maplnk" href="${mapURL(l)}" target="_blank" rel="noopener" data-act="maps" title="Itinéraire vers ${esc(l)}">${ic('pin')}${txt===undefined?esc(l):txt}</a>`:'';
-const tagS=t=>MOB?({'Montage':'Mont.','Démontage':'Dém.','Sur place':'Sur pl.'}[t]||t):t; // étiquettes courtes au téléphone (colonnes étroites)
+const tagS=t=>MOB?({'Montage':'Mont.','Démontage':'Dém.','Livraison':'Livr.','Reprise':'Rep.','Sur place':'Sur pl.'}[t]||t):t; // étiquettes courtes au téléphone (colonnes étroites)
 const segT=x=>(x.tag?x.tag+' · ':'')+x.ev.title;
 function hsQty(p,d){let n=0;for(const h of (p&&p.hs)||[])if((!h.from||d>=h.from)&&(!h.until||d<=h.until))n+=+h.q||0;return n}
 const evOut=(ev,d)=>{const r=rng(ev);return d>=r.s&&d<=r.re&&!(ev.checked&&ev.checked.date&&d>=ev.checked.date)};
@@ -1506,7 +1747,7 @@ function ecard(ev){
 const VIEWS={};
 function evStatus(ev){const r=rng(ev),j1=diff(TODAY,r.s),j2=diff(TODAY,r.e);
   if(j1>0)return {cls:'up',txt:j1===1?'Commence demain':`Commence dans ${j1} jours`};
-  if(ev.dm){if(TODAY<=r.me)return {cls:'on',txt:'Montage en cours'+(r.tbd?' · démontage à planifier':'')};if(r.tbd)return {cls:'on',txt:'Sur place · démontage à planifier'};const k=diff(TODAY,r.ds);if(k>0)return {cls:'on',txt:k===1?'Sur place · démontage demain':`Sur place · démontage dans ${k} jours`};if(TODAY<=r.de)return {cls:'on',txt:'Démontage en cours'}}
+  if(ev.dm){const w=KW(ev);if(TODAY<=r.me)return {cls:'on',txt:K1(ev)+' en cours'+(r.tbd?' · '+w.b+' à planifier':'')};if(r.tbd)return {cls:'on',txt:'Sur place · '+w.b+' à planifier'};const k=diff(TODAY,r.ds);if(k>0)return {cls:'on',txt:k===1?'Sur place · '+w.b+' demain':`Sur place · ${w.b} dans ${k} jours`};if(TODAY<=r.de)return {cls:'on',txt:K2(ev)+' en cours'}}
   if(j2>0)return {cls:'on',txt:j2===1?'En cours · finit demain':`En cours · finit dans ${j2} jours`};
   if(j2===0)return {cls:'on',txt:"En cours · finit aujourd'hui"};return {cls:'done',txt:'Terminé'}}
 function dcard(ev){const r=rng(ev),p=P(ev),st=evStatus(ev),n=Object.values(p.items).reduce((a,b)=>a+b,0),bad=evShort(ev),unk=p.unknown.length+p.amb.length+(p.umiss||[]).length;
@@ -1612,10 +1853,10 @@ function weekHTML(){const days=[...Array(WKN())].map((_,i)=>add(TODAY,i)),M=U.wk
   const col=d=>{const L=wkList(d).filter(x=>x.k===M);
     L.sort((a,b)=>(a.t||'')<(b.t||'')?-1:(a.t||'')>(b.t||'')?1:a.k==='in'?-1:1);const j=diff(TODAY,d);
     return `<div class="wkd${j===0?' td':''}${L.length?'':' empty'}"><div class="wkh"><b>${j===0?'Aujourd\'hui':j===1?'Demain':fmt(d,{weekday:'long'})}</b><small>${fmt(d,{day:'numeric',month:'short'})}</small></div>
-      ${L.map(({ev,k,t})=>`<button class="wki ${k==='out'?'wko':'wkr'}" data-act="openev" data-id="${ev.id}"><span>${ic(k==='out'?'ul':'back')}${k==='out'?'Montage':'Démontage'}${t?`<em class="wkt">${hh(t)}</em>`:''}</span><b>${esc(short(ev.title))}</b><small>${itemsTxt(ev)}</small></button>`).join('')}
+      ${L.map(({ev,k,t})=>`<button class="wki ${k==='out'?'wko':'wkr'}" data-act="openev" data-id="${ev.id}"><span>${ic(k==='out'?'ul':'back')}${k==='out'?K1(ev):K2(ev)}${t?`<em class="wkt">${hh(t)}</em>`:''}</span><b>${esc(short(ev.title))}</b><small>${itemsTxt(ev)}</small></button>`).join('')}
       ${L.length?'':'<span class="h">Rien</span>'}</div>`};
   const pend=M==='in'?S.events.filter(e=>counts(e)&&dmTbd(e)).length:0;
-  return `${pend?`<button class="lnk" data-act="dmpend" style="display:block;margin:0 0 8px">${ic('alert')} ${pend} démontage${pend>1?'s':''} à planifier</button>`:''}<div class="wk"${MOB?'':` style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))"`}>${days.map(col).join('')}</div>`}
+  return `${pend?`<button class="lnk" data-act="dmpend" style="display:block;margin:0 0 8px">${ic('alert')} ${pend} démontage${pend>1?'s':''} ou reprise${pend>1?'s':''} à planifier</button>`:''}<div class="wk"${MOB?'':` style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))"`}>${days.map(col).join('')}</div>`}
 // casse : le matériel cassé est retiré du stock et noté ici, pour pouvoir revenir en arrière
 function casseAdd(pr,q,note,src,evTitle){q=Math.max(0,Math.min(+q||0,pr.qty));if(!q)return 0;pr.qty-=q;S.casse=S.casse||[];S.casse.unshift({id:'c'+uid(),pid:pr.id,name:pr.name,q,date:TODAY,note:note||'',src:src||'stock',ev:evTitle||''});logP(pr,'casse',`${q} cassé${q>1?'s':''}, retiré${q>1?'s':''} du stock${note?' : '+note:''}${evTitle?' (retour de « '+evTitle+' »)':''}`);return q}
 function migrateCasse(){for(const p of S.products){const keep=[];for(const h of p.hs||[]){if(h.t==='cas'&&+h.q>0){if(casseAdd(p,+h.q,(h.note||'').replace(/^Casse · /,''),h.ret?'retour':'stock','')&&h.from)S.casse[0].date=h.from}else keep.push(h)}p.hs=keep}}
@@ -1648,21 +1889,12 @@ VIEWS.dash=()=>{
   const tc=S.events.filter(ev=>{const r=rng(ev);return counts(ev)&&r.e<=TODAY&&r.e>=add(TODAY,-30)&&!ev.checked&&Object.keys(P(ev).items).length}).sort((a,b)=>rng(b).e<rng(a).e?-1:1);
   const fdm=S.events.filter(e=>counts(e)&&dmTbd(e)&&rng(e).me<TODAY);
   const al=[tc.length?`<button class="dalert bad" data-act="view" data-v="ret">${ic('back')}<span><b>${tc.length} retour${tc.length>1?'s':''} à vérifier</b><small>${tc.slice(0,3).map(e=>esc(e.title)).join(', ')}${tc.length>3?'…':''}</small></span>${ic('r')}</button>`:'',
-    fdm.length?`<button class="dalert warn" data-act="dmpend">${ic('alert')}<span><b>${fdm.length} chantier${fdm.length>1?'s':''} sans date de démontage</b><small>${fdm.slice(0,3).map(e=>esc(e.title)).join(', ')}${fdm.length>3?'…':''} · le matériel reste bloqué</small></span>${ic('r')}</button>`:''].filter(Boolean).join('');
-  return `<div class="dash">
-  ${al?`<div class="dalerts">${al}</div>`:''}
-  ${sec('search','Nouvelle demande','Un client appelle : écris le matériel et les dates, tu vois tout de suite si c\'est bon, puis tu crées le chantier',qcHTML(),{cls:'qc qcbig qctop'})}
-  <div class="hero three">
-    ${(()=>{const it=dashNext();
-      if(!it)return `<div class="htile"><span class="hi">${ic('truck')}</span><span><small>Prochain montage ou démontage</small><b class="hn">Aucun</b><em>Pas de chantier prévu avec du matériel.</em></span></div>`;
+    fdm.length?`<button class="dalert warn" data-act="dmpend">${ic('alert')}<span><b>${fdm.length} chantier${fdm.length>1?'s':''} sans date de démontage ou de reprise</b><small>${fdm.slice(0,3).map(e=>esc(e.title)).join(', ')}${fdm.length>3?'…':''} · le matériel reste bloqué</small></span>${ic('r')}</button>`:''].filter(Boolean).join('');
+  const PT={al:`${al?`<div class="dalerts">${al}</div>`:''}`,next:`${(()=>{const it=dashNext();
+      if(!it)return `<div class="htile"><span class="hi">${ic('truck')}</span><span><small>Prochain départ ou retour</small><b class="hn">Aucun</b><em>Pas de chantier prévu avec du matériel.</em></span></div>`;
       const nx=it.ev,dd=diff(TODAY,it.d),when=(dd===0?'Aujourd\'hui':dd===1?'Demain':fmt(it.d,{weekday:'long',day:'numeric',month:'short'}))+(it.t?' à '+hh(it.t):''),pi=P(nx).items,np=Object.values(pi).reduce((n,q)=>n+q,0),nr=Object.keys(pi).length;
-      return `<div class="htile hnext hclick" data-act="openev" data-id="${nx.id}" role="button" tabindex="0" title="Ouvrir ce chantier"><span class="hi">${ic(it.k==='mo'?'truck':'back')}</span><span><small>${it.now?'En ce moment':'Prochain'} : <span class="hk">${it.k==='mo'?'montage':'démontage'}</span> · <span class="hw">${when}</span></small><b class="hname">${esc(nx.title)}</b><em>${nr} produit${nr>1?'s':''} · ${np} pièce${np>1?'s':''}${nx.lieu?' · '+mapLnk(nx.lieu):''}</em></span><span class="hact"><button class="btn sm" data-act="loadlist" data-id="${nx.id}" data-m="${it.k==='mo'?'out':'back'}">${ic('check')}${it.k==='mo'?'Liste de chargement':'Liste du retour'}${(()=>{const o=nx[it.k==='mo'?'load':'backl']||{},n=Object.keys(pi).filter(id=>o[id]).length;return n?` <span class="h">${n}/${nr}</span>`:''})()}</button></span></div>`})()}
-    ${(()=>{const lim=add(TODAY,30),sh=SH.filter(x=>x.from<=lim),evs=new Map();sh.forEach(x=>x.evs.forEach(e=>evs.set(e.id,e)));const n=evs.size,first=sh[0];
-      return `<button class="htile${n?' bad':' good'}" data-act="dpanel" data-k="man"><span class="hi">${ic(n?'alert':'check')}</span><span><small>Manques à venir · 30 jours</small><b>${n?`${n} chantier${n>1?'s':''}`:'Aucun'}</b><em>${first?`Il manque ${first.miss} ${esc(first.p.name)} ${first.from===first.to?'le '+fmt(first.from,{day:'numeric',month:'short'}):'dès le '+fmt(first.from,{day:'numeric',month:'short'})}${sh.length>1?` · et ${sh.length-1} autre${sh.length>2?'s':''}`:''}`:'Tout le matériel est disponible.'}</em></span></button>`})()}
-    <button class="htile" data-act="view" data-v="stock"><span class="hi">${ic('box')}</span><span><small>Sorti aujourd'hui</small><b>${out} <i>/ ${tot} pièces</i></b><span class="bar"><i class="${pct>85?'ko':pct>60?'lo':'ok'}" style="width:${pct}%"></i></span><em>${act.length} chantier${act.length>1?'s':''} en cours · ${pct} % du stock</em></span></button>
-  </div>
-  ${sec('truck','À venir',WKN()+' prochains jours',weekHTML(),{link:`<button class="lnk" data-act="view" data-v="plan" style="margin-left:auto">Ouvrir le planning</button><div class="seg wks" role="tablist"><button class="${(U.wkm||'out')==='out'?'on':''}" data-act="wkm" data-v="out" role="tab">Montages <span class="wkn">${wkCount('out')}</span></button><button class="${U.wkm==='in'?'on':''}" data-act="wkm" data-v="in" role="tab">Démontages <span class="wkn">${wkCount('in')}</span></button></div>`})}
-  ${(()=>{const allEv=S.events.filter(ev=>rng(ev).e>=TODAY).sort((a,b)=>evKey(a)<evKey(b)?-1:1),hsN=S.products.reduce((n,p)=>n+(p.hs||[]).filter(h=>h.t!=='cas'&&(!h.from||h.from<=TODAY)&&(!h.until||h.until>=TODAY)).reduce((m,h)=>m+(+h.q||0),0),0);
+      return `<div class="htile hnext hclick" data-act="openev" data-id="${nx.id}" role="button" tabindex="0" title="Ouvrir ce chantier"><span class="hi">${ic(it.k==='mo'?'truck':'back')}</span><span><small>${it.now?'En ce moment':'Prochain'} : <span class="hk">${it.k==='mo'?KW(nx).a:KW(nx).b}</span> · <span class="hw">${when}</span></small><b class="hname">${esc(nx.title)}</b><em>${nr} produit${nr>1?'s':''} · ${np} pièce${np>1?'s':''}${nx.lieu?' · '+mapLnk(nx.lieu):''}</em></span><span class="hact"><button class="btn sm" data-act="loadlist" data-id="${nx.id}" data-m="${it.k==='mo'?'out':'back'}">${ic('check')}${it.k==='mo'?'Liste de chargement':'Liste du retour'}${(()=>{const o=nx[it.k==='mo'?'load':'backl']||{},n=Object.keys(pi).filter(id=>o[id]).length;return n?` <span class="h">${n}/${nr}</span>`:''})()}</button></span></div>`})()}`,man:`${(()=>{const lim=add(TODAY,30),sh=SH.filter(x=>x.from<=lim),evs=new Map();sh.forEach(x=>x.evs.forEach(e=>evs.set(e.id,e)));const n=evs.size,first=sh[0];
+      return `<button class="htile${n?' bad':' good'}" data-act="dpanel" data-k="man"><span class="hi">${ic(n?'alert':'check')}</span><span><small>Manques à venir · 30 jours</small><b>${n?`${n} chantier${n>1?'s':''}`:'Aucun'}</b><em>${first?`Il manque ${first.miss} ${esc(first.p.name)} ${first.from===first.to?'le '+fmt(first.from,{day:'numeric',month:'short'}):'dès le '+fmt(first.from,{day:'numeric',month:'short'})}${sh.length>1?` · et ${sh.length-1} autre${sh.length>2?'s':''}`:''}`:'Tout le matériel est disponible.'}</em></span></button>`})()}`,out:`<button class="htile" data-act="view" data-v="stock"><span class="hi">${ic('box')}</span><span><small>Sorti aujourd'hui</small><b>${out} <i>/ ${tot} pièces</i></b><span class="bar"><i class="${pct>85?'ko':pct>60?'lo':'ok'}" style="width:${pct}%"></i></span><em>${act.length} chantier${act.length>1?'s':''} en cours · ${pct} % du stock</em></span></button>`,dbar:`${(()=>{const allEv=S.events.filter(ev=>rng(ev).e>=TODAY).sort((a,b)=>evKey(a)<evKey(b)?-1:1),hsN=S.products.reduce((n,p)=>n+(p.hs||[]).filter(h=>h.t!=='cas'&&(!h.from||h.from<=TODAY)&&(!h.until||h.until>=TODAY)).reduce((m,h)=>m+(+h.q||0),0),0);
     const lossN=(S.casse||[]).filter(c=>c.date>=add(TODAY,-30)&&byId(c.pid)).reduce((n,c)=>n+c.q,0)+S.events.filter(ev=>ev.checked&&ev.checked.date>=add(TODAY,-30)).reduce((n,ev)=>n+(ev.checked.losses||[]).filter(l=>l.fate==='perdu'&&!l.undone&&(!l.pid||byId(l.pid))).reduce((m,l)=>m+l.q,0),0);
     DPANELS={
       evs:{t:'Chantiers en cours et à venir',i:'cal',h:`<div class="dlist">${allEv.map(dcard).join('')||'<div class="empty">Aucun chantier prévu.</div>'}</div>`},
@@ -1676,9 +1908,129 @@ VIEWS.dash=()=>{
       loss:{t:'Casse et pertes',i:'alert',h:lossHTML()},
       invs:{t:'Rapports d\'inventaire',i:'print',h:invRepHTML()}};
     const B=(k,l,n,tone)=>`<button class="dbar-b${tone?' '+tone:''}" data-act="dpanel" data-k="${k}">${ic(DPANELS[k].i)}<span>${l}</span>${n!==''?`<b>${n}</b>`:''}</button>`;
-    return `<div class="dbar" role="navigation" aria-label="Autres informations">${unk.length?B('al','Mots non reconnus',unk.length,'warn'):''}${B('top','Matériel le plus demandé','')}${B('hs','À réparer',hsN,hsN?'warn':'')}${B('loss','Casse et pertes',lossN,lossN?'bad':'')}</div>`})()}
-  </div>`;
+    return `<div class="dbar" role="navigation" aria-label="Autres informations">${unk.length?B('al','Mots non reconnus',unk.length,'warn'):''}${B('top','Matériel le plus demandé','')}${B('hs','À réparer',hsN,hsN?'warn':'')}${B('loss','Casse et pertes',lossN,lossN?'bad':'')}</div>`})()}`};
+  const avLink=`<button class="lnk" data-act="view" data-v="plan" style="margin-left:auto">Ouvrir le planning</button><div class="seg wks" role="tablist"><button class="${(U.wkm||'out')==='out'?'on':''}" data-act="wkm" data-v="out" role="tab">Montages <span class="wkn">${wkCount('out')}</span></button><button class="${U.wkm==='in'?'on':''}" data-act="wkm" data-v="in" role="tab">Démontages <span class="wkn">${wkCount('in')}</span></button></div>`;
+  const qcSub='Un client appelle : écris le matériel et les dates, tu vois tout de suite si c\'est bon, puis tu crées le chantier';
+  if(MOB)return `<div class="dash">${PT.al}${sec('search','Nouvelle demande',qcSub,qcHTML(),{cls:'qc qcbig qctop'})}<div class="hero three">${PT.next}${PT.man}${PT.out}</div>${sec('truck','À venir',WKN()+' prochains jours',weekHTML(),{link:avLink})}${PT.dbar}</div>`;
+  const dp=k=>({t:DPANELS[k].t,i:DPANELS[k].i,body:()=>DPANELS[k].h});
+  const W={
+    al:{t:'Alertes',i:'alert',tile:()=>PT.al||`<div class="card wgok">${ic('check')}<span>Rien à signaler : pas de retour en retard ni de chantier sans date.</span></div>`},
+    qc:{t:'Nouvelle demande',i:'search',sub:qcSub,cls:'qc qcbig qctop',body:()=>qcHTML()},
+    next:{t:'Prochain départ ou retour',i:'truck',tile:()=>PT.next},
+    man:{t:'Manques à venir',i:'alert',tile:()=>PT.man},
+    out:{t:"Sorti aujourd'hui",i:'box',tile:()=>PT.out},
+    avenir:{t:'À venir',i:'truck',sub:WKN()+' prochains jours',link:avLink,body:()=>weekHTML()},
+    dbar:{t:'Raccourcis',i:'grid',keys:(unk.length?['al']:[]).concat(['top','hs','loss']),inner:()=>PT.dbar.replace(/^<div class="dbar"[^>]*>/,'').replace(/<\/div>$/,''),tile:(ex=[])=>{const inner=PT.dbar.replace(/^<div class="dbar"[^>]*>/,'').replace(/<\/div>$/,'');const more=ex.filter(o=>!['top','hs','loss','unk'].includes(o.k)).map(o=>`<button class="dbar-b wgxb" ${o.k==='qc'?`data-act="wgtab" data-g="${o.g}" data-n="${o.n}"`:`data-act="dpanel" data-k="w_${o.k}"`}>${ic(o.i)}<span>${esc(o.t)}</span></button>`).join('');return `<div class="wgsc">${PT.dbar}<details class="dbarm"><summary>${ic('grid')}<span>Raccourcis</span>${ic('r')}</summary><div class="dbarml">${inner}${more}</div></details></div>`}},
+    evs:dp('evs'),manl:{...dp('man'),t:'Liste des manques'},unk:{...dp('al'),t:'Mots non reconnus'},ret:dp('ret'),top:dp('top'),hs:dp('hs'),loss:dp('loss'),invs:dp('invs')};
+  // les widgets rangés dans les raccourcis s'ouvrent dans une fenêtre, comme les autres raccourcis
+  Object.keys(W).forEach(k=>{if(k!=='qc'&&k!=='dbar')Object.defineProperty(DPANELS,'w_'+k,{configurable:true,enumerable:false,get:()=>({t:W[k].t,i:W[k].i,h:W[k].tile?W[k].tile():W[k].body()})})});
+  return dashGrid(W,sec);
 };
+/* ---------- tableau de bord en widgets (PC) : grille aimantée, disposition propre à chaque appareil ---------- */
+const WG_SIZE={al:[12,3],qc:[12,8],next:[4,6],man:[4,6],out:[4,6],avenir:[12,13],dbar:[12,3],evs:[6,12],manl:[6,8],unk:[6,6],ret:[6,8],top:[6,10],hs:[6,8],loss:[6,8],invs:[6,8]};
+const WG_MIN={next:[2,3],man:[2,3],out:[2,3],al:[2,2],dbar:[2,2]};
+const WG_DEF=()=>[['al',0,0],['qc',0,3],['next',0,11],['man',4,11],['out',8,11],['avenir',0,17],['dbar',0,30]].map(([k,x,y])=>({i:k,ids:[k],x,y,w:WG_SIZE[k][0],h:WG_SIZE[k][1],a:0}));
+const WG_KEY='si_dash_v1';
+function wgLoad(){let L=null;try{L=JSON.parse(localStorage.getItem(WG_KEY)||'null')}catch(e){}
+  if(!Array.isArray(L))return WG_DEF();const seen=new Set();
+  L=L.filter(it=>it&&Array.isArray(it.ids)).map(it=>({...it,ids:it.ids.filter(k=>WG_SIZE[k]&&!seen.has(k)&&seen.add(k))})).filter(it=>it.ids.length);
+  L.forEach(it=>{it.w=Math.max(1,Math.min(12,+it.w||6));it.x=Math.max(0,Math.min(12-it.w,+it.x||0));it.y=Math.max(0,+it.y||0);it.h=Math.max(2,+it.h||4);it.a=Math.max(0,+it.a||0)});
+  return wgFlow(L)}
+function wgSave(L){try{localStorage.setItem(WG_KEY,JSON.stringify(L))}catch(e){}}
+const wgHit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+// range les cadres vers le haut sans chevauchement ; « fixe » garde sa place (celui qu'on déplace)
+function wgFlow(L,fixe){const pl=[];const f=fixe?L.find(it=>it.i===fixe):null;if(f)pl.push(f);
+  L.filter(it=>it!==f).sort((a,b)=>a.y-b.y||a.x-b.x).forEach(it=>{it.y=0;while(pl.some(p=>wgHit(it,p)))it.y++;pl.push(it)});
+  if(f){while(f.y>0&&!L.some(o=>o!==f&&wgHit({...f,y:f.y-1},o)))f.y--}
+  return L}
+function wgMenu(W,L){const used=new Set(L.flatMap(it=>it.ids)),free=Object.keys(W).filter(k=>!used.has(k));
+  return `<div class="wgmenu" role="menu"><small>Ajouter au tableau de bord</small>${free.length?`<div class="wgmg">${free.map(k=>`<button role="menuitem" data-act="wgadd" data-k="${k}"><span class="wgmi">${ic(W[k].i)}</span><span>${esc(W[k].t)}</span></button>`).join('')}</div>`:'<span class="h">Tous les widgets sont déjà affichés.</span>'}</div>`}
+let W_T=k=>k;
+function dashGrid(W,sec){W_T=k=>(W[k]&&W[k].t)||k;const L=wgLoad(),E=!!U.dedit;
+  const one=(k,inGrp)=>{const d=W[k];return d.tile?d.tile():inGrp?d.body():sec(d.i,d.t,d.sub||'',d.body(),{cls:d.cls,link:d.link})};
+  // petits widgets (et raccourcis) : en rectangle bas, rendu « raccourcis » (boutons, ou menu déroulant si étroit) ; dès qu'il y a de la hauteur, des pages avec flèches ; en très grand, côte à côte
+  const small=it=>{const hasDb=it.ids.includes('dbar'),E2=[];
+    it.ids.forEach(x=>{if(x==='dbar')W.dbar.keys.forEach(k=>{const P0=DPANELS[k];E2.push({k,t:P0.t,i:P0.i,h:P0.h,tl:false})});else{const d=W[x];E2.push({k:x,t:d.t,i:d.i,h:d.tile?d.tile():d.body(),tl:!!d.tile,cls:d.cls})}});
+    const n=E2.length,a=Math.min(it.a||0,n-1);
+    const btns=(hasDb?W.dbar.inner():'')+it.ids.filter(x=>x!=='dbar'&&!(hasDb&&['top','hs','loss','unk'].includes(x))).map(x=>`<button class="dbar-b" data-act="dpanel" data-k="w_${x}">${ic(W[x].i)}<span>${esc(W[x].t)}</span></button>`).join('');
+    const title=hasDb?'Raccourcis':it.ids.map(x=>W[x].t).join(' · ');
+    const short=`<div class="wgsc"><div class="dbar">${btns}</div><details class="dbarm"><summary>${ic(hasDb?'grid':W[it.ids[0]].i)}<span>${esc(title)}</span>${ic('r')}</summary><div class="dbarml">${btns}</div></details></div>`;
+    const arr=d=>n>1?`<button class="wgpa2" data-act="wgpg" data-g="${it.i}" data-c="${n}" data-d="${d}" aria-label="${d<0?'Page précédente':'Page suivante'}">${ic(d<0?'l':'r')}</button>`:'';
+    const m=Math.min(n,3),chunks=Math.ceil(n/3),ci=Math.floor(a/3),ck=Math.min(3,n-ci*3);
+    const panes=E2.map((e,j)=>`<div class="wgpane${j===a?' on':''}${Math.floor(j/3)===ci?' ck':''}${e.tl?' tl':''} ${e.cls||''}"><div class="wgph2">${arr(-1)}<span class="wgpt">${ic(e.i)}<b>${esc(e.t)}</b></span>${arr(1)}</div><div class="wgpb">${e.h}</div></div>`).join('');
+    const pager=n>1?`<div class="wgpg"><button class="wgpa l" data-act="wgpg" data-g="${it.i}" data-c="${n}" data-d="-1" aria-label="Page précédente">${ic('l')}</button><span class="wgdots">${E2.map((e,j)=>`<button class="${j===a?'on':''}" data-act="wgtab" data-g="${it.i}" data-n="${j}" aria-label="${esc(e.t)}"></button>`).join('')}</span><button class="wgpa r" data-act="wgpg" data-g="${it.i}" data-c="${n}" data-d="1" aria-label="Page suivante">${ic('r')}</button></div>`:'';
+    // en large : 3 par page au maximum, la dernière page se partage selon ce qu'il reste
+    const pagerW=chunks>1?`<div class="wgpg wgpgw"><button class="wgpa l" data-act="wgpg" data-w="1" data-g="${it.i}" data-c="${n}" data-d="-1" aria-label="Widgets précédents">${ic('l')}</button><span class="wgdots">${[...Array(chunks)].map((_,k)=>`<button class="${k===ci?'on':''}" data-act="wgtab" data-g="${it.i}" data-n="${k*3}" aria-label="Page ${k+1}"></button>`).join('')}</span><button class="wgpa r" data-act="wgpg" data-w="1" data-g="${it.i}" data-c="${n}" data-d="1" aria-label="Widgets suivants">${ic('r')}</button></div>`:'';
+    return `<section class="card dsec wgrp wgsm wgsx wgm${m}" style="--ck:${ck}">${short}<div class="dsb wgpanes">${panes}</div>${pager}${pagerW}</section>`};
+  // groupe : côte à côte s'il y a la place, sinon onglets, et liste déroulante en tout petit (choix fait par le cadre lui-même)
+  const box=it=>{if(it.ids.length===1&&it.ids[0]!=='dbar')return one(it.ids[0]);if(!it.ids.some(x=>x==='qc'||x==='avenir'))return small(it);const n=it.ids.length,a=Math.min(it.a||0,n-1),k=it.ids[a],d=W[k];
+    const pane=(x,i)=>{const dx=W[x],body=x==='dbar'?dx.tile(it.ids.map((y,j)=>({g:it.i,n:j,t:W[y].t,i:W[y].i,k:y})).filter(o=>o.k!=='dbar')):dx.tile?dx.tile():dx.body();
+      return `<div class="wgpane${i===a?' on':''}${dx.tile?' tl':''} ${dx.cls||''}" data-k="${x}"><div class="wgph2">${ic(dx.i)}<b>${esc(dx.t)}</b>${dx.link||''}</div><div class="wgpb">${body}</div></div>`};
+    const big=it.ids.some(x=>x==='qc'||x==='avenir'),tabs=it.ids.map((x,j)=>`<button class="${big?'':'wgtab'}${j===a?' on':''}" role="tab" aria-selected="${j===a}" data-act="wgtab" data-g="${it.i}" data-n="${j}">${big?'':ic(W[x].i)}<span>${esc(W[x].t)}</span></button>`).join('');
+    const pager=big?'':`<div class="wgpg"><button class="wgpa l" data-act="wgpg" data-g="${it.i}" data-d="-1" aria-label="Page précédente">${ic('l')}</button><span class="wgdots">${it.ids.map((x,j)=>`<button class="${j===a?'on':''}" data-act="wgtab" data-g="${it.i}" data-n="${j}" aria-label="${esc(W[x].t)}"></button>`).join('')}</span><button class="wgpa r" data-act="wgpg" data-g="${it.i}" data-d="1" aria-label="Page suivante">${ic('r')}</button></div>`;
+    return `<section class="card dsec wgrp wgn${Math.min(n,4)} ${big?'wgbig':'wgsm'}${it.ids.includes('dbar')?' wghdb':''}${k==='dbar'?' wgadb':''}"><header class="dsh wgtabs" role="tablist">${big?`<div class="seg wgseg">${tabs}</div>`:tabs}<select class="in wgtsel" data-wgtsel="${it.i}" aria-label="Choisir le widget affiché">${it.ids.map((x,j)=>`<option value="${j}"${j===a?' selected':''}>${esc(W[x].t)}</option>`).join('')}</select>${d.link?`<span class="wgtl">${d.link}</span>`:''}</header><div class="dsb wgpanes">${it.ids.map(pane).join('')}</div>${pager}</section>`};
+  const bar=it=>{const others=L.filter(o=>o!==it),nm=it.ids.map(k=>esc(W[k].t)).join(' + ');
+    const pop=U.wgpop===it.i?`<div class="wgpop" role="menu">${it.ids.length>1?`<small>Sortir du groupe</small>${it.ids.map(k=>`<button role="menuitem" data-act="wgsplit" data-g="${it.i}" data-k="${k}">${ic(W[k].i)}<span>${esc(W[k].t)}</span></button>`).join('')}`:''}${others.length?`<small>Mettre en onglets avec</small>${others.map(o=>`<button role="menuitem" data-act="wggrp" data-g="${it.i}" data-t="${o.i}">${ic(W[o.ids[0]].i)}<span>${esc(o.ids.map(k=>W[k].t).join(' + '))}</span></button>`).join('')}`:''}</div>`:'';
+    const chips=it.ids.length>1?`<div class="wgchips" title="Glisse un nom hors du cadre pour sortir ce widget du groupe">${it.ids.map(k=>`<span class="wgchip" data-wgout="${it.i}" data-k="${k}" title="Tire « ${esc(W[k].t)} » hors du cadre pour le sortir du groupe">${ic(W[k].i)}<span>${esc(W[k].t)}</span></span>`).join('')}</div>`:'';
+    return `<div class="wged" data-wgdrag="${it.i}" aria-label="${nm} : glisse pour déplacer">${chips}<span class="wgname">${ic('grip')}${nm}</span>
+      <button class="wgbtn wgdel" data-act="wgdel" data-g="${it.i}" aria-label="Enlever « ${nm} »" title="Enlever">${ic('minus')}</button>
+      <span class="wgrs" data-wgrs="${it.i}" title="Tire pour agrandir" aria-hidden="true"></span></div>`};
+  const tool=E?`<div class="wgdock" role="toolbar" aria-label="Personnaliser le tableau de bord"><span class="wgdtip">${ic('hand')}<span>Glisse pour déplacer · coin pour agrandir · dépose sur un autre pour grouper · tire un nom hors d'un groupe pour le sortir</span></span><span class="wgaddw"><button class="wgdb" data-act="wgaddm" aria-expanded="${!!U.wgadd}">${ic('plus')}Ajouter</button>${U.wgadd?wgMenu(W,L):''}</span><button class="wgdb" data-act="wgreset">${ic('sync')}D'origine</button><button class="wgdb pri" data-act="wgedit">${ic('check')}Terminé</button></div>`
+    :`<button class="wgperso" data-act="wgedit" title="Déplacer, agrandir, enlever ou regrouper les cadres">${ic('grid')}<span>Personnaliser</span></button>`;
+  return `<div class="dash wdash${E?' editing':''}">${tool}<div class="wgrid${E?' edit':''}" id="wgrid">${[...L].sort((a,b)=>a.y-b.y||a.x-b.x).map(it=>`<div class="wg" data-g="${it.i}" style="grid-column:${it.x+1}/span ${it.w};grid-row:${it.y+1}/span ${it.h}">${box(it)}${E?bar(it):''}</div>`).join('')}${!L.length?`<div class="empty" style="grid-column:1/-1">Tableau de bord vide : clique « Personnaliser » puis « Ajouter un widget ».</div>`:''}</div></div>`}
+const WD={on:false};
+document.addEventListener('change',e=>{const s=e.target.closest('[data-wgtsel]');if(!s)return;const L=wgLoad(),it=L.find(x=>x.i===s.dataset.wgtsel);if(!it)return;it.a=+s.value||0;wgSave(L);render()});
+function wgMerge(aId,bId){const L=wgLoad(),a=L.find(x=>x.i===aId),b=L.find(x=>x.i===bId);if(!a||!b||a===b)return;
+  b.ids.push(...a.ids);b.a=b.ids.length-1;b.w=Math.max(b.w,a.w);b.h=Math.max(b.h,a.h)+(b.ids.length===a.ids.length+1?2:0);if(b.x+b.w>12)b.x=12-b.w;L.splice(L.indexOf(a),1);if(WG_SIZE[b.i])b.i='g'+uid();
+  U.wgpop=null;wgSave(wgFlow(L,b.i));render();toast('Regroupés en onglets')}
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+// déplace les cadres en douceur vers leur nouvelle place (technique FLIP, animation native du navigateur)
+function wgApply(L,skip){const els=[...WD.grid.querySelectorAll('.wg')],before=new Map(els.map(el=>[el,el.getBoundingClientRect()]));
+  els.forEach(el=>{const x=L.find(y=>y.i===el.dataset.g);if(x&&el!==skip)wgPos(el,x)});
+  if(RM())return;els.forEach(el=>{if(el===skip)return;const a=before.get(el),b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
+    el.animate([{transform:`translate(${dx/ZF}px,${dy/ZF}px)`},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+// une tuile (prochain départ, manques, sorti…) n'est jamais plus petite que son contenu
+function wgFit(){const g=$('#wgrid');if(!g||WD.on||getComputedStyle(g).display!=='grid')return;const L=wgLoad();let ch=false;
+  g.querySelectorAll('.wg').forEach(el=>{const c=el.firstElementChild,it=L.find(x=>x.i===el.dataset.g);if(!c||!it||!c.matches('.wgsc'))return;
+    const need=Math.ceil((c.scrollHeight+16)/32);if(need>it.h){it.h=need;ch=true}});
+  if(ch){wgFlow(L);wgSave(L);g.querySelectorAll('.wg').forEach(el=>{const it=L.find(x=>x.i===el.dataset.g);if(it)wgPos(el,it)})}}
+function wgPos(el,it){el.style.gridColumn=(it.x+1)+'/span '+it.w;el.style.gridRow=(it.y+1)+'/span '+it.h}
+function wgStart(g,rs,cx,cy){const grid=$('#wgrid'),el=grid&&grid.querySelector(`.wg[data-g="${g}"]`);if(!grid||!el)return false;const L=wgLoad(),it=L.find(x=>x.i===g);if(!it)return false;
+  const ph=document.createElement('div');ph.className='wgph';wgPos(ph,it);grid.appendChild(ph);
+  let sc=grid.parentElement;while(sc&&sc!==document.body&&!/(auto|scroll)/.test(getComputedStyle(sc).overflowY))sc=sc.parentElement;sc=sc&&sc!==document.body?sc:document.scrollingElement;
+  Object.assign(WD,{on:true,tg:null,key:'',sc,st0:sc.scrollTop,g,rs:!!rs,sx:cx,sy:cy,L0:JSON.stringify(L),it0:{...it},el,ph,grid,cw:(grid.offsetWidth+16)/12,rh:32,L:null});
+  el.classList.add('wgmv');document.body.classList.add('wgdrag');return true}
+// sortir un widget d'un groupe : on attrape sa pastille, on sort du cadre, il se détache et suit la souris
+const WP={on:false};
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-wgout]');if(!c||MOB||e.button>0)return;const w=c.closest('.wg');if(!w)return;
+  Object.assign(WP,{on:true,g:c.dataset.wgout,k:c.dataset.k,r:w.getBoundingClientRect(),chip:c});c.classList.add('grab');document.body.classList.add('wgdrag');e.preventDefault();e.stopPropagation()},true);
+document.addEventListener('pointermove',e=>{if(!WP.on)return;const r=WP.r,m=12;if(e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m)return;
+  WP.on=false;const L=wgLoad(),it=L.find(x=>x.i===WP.g);if(!it||it.ids.length<2){render();return}const k=WP.k;it.ids=it.ids.filter(x=>x!==k);it.a=0;
+  const grid=$('#wgrid'),gr=grid.getBoundingClientRect(),cw=(grid.offsetWidth+16)/12,rh=32,[w,h]=WG_SIZE[k];
+  const nx=Math.max(0,Math.min(12-w,Math.round((e.clientX-gr.left)/ZF/cw-w/2))),ny=Math.max(0,Math.round((e.clientY-gr.top)/ZF/rh-1));
+  L.push({i:k,ids:[k],x:nx,y:ny,w,h,a:0});wgSave(wgFlow(L));render();
+  if(wgStart(k,false,e.clientX,e.clientY)){WD.it0=wgLoad().find(x=>x.i===k)||WD.it0}toast('« '+W_T(k)+' » sorti du groupe : pose-le où tu veux')},true);
+document.addEventListener('pointerup',()=>{if(WP.on){WP.on=false;document.body.classList.remove('wgdrag');WP.chip&&WP.chip.classList.remove('grab')}},true);
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-wgrs]')||e.target.closest('[data-wgdrag]');if(!h||MOB||e.button>0)return;if(e.target.closest('select,button,.wgpop,[data-wgout]'))return;if(U.wgpop){U.wgpop=null}
+  if(wgStart(h.dataset.wgdrag||h.dataset.wgrs,!!h.dataset.wgrs,e.clientX,e.clientY))e.preventDefault()},true);
+document.addEventListener('pointermove',e=>{if(!WD.on)return;if(e.clientY>innerHeight-70)WD.sc.scrollTop+=18;else if(e.clientY<90)WD.sc.scrollTop-=18;
+  const dx=(e.clientX-WD.sx)/ZF,dy=(e.clientY-WD.sy)/ZF+(WD.sc.scrollTop-WD.st0),o=WD.it0;
+  const L=JSON.parse(WD.L0),it=L.find(x=>x.i===WD.g),mn=WG_MIN[it.ids[0]]||[2,3];
+  if(WD.rs){it.w=Math.max(mn[0],Math.min(12-o.x,Math.round(o.w+dx/WD.cw)));it.h=Math.max(mn[1],Math.round(o.h+dy/WD.rh))}
+  else{WD.el.style.transform=`translate(${dx}px,${dy}px) rotate(.6deg)`;
+    // au-dessus du centre d'un autre cadre : on propose de regrouper en onglets
+    // la cible se repère sur la disposition de départ (sinon elle se pousse sous le pointeur)
+    const gr=WD.grid.getBoundingClientRect(),gx=(e.clientX-gr.left)/ZF/WD.cw,gy=(e.clientY-gr.top)/ZF/WD.rh,L0=JSON.parse(WD.L0);
+    const hit=L0.find(o=>{if(o.i===WD.g)return false;const fx=(gx-o.x)/o.w,fy=(gy-o.y)/o.h;return fx>.2&&fx<.8&&fy>.2&&fy<.8});const tg=hit?hit.i:null;
+    if(tg!==WD.tg){WD.grid.querySelectorAll('.wgtarget').forEach(x=>x.classList.remove('wgtarget'));WD.tg=tg;WD.ph.hidden=!!tg;
+      if(tg){WD.key='';wgApply(L0,WD.el);WD.grid.querySelector(`.wg[data-g="${tg}"]`).classList.add('wgtarget')}}
+    if(tg)return;
+    it.x=Math.max(0,Math.min(12-o.w,Math.round(o.x+dx/WD.cw)));it.y=Math.max(0,Math.round(o.y+dy/WD.rh))}
+  wgFlow(L,WD.g);const key=L.map(x=>x.i+x.x+','+x.y+','+x.w+','+x.h).join('|');if(key===WD.key)return;WD.key=key;WD.L=L;
+  wgApply(L,WD.rs?null:WD.el);wgPos(WD.ph,it)},true);
+const wgEnd=ok=>{if(!WD.on)return;WD.on=false;document.body.classList.remove('wgdrag');if(ok&&WD.tg){const a=WD.g,b=WD.tg;WD.tg=null;wgMerge(a,b);return}if(ok&&WD.L)wgSave(WD.L);render()};
+document.addEventListener('pointerup',()=>wgEnd(true),true);
+document.addEventListener('pointercancel',()=>wgEnd(false),true);
 function stockInfo(p){
   const days=spanDays(),a0=days[0],b0=days[days.length-1];let u=0,wd=a0;
   for(const d of days){const x=usage(p.id,d);if(x>u){u=x;wd=d}}
@@ -2444,8 +2796,8 @@ function drawR(){
   const H=(a,b)=>a||b?[hh(a),hh(b)].filter(Boolean).join(' – '):'Toute la journée';
   const back=r.e<=TODAY||(r.ds&&r.ds<=TODAY);
   const step=(k,lab,date,hours,extra)=>`<div class="rstep ${k}"><span class="rsk">${ic(k==='dm'?'back':k==='ret'?'box':'truck')}${lab}</span><b class="rsd">${date}</b><span class="rsh">${hours}</span>${extra||''}</div>`;
-  const tl=ev.dm?step('mo','Montage',D(r.ms,r.me),H(ev.t0,ev.t1))+`<span class="rarrow">${ic('r')}</span>`+(r.ds?step('dm','Démontage',D(r.ds,r.de),H(ev.dm.t0,ev.dm.t1)):step('dm todo','Démontage','À planifier','Le matériel reste bloqué',`<button class="btn sm pri" data-act="redit" data-id="${ev.id}">Choisir la date</button>`))
-    :step('mo','Chantier',D(r.s,r.e),H(ev.t0,ev.t1))+`<span class="rarrow">${ic('r')}</span>`+step('ret','Retour au dépôt',fmt(r.back,{weekday:'long',day:'numeric',month:'long'}),'dispo le '+fmt(r.free,{day:'numeric',month:'short'}));
+  const tl=ev.dm?step('mo',K1(ev),D(r.ms,r.me),H(ev.t0,ev.t1))+`<span class="rarrow">${ic('r')}</span>`+(r.ds?step('dm',K2(ev),D(r.ds,r.de),H(ev.dm.t0,ev.dm.t1)):step('dm todo',K2(ev),'À planifier','Le matériel reste bloqué',`<button class="btn sm pri" data-act="redit" data-id="${ev.id}">Choisir la date</button>`))
+    :step('mo',isLiv(ev)?'Livraison':'Chantier',D(r.s,r.e),H(ev.t0,ev.t1))+`<span class="rarrow">${ic('r')}</span>`+step('ret','Retour au dépôt',fmt(r.back,{weekday:'long',day:'numeric',month:'long'}),'dispo le '+fmt(r.free,{day:'numeric',month:'short'}));
   $('#modal').innerHTML=`<div class="ov"><div class="dlg rsheet" role="dialog" aria-modal="true" aria-labelledby="mt" style="width:min(760px,100%);--c:${c}">
     <div class="rtop"><div class="rtl"><span class="st ${st.cls}">${st.txt}</span><h3 id="mt">${esc(ev.title)}</h3><div class="rmeta">${ev.lieu?mapLnk(ev.lieu):'<span class="h">Pas de lieu</span>'}<span class="chip">${ic(g?'link':'hand')} ${esc(srcName(ev))}</span></div></div><button class="ib" data-act="close" aria-label="Fermer">${ic('x')}</button></div>
     <div class="rtline">${tl}</div>
@@ -2601,7 +2953,7 @@ function readHTML(){
     ${items?'<h5 style="margin-top:10px">Total du matériel</h5>'+items:(d.desc.trim()?'<p class="h">Aucun produit du stock reconnu.</p>':'')}
     ${ambHTML(p)}
     ${unk}
-    ${Object.keys(p.items).length?`<p class="h" style="margin:10px 0 0">${r.tbd?`Bloqué à partir du ${fmt(r.s)}, jusqu'au démontage (date à définir).`:r.ds?`Bloqué du ${fmt(r.s)} (montage) au ${fmt(r.de)} (démontage) : récupéré le ${fmt(r.back)}, de nouveau dispo le ${fmt(r.free)}`:`Bloqué du ${fmt(r.s)} au ${fmt(r.e)} : récupéré le ${fmt(r.back)}, de nouveau dispo le ${fmt(r.free)}`}</p>`:''}`;
+    ${Object.keys(p.items).length?`<p class="h" style="margin:10px 0 0">${r.tbd?`Bloqué à partir du ${fmt(r.s)}, jusqu'${KW(d).au_b} (date à définir).`:r.ds?`Bloqué du ${fmt(r.s)} (${KW(d).a}) au ${fmt(r.de)} (${KW(d).b}) : récupéré le ${fmt(r.back)}, de nouveau dispo le ${fmt(r.free)}`:`Bloqué du ${fmt(r.s)} au ${fmt(r.e)} : récupéré le ${fmt(r.back)}, de nouveau dispo le ${fmt(r.free)}`}</p>`:''}`;
 }
 // choix des dates d'un chantier : un bouton, un calendrier qui se déplie, des raccourcis, et les heures en liste
 function eDates(){const d=MD.d,ro=d.src==='google',a=d.start<=d.end?d.start:d.end,b=d.start<=d.end?d.end:d.start,n=diff(a,b)+1,F=x=>fmt(x,{weekday:'short',day:'numeric',month:'short'});
@@ -2620,23 +2972,23 @@ function eDates(){const d=MD.d,ro=d.src==='google',a=d.start<=d.end?d.start:d.en
 // ---- démontage ----
 function dmHTML(){const d=MD.d;if(d.src==='google')return '';const mode=!d.dm?'none':dmTbd(d)?'tbd':'date',r=rng(d);
   const ch=(v,l)=>`<button type="button" class="chip${mode===v?' on':''}" data-act="dmmode" data-v="${v}">${l}</button>`;
-  const hint=mode==='tbd'?`Le matériel reste bloqué à partir du ${fmt(r.ms)} tant que la date n'est pas mise. Pour la mettre plus tard : ouvre ce chantier, ou fais « Nouveau chantier » › « Démontage ».`:mode==='none'?'Le démontage se fait à la fin du montage : le matériel revient ce jour-là.':`Le matériel reste sur place jusqu'au démontage et revient le ${fmt(r.de)}`;
-  return `<div class="qcq">${ch('tbd','À définir')}${ch('none','À la fin du montage')}${ch('date','Choisir la date')}</div>${mode==='date'?`<div style="margin-top:8px">${dmDates()}</div>`:''}<span class="h">${hint}</span>`}
+  const w=KW(d);const hint=mode==='tbd'?`Le matériel reste bloqué à partir du ${fmt(r.ms)} tant que la date n'est pas mise. Pour la mettre plus tard : ouvre ce chantier, ou fais « Nouveau chantier » › « Démontage / Reprise ».`:mode==='none'?`${isLiv(d)?'La reprise':'Le démontage'} se fait à la fin ${w.du_a} : le matériel revient ce jour-là.`:`Le matériel reste sur place jusqu'${w.au_b} et revient le ${fmt(r.de)}`;
+  return `<div class="qcq">${ch('tbd','À définir')}${ch('none','À la fin '+w.du_a)}${ch('date','Choisir la date')}</div>${mode==='date'?`<div style="margin-top:8px">${dmDates()}</div>`:''}<span class="h">${hint}</span>`}
 function dmDates(){const d=MD.d,dm=d.dm,a=dm.start,b=dm.end&&dm.end>=a?dm.end:a,n=diff(a,b)+1,F=x=>fmt(x,{weekday:'short',day:'numeric',month:'short'}),me=rng(d).me;
   const opts=v=>{const L=[];for(let m=0;m<1440;m+=30)L.push(String(Math.floor(m/60)).padStart(2,'0')+':'+(m%60?'30':'00'));if(v&&!L.includes(v))L.push(v);L.sort();return `<option value=""${!v?' selected':''}>Pas d'heure</option>`+L.map(x=>`<option value="${x}"${x===v?' selected':''}>${hh(x)}</option>`).join('')};
   const lab=`${ic('cal')}${n===1?`<span>Le</span>${F(a)}`:`<span>Du</span>${F(a)} <span>au</span>${F(b)}`}<em>${n} jour${n>1?'s':''}</em>`;
-  const quick=[['Dernier jour du montage',me],['Le lendemain',add(me,1)],['Une semaine après',add(me,7)]];
+  const quick=[['Dernier jour '+KW(d).du_a,me],['Le lendemain',add(me,1)],['Une semaine après',add(me,7)]];
   let cal='';if(U.dmp){const m=U.dmm||a.slice(0,7),[y,mo]=m.split('-').map(Number),f=`${y}-${pad(mo)}-01`;let x=add(f,-((dt(f).getDay()+6)%7)),g='';const A=U.dmpk||a,B=U.dmpk||b,ms=rng(d).ms;
     for(let i=0;i<42;i++){const sel=x===A||x===B,inr=x>A&&x<B,off=x<ms;g+=`<button class="${x.slice(0,7)!==m?'o ':''}${x===TODAY?'t ':''}${sel?'s':inr?'r':''}" data-act="dmday" data-d="${x}"${off?' disabled':''}>${dt(x).getDate()}</button>`;x=add(x,1)}
-    cal=`<div class="edcal"><div class="dph"><button class="ib" data-act="dmmon" data-v="-1" aria-label="Mois précédent">${ic('l')}</button><span>${new Date(y,mo-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</span><button class="ib" data-act="dmmon" data-v="1" aria-label="Mois suivant">${ic('r')}</button></div><div class="dphint">${U.dmpk?`Début du démontage : <b>${fmt(U.dmpk,{day:'numeric',month:'short'})}</b>. Clique le dernier jour (ou le même pour un seul jour).`:'Clique le premier jour du démontage, puis le dernier.'}</div><div class="dpg">${['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')}${g}</div><button type="button" class="btn pri dpx" data-act="dmp">Valider</button></div>`}
+    cal=`<div class="edcal"><div class="dph"><button class="ib" data-act="dmmon" data-v="-1" aria-label="Mois précédent">${ic('l')}</button><span>${new Date(y,mo-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</span><button class="ib" data-act="dmmon" data-v="1" aria-label="Mois suivant">${ic('r')}</button></div><div class="dphint">${U.dmpk?`Début ${KW(d).du_b} : <b>${fmt(U.dmpk,{day:'numeric',month:'short'})}</b>. Clique le dernier jour (ou le même pour un seul jour).`:'Clique le premier jour '+KW(d).du_b+', puis le dernier.'}</div><div class="dpg">${['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')}${g}</div><button type="button" class="btn pri dpx" data-act="dmp">Valider</button></div>`}
   return `<div class="edr"><button type="button" class="qcdb${U.dmp?' on':''}" data-act="dmp">${lab}</button>
-    <span class="edtt"><label class="edt">De<select class="in" data-dm="t0" aria-label="Heure de début du démontage">${opts(dm.t0||'')}</select></label><label class="edt">à<select class="in" data-dm="t1" aria-label="Heure de fin du démontage">${opts(dm.t1||'')}</select></label></span></div>
+    <span class="edtt"><label class="edt">De<select class="in" data-dm="t0" aria-label="Heure de début ${KW(d).du_b}">${opts(dm.t0||'')}</select></label><label class="edt">à<select class="in" data-dm="t1" aria-label="Heure de fin ${KW(d).du_b}">${opts(dm.t1||'')}</select></label></span></div>
     <div class="qcq" style="margin-top:8px">${quick.map(([l,x])=>`<button type="button" class="chip${x===a&&x===b?' on':''}" data-act="dmq" data-a="${x}">${l}</button>`).join('')}</div>${cal}`}
 function dmRedraw(){const w=$('#dmw');if(w)w.innerHTML=dmHTML();if(typeof redrawRead==='function')redrawRead()}
 // « Nouveau chantier » › « Démontage » : les chantiers qui n'ont pas encore de date de démontage
 function dmPendHTML(){const L=S.events.filter(dmTbd).sort((a,b)=>rng(a).ms<rng(b).ms?-1:1);
-  if(!L.length)return `<div class="empty">Aucun chantier en attente de démontage : ils ont tous une date.</div>`;
-  return `<p class="h" style="margin:0 0 8px">Choisis le chantier dont tu planifies le démontage :</p><div class="dmlist">${L.map(e=>{const r=rng(e);return `<button class="dmpick" data-act="dmpick" data-id="${e.id}" style="--c:${evColor(e)}"><b>${esc(e.title)}</b><span class="h">Montage ${r.ms===r.me?'le '+fmt(r.ms):'du '+fmt(r.ms)+' au '+fmt(r.me)}${e.lieu?' · '+esc(e.lieu):''}</span></button>`}).join('')}</div>`}
+  if(!L.length)return `<div class="empty">Aucun chantier en attente de démontage ou de reprise : ils ont tous une date.</div>`;
+  return `<p class="h" style="margin:0 0 8px">Choisis le chantier dont tu planifies le démontage ou la reprise :</p><div class="dmlist">${L.map(e=>{const r=rng(e);return `<button class="dmpick" data-act="dmpick" data-id="${e.id}" style="--c:${evColor(e)}"><b>${esc(e.title)}</b><span class="h">${K1(e)} ${r.ms===r.me?'le '+fmt(r.ms):'du '+fmt(r.ms)+' au '+fmt(r.me)}${e.lieu?' · '+esc(e.lieu):''}</span></button>`}).join('')}</div>`}
 function edRedraw(){const w=$('#edw');if(w)w.innerHTML=eDates();const w2=$('#dmw');if(w2)w2.innerHTML=dmHTML();if(typeof redrawRead==='function')redrawRead()}
 function drawE(){
   const d=MD.d;
@@ -2644,11 +2996,11 @@ function drawE(){
     <div class="dh"><h3 id="mt">${d.id?esc(d.title):'Nouveau chantier'}</h3><span class="chip">${esc(srcName(d))}</span><button class="ib" data-act="close" aria-label="Fermer">${ic('x')}</button></div>
     <div class="db"><div>
       ${d.src==='google'?`<div class="info">${ic('link')}<span>Vient de l'agenda « ${esc(srcName(d))} » : le nom, les dates, le lieu et la description se modifient dans l'agenda et sont mis à jour à chaque synchro. Ici, tu peux ajouter du matériel à la main.</span></div>`:''}
-      ${!d.id&&d.src!=='google'?`<div class="f"><label>Type</label><div class="qcq etype">${[['mo','Montage'],['dm','Démontage']].map(([v,l])=>`<button type="button" class="chip${(U.etype||'mo')===v?' on':''}" data-act="etype" data-v="${v}">${l}</button>`).join('')}</div></div>`:''}
-      ${!d.id&&U.etype==='dm'?'':`<div class="f"><label for="e-title">Nom du chantier</label><input class="in" id="e-title" ${d.src==='google'?'readonly':''} data-ev="title" value="${esc(d.title)}" placeholder="Ex : Mariage Durand – Château"></div>`}
+      ${!d.id&&d.src!=='google'?`<div class="f"><label>Type</label><div class="qcq etype">${[['mo','Montage / Livraison'],['dm','Démontage / Reprise']].map(([v,l])=>`<button type="button" class="chip${(U.etype||'mo')===v?' on':''}" data-act="etype" data-v="${v}">${l}</button>`).join('')}</div></div>`:''}
+      ${!d.id&&U.etype==='dm'?'':`<div class="f"><label for="e-title">Nom du chantier</label><input class="in" id="e-title" ${d.src==='google'?'readonly':''} data-ev="title" value="${esc(d.title)}" placeholder="Ex : Mariage Durand – Château"></div><div class="f"><label>Catégorie</label><div class="qcq etype ecat">${[['mo','Montage'],['liv','Livraison']].map(([v,l])=>`<button type="button" class="chip${(isLiv(d)?'liv':'mo')===v?' on':''}" data-act="ecat" data-v="${v}">${l}</button>`).join('')}</div><span class="h">${isLiv(d)?'On livre le matériel, puis on vient le reprendre.':'On monte sur place, puis on vient démonter.'}</span></div>`}
       ${!d.id&&U.etype==='dm'?dmPendHTML():`
-      <div class="f"><label>${d.dm?'Montage':'Dates et heures'}</label><div id="edw">${eDates()}</div></div>
-      ${d.src!=='google'?`<div class="f"><label>Démontage</label><div id="dmw">${dmHTML()}</div></div>`:''}
+      <div class="f"><label>${d.dm||isLiv(d)?K1(d):'Dates et heures'}</label><div id="edw">${eDates()}</div></div>
+      ${d.src!=='google'?`<div class="f"><label>${K2(d)}</label><div id="dmw">${dmHTML()}</div></div>`:''}
       <div class="f"><label for="e-l">Lieu</label><input class="in" id="e-l" ${d.src==='google'?'readonly':''} data-ev="lieu" value="${esc(d.lieu)}" placeholder="Ex : Segré-en-Anjou Bleu"><span class="h" id="e-lmap">${mapLnk(d.lieu,'Voir l\'itinéraire')}</span></div>
       <div class="f"><label for="e-d">Matériel</label><div class="qcbox in edbox"><div id="edchips" class="qcks">${edChips()}</div><textarea class="qcta" id="e-d" ${d.src==='google'?'readonly':''} data-ev="desc" rows="5" placeholder="Ex : besoin de 2 chapiteaux, 120 chaises et 4 chauffages">${esc(d.desc)}</textarea></div><div class="qcs edsug" id="edsug"></div>${d.src==='google'?'':`<div class="edadd"><input class="in" id="e-add" autocomplete="off" placeholder="+ Ajouter un produit ou un kit…" aria-label="Ajouter un produit ou un kit"><div class="qcs" id="eaddsug"></div></div>`}<span class="h">Écris comme tu veux : « 120 chaises », « deux barnums », « table x15 », « 2 chapiteaux » (kit)… Tu peux aussi mettre « du 02/12 au 05/12 ».</span></div>`}
     </div>${!d.id&&U.etype==='dm'?'':`<div class="read" id="readp">${readHTML()}</div>`}</div>
@@ -2789,21 +3141,21 @@ const gDay=(a,b)=>a===b?fmt(a):'du '+fmt(a)+' au '+fmt(b);
 // avec un démontage séparé, Google reçoit 2 événements : « Montage · … » (celui-ci) et « Démontage · … » (gBodyDm)
 function gBody(ev){const r=rng(ev),p=P(ev),its=gItems(p);
   const {start,end}=gWhen(r.ms,r.me,ev.t0,ev.t1);
-  const dml=ev.dm?'Démontage : '+(r.ds?gDay(r.ds,r.de):'à planifier'):'';
+  const dml=ev.dm?K2(ev)+' : '+(r.ds?gDay(r.ds,r.de):'à planifier'):'';
   const description=[its.length?'Matériel :\n'+its.join('\n'):'',dml,(ev.desc||'').trim(),'— Envoyé par StockInfos'].filter(Boolean).join('\n\n');
-  const b={summary:(ev.dm?'Montage · ':'')+(ev.title||'(Sans titre)'),location:ev.lieu||'',description,start,end};
+  const b={summary:(ev.dm||isLiv(ev)?K1(ev)+' · ':'')+(ev.title||'(Sans titre)'),location:ev.lieu||'',description,start,end};
   const vis=gToLocal(b),v=hashId(JSON.stringify(vis));
-  const j=JSON.stringify({title:ev.title||'',start:ev.start,end:ev.end,t0:ev.t0||'',t1:ev.t1||'',lieu:ev.lieu||'',desc:ev.desc||'',man:ev.man||{packs:{},items:{}},ci:ev.ci||0,...(ev.dm?{dm:ev.dm}:{})}),pr={si:ev.id,h:hashId(JSON.stringify(b)+j),v};
+  const j=JSON.stringify({title:ev.title||'',start:ev.start,end:ev.end,t0:ev.t0||'',t1:ev.t1||'',lieu:ev.lieu||'',desc:ev.desc||'',man:ev.man||{packs:{},items:{}},ci:ev.ci||0,...(ev.dm?{dm:ev.dm}:{}),...(isLiv(ev)?{cat:'liv'}:{})}),pr={si:ev.id,h:hashId(JSON.stringify(b)+j),v};
   for(let i=0,k=0;i<j.length&&k<28;i+=900,k++)pr['j'+k]=j.slice(i,i+900);
   b.extendedProperties={private:pr};return b}
 function gBodyDm(ev){const r=rng(ev);if(!ev.dm||!r.ds)return null;const p=P(ev),its=gItems(p);
   const {start,end}=gWhen(r.ds,r.de,ev.dm.t0,ev.dm.t1);
-  const description=[its.length?'Matériel à récupérer :\n'+its.join('\n'):'','Montage : '+gDay(r.ms,r.me),'— Envoyé par StockInfos'].filter(Boolean).join('\n\n');
-  const b={summary:'Démontage · '+(ev.title||'(Sans titre)'),location:ev.lieu||'',description,start,end};
+  const description=[its.length?'Matériel à récupérer :\n'+its.join('\n'):'',K1(ev)+' : '+gDay(r.ms,r.me),'— Envoyé par StockInfos'].filter(Boolean).join('\n\n');
+  const b={summary:K2(ev)+' · '+(ev.title||'(Sans titre)'),location:ev.lieu||'',description,start,end};
   const v=hashId(JSON.stringify(gToLocal(b)));b.extendedProperties={private:{si:ev.id+'~dm',h:hashId(JSON.stringify(b)),v}};return b}
-const gTitle=t=>String(t||'').replace(/^Montage · /,'');
+const gTitle=t=>String(t||'').replace(/^(?:Montage|Livraison) · /,'');
 const gVis=it=>{const f=gToLocal(it);return f?hashId(JSON.stringify(f)):''};
-const gStripDesc=d=>String(d||'').replace(/^Matériel :\n(?:- .*(?:\n|$))*/,'').replace(/^\s*Démontage : .*(?:\n|$)/,'').replace(/\n*— Envoyé par StockInfos\s*$/,'').trim();
+const gStripDesc=d=>String(d||'').replace(/^Matériel :\n(?:- .*(?:\n|$))*/,'').replace(/^\s*(?:Démontage|Reprise) : .*(?:\n|$)/,'').replace(/\n*— Envoyé par StockInfos\s*$/,'').trim();
 function gReadJ(it){const pr=(it.extendedProperties&&it.extendedProperties.private)||{};let j='';for(let k=0;pr['j'+k]!==undefined;k++)j+=pr['j'+k];
   if(j){try{return JSON.parse(j)}catch(e){}}
   const f=gToLocal(it);if(!f)return null;f.desc=gStripDesc(f.desc);return f}
@@ -2872,7 +3224,7 @@ async function gSync(manual){
         // modifié directement dans Google (titre, dates, heures, lieu, description) : on reprend ces changements
         if(pv&&gVis(ex)!==pv){const f=gToLocal(ex);if(f){Object.assign(ev,{title:gTitle(f.title),start:f.start,end:f.end,t0:f.t0,t1:f.t1,lieu:f.lieu,desc:gStripDesc(f.desc)});const b2=gBody(ev);await call('PATCH',base+'/'+encodeURIComponent(ex.id),b2);ev.gh=b2.extendedProperties.private.h;ev.gcal=cal;nI++;continue}}
         if(rh===lh){ev.gh=lh;ev.gcal=cal;continue}
-        if(ev.gh&&ev.gh===lh&&ev.gcal===cal){const d=gReadJ(ex);if(d){Object.assign(ev,d);if(!ev.man)ev.man={packs:{},items:{}};ev.gh=rh;nI++;continue}}
+        if(ev.gh&&ev.gh===lh&&ev.gcal===cal){const d=gReadJ(ex);if(d){Object.assign(ev,d);if(!d.cat)delete ev.cat;if(!ev.man)ev.man={packs:{},items:{}};ev.gh=rh;nI++;continue}}
         const r=await call('PATCH',base+'/'+encodeURIComponent(ex.id),b);if(r.status<300){ev.gh=lh;ev.gcal=cal;nU++}else{const r2=await call('POST',base,b);ev.gid=r2.json.id;ev.gh=lh;ev.gcal=cal;nA++}}
       else if(ev.gh&&ev.gcal===cal){ev.__gone=true;nI++} // supprimé dans Google ou sur un autre PC
       else{const r=await call('POST',base,b);ev.gid=r.json.id;ev.gh=lh;ev.gcal=cal;nA++}}
@@ -3248,6 +3600,17 @@ const A={
   dpanel:e=>{const P0=(DPANELS&&DPANELS[e.dataset.k])||(e.dataset.k==='invs'?{t:'Rapports d\'inventaire',i:'print',h:invRepHTML()}:null);if(!P0)return;MD={k:'dp'};$('#modal').innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt" style="width:min(760px,100%)"><div class="dh"><h3 id="mt" style="display:flex;align-items:center;gap:8px">${ic(P0.i)}${P0.t}</h3><span class="sp" style="flex:1"></span><button class="ib" data-act="close" aria-label="Fermer">${ic('x')}</button></div><div class="dpb">${P0.h}</div></div></div>`},
   dmpend:()=>{openE(null);U.etype='dm';drawE()},
   etype:e=>{U.etype=e.dataset.v;drawE()},
+  wgedit:()=>{U.dedit=!U.dedit;U.wgadd=false;U.wgpop=null;render()},
+  wgaddm:()=>{U.wgadd=!U.wgadd;U.wgpop=null;render()},
+  wgpopm:b=>{U.wgpop=U.wgpop===b.dataset.g?null:b.dataset.g;U.wgadd=false;render()},
+  wggrp:b=>wgMerge(b.dataset.g,b.dataset.t),
+  wgadd:b=>{const k=b.dataset.k,L=wgLoad();if(!WG_SIZE[k])return;L.push({i:k,ids:[k],x:0,y:9999,w:WG_SIZE[k][0],h:WG_SIZE[k][1],a:0});wgSave(wgFlow(L));U.wgadd=false;render()},
+  wgreset:()=>{wgSave(WG_DEF());U.wgadd=false;render();toast('Disposition d\'origine remise')},
+  wgdel:b=>{const L=wgLoad().filter(x=>x.i!==b.dataset.g);wgSave(wgFlow(L));render();toast('Widget enlevé : « Ajouter un widget » pour le remettre')},
+  wgsplit:b=>{U.wgpop=null;const L=wgLoad(),it=L.find(x=>x.i===b.dataset.g),k=b.dataset.k;if(!it||it.ids.length<2)return;it.ids=it.ids.filter(x=>x!==k);it.a=0;L.push({i:k,ids:[k],x:0,y:it.y+it.h,w:WG_SIZE[k][0],h:WG_SIZE[k][1],a:0});wgSave(wgFlow(L));render()},
+  wgpg:b=>{const L=wgLoad(),it=L.find(x=>x.i===b.dataset.g);if(!it)return;const n=+b.dataset.c||it.ids.length;if(b.dataset.w){const ch=Math.ceil(n/3);let ci=Math.floor((it.a||0)/3);ci=(ci+(+b.dataset.d)+ch)%ch;it.a=ci*3}else it.a=((it.a||0)+(+b.dataset.d)+n)%n;wgSave(L);render()},
+  wgtab:b=>{const L=wgLoad(),it=L.find(x=>x.i===b.dataset.g);if(!it)return;it.a=+b.dataset.n||0;wgSave(L);render()},
+  ecat:e=>{const d=MD.d;if(e.dataset.v==='liv')d.cat='liv';else delete d.cat;drawE()},
   dmmode:e=>{const v=e.dataset.v,d=MD.d,me=rng(d).me;if(v==='none')delete d.dm;else if(v==='tbd')d.dm={tbd:1};else{d.dm={start:me,end:me,t0:'',t1:''};U.dmp=true;U.dmm=me.slice(0,7)}U.dmpk=null;MD.mk=-1;drawE()},
   dmp:()=>{U.dmp=!U.dmp;U.dmpk=null;U.dmm=MD.d.dm.start.slice(0,7);dmRedraw()},
   dmmon:e=>{const [y,m]=(U.dmm||TODAY.slice(0,7)).split('-').map(Number),x=new Date(y,m-1+(+e.dataset.v),1);U.dmm=`${x.getFullYear()}-${pad(x.getMonth()+1)}`;dmRedraw()},
@@ -3425,8 +3788,8 @@ const A={
     else if(MD.k==='k'){const i=S.packs.findIndex(k=>k.id===MD.d.id),o=S.packs[i],refs=[];S.packs.splice(i,1);for(const ev of S.events)if(ev.man?.packs&&ev.man.packs[o.id]){refs.push([ev,ev.man.packs[o.id]]);delete ev.man.packs[o.id]}undo=()=>{S.packs.splice(i,0,o);for(const [ev,q] of refs)ev.man.packs[o.id]=q}}
     else{const i=S.events.findIndex(e=>e.id===MD.d.id),o=S.events[i];S.events.splice(i,1);undo=()=>{S.events.splice(i,0,o)}}
     const wasEv=MD.k!=='p'&&MD.k!=='k',did=wasEv&&MD.d.id;if(did){S.cfg.gdel=[...(S.cfg.gdel||[]),did]}save();closeM();render();if(wasEv)gSoon();toast('Supprimé',()=>{undo();if(did)S.cfg.gdel=(S.cfg.gdel||[]).filter(x=>x!==did);save();render();if(wasEv)gSoon();toast('Suppression annulée')})},
-  savee:()=>{const d=MD.d;if(!d.title.trim()){toast('Donne un nom au chantier');$('#e-title').focus();return}if(d.end<d.start)d.end=d.start;if(d.dm){if(dmTbd(d))d.dm={tbd:1};else{const ms=rng(d).ms;if(d.dm.start<ms)d.dm.start=ms;if(!d.dm.end||d.dm.end<d.dm.start)d.dm.end=d.dm.start}}
-    const {mk,...rest}=d;let nid=d.id;if(d.id){const t=S.events.find(e=>e.id===d.id);Object.assign(t,rest);if(!rest.dm)delete t.dm}else{nid='e'+uid();S.events.push({...rest,id:nid,created:Date.now()})}S.events.find(e=>e.id===nid).used=Date.now();save();closeM();render();gSoon();toast('Chantier enregistré')},
+  savee:()=>{const d=MD.d;if(!d.title.trim()){toast('Donne un nom au chantier');$('#e-title').focus();return}{const pi=P(d).items,n=Object.keys(pi).filter(i=>pi[i]>0&&byId(i)).length;if(!n){toast('Ajoute au moins un produit ou un kit au chantier');const f=$('#e-add');if(f)f.focus();return}}if(d.end<d.start)d.end=d.start;if(d.dm){if(dmTbd(d))d.dm={tbd:1};else{const ms=rng(d).ms;if(d.dm.start<ms)d.dm.start=ms;if(!d.dm.end||d.dm.end<d.dm.start)d.dm.end=d.dm.start}}
+    const {mk,...rest}=d;let nid=d.id;if(d.id){const t=S.events.find(e=>e.id===d.id);Object.assign(t,rest);if(!rest.dm)delete t.dm;if(!rest.cat)delete t.cat}else{nid='e'+uid();S.events.push({...rest,id:nid,created:Date.now()})}S.events.find(e=>e.id===nid).used=Date.now();save();closeM();render();gSoon();toast('Chantier enregistré')},
   ecancel:()=>{if(MD&&MD.d&&MD.d.id)openR(MD.d.id);else closeM()},
   redit:b=>openE(b.dataset.id),
   setunit:b=>{const x=byId(b.dataset.p);if(!x)return;x.unit=b.dataset.u;x.usize=x.usize||1;save();if(MD&&MD.k==='r')drawR();else redrawRead();render();toast('« '+x.name+' » est maintenant compté en '+b.dataset.u)},

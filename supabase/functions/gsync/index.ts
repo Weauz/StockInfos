@@ -51,14 +51,14 @@ function gToLocal(it: any) {
   return { title: it.summary || "(Sans titre)", start, end, t0, t1, lieu: it.location || "", desc: htmlToText(it.description || "") };
 }
 const vis = (it: any) => { const f = gToLocal(it); return f ? hashId(JSON.stringify(f)) : ""; };
-const stripDesc = (d: string) => String(d || "").replace(/^Matériel :\n(?:- .*(?:\n|$))*/, "").replace(/^\s*Démontage : .*(?:\n|$)/, "").replace(/\n*— Envoyé par StockInfos\s*$/, "").trim();
+const stripDesc = (d: string) => String(d || "").replace(/^Matériel :\n(?:- .*(?:\n|$))*/, "").replace(/^\s*(?:Démontage|Reprise) : .*(?:\n|$)/, "").replace(/\n*— Envoyé par StockInfos\s*$/, "").trim();
 function readJ(it: any) {
   const pr = (it.extendedProperties && it.extendedProperties.private) || {};
   let j = ""; for (let k = 0; pr["j" + k] !== undefined; k++) j += pr["j" + k];
   if (j) { try { return JSON.parse(j); } catch { /* */ } }
   const f: any = gToLocal(it); if (!f) return null; f.desc = stripDesc(f.desc); return f;
 }
-const gTitle = (t: string) => String(t || "").replace(/^Montage · /, "");
+const gTitle = (t: string) => String(t || "").replace(/^(?:Montage|Livraison) · /, "");
 const DM = "~dm"; // un chantier avec démontage séparé a un 2e événement dans Google, marqué <id>~dm
 const si = (it: any) => it.extendedProperties && it.extendedProperties.private && it.extendedProperties.private.si;
 const gbHash = (gb: any) => gb && gb.extendedProperties && gb.extendedProperties.private && gb.extendedProperties.private.h;

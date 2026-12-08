@@ -110,8 +110,8 @@ function startText() {
     const f = path.join(app.getPath('userData'), 'derniere-version.txt'), v = app.getVersion();
     const old = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : '';
     if (old !== v) fs.writeFileSync(f, v);
-    return old && old !== v ? `Mise à jour installée · version ${v}` : 'Démarrage…';
-  } catch (e) { return 'Démarrage…'; }
+    return old && old !== v ? `Mise à jour installée · version ${v}` : ''; // démarrage normal : le logo animé suffit
+  } catch (e) { return ''; }
 }
 
 function createWindow() {
