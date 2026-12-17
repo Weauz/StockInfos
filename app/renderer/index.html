@@ -1567,8 +1567,28 @@ const CALC=['#2563eb','#0e7490','#7c3aed','#be185d','#15803d','#b45309','#c2410c
 const KEY='stockinfos-v4';
 const API=window.api||null;
 const MOB=!!(API&&API.platform==='android');if(MOB)document.documentElement.classList.add('mob');
+// ---- filtre de sécurité : tout ce qui entre (base partagée, fichier, import) est remis au bon format ----
+// une quantité est un nombre, une heure « 08:30 », une date « 2026-12-15 », une photo une vraie image, un identifiant un code simple ;
+// sinon la valeur est rejetée : impossible de glisser du code dans ces champs pour le faire exécuter dans l'appli d'un autre appareil
+const SRX={id:/^[\w.~:@-]{1,200}$/,d:/^\d{4}-\d{2}-\d{2}$/,h:/^\d{1,2}:\d{2}$/,w:/^[a-z]{0,20}$/i,img:/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/};
+const SNUM=new Set(['qty','q','ci','exp','got','used','created','ok','cs','tbd']),SDATE=new Set(['start','end','from','until','date']),SMAP=new Set(['items','packs','load','backl']),SWORD=new Set(['type','src','cat_','mode']);
+function sanit(v,k){
+  if(Array.isArray(v))return v.map(x=>sanit(x,k));
+  if(v&&typeof v==='object'){const o={};for(const [kk,vv] of Object.entries(v)){
+      if(SMAP.has(kk)&&vv&&typeof vv==='object'&&!Array.isArray(vv)){const m={};for(const [a,b] of Object.entries(vv))if(SRX.id.test(a)&&Number.isFinite(+b))m[a]=+b;o[kk]=m;continue}
+      o[kk]=sanit(vv,kk)}return o}
+  if(k==='t0'||k==='t1')return typeof v==='string'&&(v===''||SRX.h.test(v))?v:'';
+  if(k==='t')return typeof v==='number'?v:typeof v==='string'&&SRX.w.test(v)?v:'';
+  if(SDATE.has(k))return typeof v==='string'&&(v===''||SRX.d.test(v))?v:'';
+  if(SNUM.has(k))return v===undefined||v===null?v:Number.isFinite(+v)?+v:0;
+  if(k==='photo')return typeof v==='string'&&SRX.img.test(v)?v:'';
+  if(k==='id'||k==='pid')return typeof v==='string'&&SRX.id.test(v)?v:'';
+  if(SWORD.has(k))return typeof v==='string'&&SRX.w.test(v)?v:'';
+  return v}
+const sanitList=a=>(Array.isArray(a)?a:[]).map(x=>sanit(x)).filter(x=>x&&typeof x==='object'&&(!('id' in x)||x.id));
+function sanitState(o){if(!o||typeof o!=='object')return o;['products','packs','events','casse','invRep'].forEach(k=>{if(k in o)o[k]=sanitList(o[k])});return o}
 let S=null,FIRST=false;
-try{S=API?API.load():JSON.parse(localStorage.getItem(KEY))}catch(e){}
+try{S=sanitState(API?API.load():JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 if(!S||!Array.isArray(S.products)){S=seed();FIRST=true}
 S.cfg=Object.assign({auto:'15',kits:true},S.cfg||{});S.cfg.read=true;if(S.cfg.company===undefined)S.cfg.company='';S.ui=S.ui||{};S.ignored=S.ignored||[];
 if(!S.packs)S.packs=[];
@@ -1707,7 +1727,7 @@ const evShort=ev=>SH.some(sh=>sh.evs.includes(ev));
 const short=t=>(t.split(/\s[–-]\s/)[0]||t);
 const catCol=c=>CATC[c]||COLORS[[...String(c)].reduce((n,ch)=>n+ch.charCodeAt(0),0)%COLORS.length];
 const ini=n=>String(n).split(/\s+/).filter(w=>w.length>2||/^[A-ZÉ]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'?';
-const tile=p=>p.photo?`<img class="ph" src="${p.photo}" alt="">`:`<span class="ph" style="background:${catCol(p.cat)}" aria-hidden="true">${esc(ini(p.name))}</span>`;
+const tile=p=>p.photo?`<img class="ph" src="${esc(p.photo)}" alt="">`:`<span class="ph" style="background:${catCol(p.cat)}" aria-hidden="true">${esc(ini(p.name))}</span>`;
 const itemsTxt=ev=>Object.entries(P(ev).items).map(([id,q])=>{const p=byId(id);return p?`${esc(p.name)} ×${q}`:''}).filter(Boolean).join(' · ')||'<i>Aucun matériel détecté</i>';
 const jours=n=>n<=0?"aujourd'hui":n===1?'demain':`dans ${n} jours`;
 const range=(a,b)=>a===b?fmt(a):`${fmt(a)} → ${fmt(b)}`;
@@ -2054,7 +2074,7 @@ function pcard(p,I){
   const lo=Math.max(1,Math.round(p.qty*.2)),cls=I.a<0||I.a===0?'ko':I.a<=lo&&I.u>0?'lo':'ok',pct=p.qty?Math.max(0,Math.min(100,I.a/p.qty*100)):0;
   const whoT=I.who.map(ev=>`${short(ev.title)} ×${P(ev).items[p.id]}`).join(', ');
   return `<div class="pc ${cls}${p.cat?' hascat':''}" role="button" tabindex="0" data-act="openp" data-id="${p.id}" style="--k:${catCol(p.cat||'')}">
-    <span class="pctop">${p.photo?`<span class="pcth ph"><img src="${p.photo}" alt=""></span>`:`<button class="pcth nop" data-act="qphoto" data-id="${p.id}" title="Ajouter une photo" aria-label="Ajouter une photo de ${esc(p.name)}">${ic('cam')}<small>Photo</small></button>`}<span class="pct"><b class="pcn">${esc(p.name)}</b><small>${p.ref?`Réf. ${esc(p.ref)} · `:''}${p.cat?`<i class="cdot"></i>`:''}${esc(p.cat||'Sans catégorie')}${p.unit?` · ${String(usz(p)).replace('.',',')} ${esc(unitLabel(p))}/pièce`:''}${I.a<0?` · <span class="pcbad2">Manque ${-I.a}</span>`:''}</small></span><button class="ib addto" data-act="addto" data-id="${p.id}" title="Ajouter à un chantier" aria-label="Ajouter ${esc(p.name)} à un chantier">${ic('plus')}</button></span>
+    <span class="pctop">${p.photo?`<span class="pcth ph"><img src="${esc(p.photo)}" alt=""></span>`:`<button class="pcth nop" data-act="qphoto" data-id="${p.id}" title="Ajouter une photo" aria-label="Ajouter une photo de ${esc(p.name)}">${ic('cam')}<small>Photo</small></button>`}<span class="pct"><b class="pcn">${esc(p.name)}</b><small>${p.ref?`Réf. ${esc(p.ref)} · `:''}${p.cat?`<i class="cdot"></i>`:''}${esc(p.cat||'Sans catégorie')}${p.unit?` · ${String(usz(p)).replace('.',',')} ${esc(unitLabel(p))}/pièce`:''}${I.a<0?` · <span class="pcbad2">Manque ${-I.a}</span>`:''}</small></span><button class="ib addto" data-act="addto" data-id="${p.id}" title="Ajouter à un chantier" aria-label="Ajouter ${esc(p.name)} à un chantier">${ic('plus')}</button></span>
     <span class="pcb">
       ${U.mode==='periode'&&I.per.best!==undefined?perBlock(p,I,cls):`<span class="pcv"><b>${I.a}</b><span>/ ${p.qty} dispo</span></span>
       <span class="bar"><i class="${cls}" style="width:${pct}%"></i></span>`}
@@ -2697,7 +2717,7 @@ function drawP(){
   }
   $('#modal').innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
     <div class="dh"><h3 id="mt">${d.id?'Modifier le produit':'Nouveau produit'}</h3><button class="ib" data-act="close" aria-label="Fermer">${ic('x')}</button></div>
-    ${MOB?pMobHTML(d,cats):`<div class="db p"><div><button class="photo${d.photo?' has':''}" data-act="pick" id="phbox">${d.photo?`<img src="${d.photo}" alt="Photo du produit">`:`${ic('cam')}<span><b>Ajouter une photo</b><br>clique ou glisse une image</span>`}</button>${d.photo?`<button class="lnk" data-act="pick">Changer</button> · <button class="lnk" data-act="rmphoto">Retirer</button>`:''}<input type="file" accept="image/*" id="file" hidden></div>
+    ${MOB?pMobHTML(d,cats):`<div class="db p"><div><button class="photo${d.photo?' has':''}" data-act="pick" id="phbox">${d.photo?`<img src="${esc(d.photo)}" alt="Photo du produit">`:`${ic('cam')}<span><b>Ajouter une photo</b><br>clique ou glisse une image</span>`}</button>${d.photo?`<button class="lnk" data-act="pick">Changer</button> · <button class="lnk" data-act="rmphoto">Retirer</button>`:''}<input type="file" accept="image/*" id="file" hidden></div>
     <div><div class="f"><label for="p-name">Nom du produit</label><input class="in" id="p-name" value="${esc(d.name)}" placeholder="Ex : Chapiteau 5x10"></div>
       <div class="f"><label for="p-ref">Référence <span class="h">facultatif</span></label><input class="in" id="p-ref" value="${esc(d.ref||'')}" placeholder="Ex : code fournisseur, n° de série…" autocomplete="off"></div>
       <div class="row2"><div class="f"><label for="p-cat">Catégorie</label><input class="in" id="p-cat" list="cats" value="${esc(d.cat)}" placeholder="Ex : Chapiteaux"><datalist id="cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
@@ -2731,7 +2751,7 @@ function unitTot(q,u,sz){if(!u)return 'Ex : un chapiteau de 50 m² au sol → ch
 function unitLive(){const u=$('#p-unit');if(!u)return;const v=u.value,z=$('.usz'),uu=$('#p-uu'),tt=$('#p-utot');if(z)z.hidden=!v;if(uu)uu.textContent=v;if(tt)tt.innerHTML=unitTot($('#p-qty')?.value,v,$('#p-usize')?.value)}
 function pMobHTML(d,cats){const unit=UL[unitKey(d.unit)]||'';
   return `<div class="pm">
-    <div class="pmph${d.photo?' has':''}">${d.photo?`<img src="${d.photo}" alt="Photo du produit"><div class="pmpa"><button class="btn sm" data-act="pickcam">${ic('cam')}Reprendre</button><button class="btn sm" data-act="pick">Galerie</button><button class="btn sm" data-act="rmphoto">Retirer</button></div>`:
+    <div class="pmph${d.photo?' has':''}">${d.photo?`<img src="${esc(d.photo)}" alt="Photo du produit"><div class="pmpa"><button class="btn sm" data-act="pickcam">${ic('cam')}Reprendre</button><button class="btn sm" data-act="pick">Galerie</button><button class="btn sm" data-act="rmphoto">Retirer</button></div>`:
       `<button class="pmcam" data-act="pickcam" id="phbox">${ic('cam')}<b>Prendre une photo</b><small>Pour reconnaître le produit d'un coup d'œil</small></button><button class="lnk" data-act="pick">ou choisir dans la galerie</button>`}
       <input type="file" accept="image/*" id="file" hidden><input type="file" accept="image/*" capture="environment" id="filecam" hidden></div>
     <div class="f"><label for="p-name">Nom du produit</label><input class="in" id="p-name" value="${esc(d.name)}" placeholder="Ex : Chapiteau 5x10" autocapitalize="sentences"></div>
@@ -2878,7 +2898,7 @@ function mretStep(D,ev){const r=D.rows[D.i],p=byId(r.pid);if(!p){D.rows.splice(D
     ${U.mretx?`<div class="mconf">Abandonner ce retour ? Rien ne sera enregistré.<span><button class="btn sm" data-act="mretcancelno">Continuer</button><button class="btn sm dan" data-act="mretcancelyes">Abandonner</button></span></div>`:''}
     <div class="mprog"><span>${D.i+1} / ${D.rows.length}</span><i style="--w:${Math.round(D.i/D.rows.length*100)}%"></i><button class="lnk" data-act="mretfin">Terminer</button></div>
     ${D.i===0&&D.rows.every(x=>x.ok==null)?`<button class="btn big mallok" data-act="mretallok">${ic('check')}Tout est revenu en bon état</button>`:''}
-    <div class="mcard">${p.photo?`<img src="${p.photo}" alt="">`:`<span class="mini">${esc(ini(p.name))}</span>`}<div><b>${esc(p.name)}</b><small>${[p.ref,p.cat].filter(Boolean).map(esc).join(' · ')}</small></div></div>
+    <div class="mcard">${p.photo?`<img src="${esc(p.photo)}" alt="">`:`<span class="mini">${esc(ini(p.name))}</span>`}<div><b>${esc(p.name)}</b><small>${[p.ref,p.cat].filter(Boolean).map(esc).join(' · ')}</small></div></div>
     <div class="mexp"><span>Parti sur le chantier</span><b>${r.q}</b></div>
     <div class="mlab">Revenus en bon état</div><div class="mval${cur===''?' empty':''}">${cur===''?'Combien en bon état ?':cur}</div>
     <div class="msteps"><div class="mstep cas"><span>Cassés</span><button data-act="mretst" data-v="-1" aria-label="Cassés moins un">−</button><b>${r.cs}</b><button data-act="mretst" data-v="1" aria-label="Cassés plus un">+</button></div>
@@ -3322,7 +3342,7 @@ function dbEntities(){const M=new Map();
 // empreinte indépendante de l'ordre des champs : la base range les champs à sa façon, il ne faut pas y voir un changement
 const stableJSON=v=>v===null||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(x=>x===undefined?'null':stableJSON(x)).join(',')+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stableJSON(v[k])).join(',')+'}';
 const dbHash=d=>hashId(stableJSON(d));
-function dbApply(row){const {kind,id,data}=row,arr=kind==='product'?S.products:kind==='pack'?(S.packs=S.packs||[]):kind==='event'?S.events:kind==='casse'?(S.casse=S.casse||[]):kind==='inventaire'?(S.invRep=S.invRep||[]):null;
+function dbApply(row0){if(!row0||typeof row0.id!=='string'||!SRX.id.test(row0.id))return;const row={...row0,data:sanit(row0.data||{})},{kind,id,data}=row,arr=kind==='product'?S.products:kind==='pack'?(S.packs=S.packs||[]):kind==='event'?S.events:kind==='casse'?(S.casse=S.casse||[]):kind==='inventaire'?(S.invRep=S.invRep||[]):null;
   if(kind==='setting'){if(id==='company'&&!row.deleted){S.cfg.company=data.company||'';if('kits' in data)S.cfg.kits=!!data.kits}if(id==='gserver'){if(row.deleted)delete S.cfg.gsrv;else{S.cfg.gsrv=data;if(data.on)GS.srvPending=false}}return}
   if(!arr)return;const i=arr.findIndex(x=>x.id===id);
   if(kind==='event')DB.evc=true;
@@ -3418,7 +3438,7 @@ VIEWS.minv=()=>{const D=S.cfg.minvDraft;
   const exp=invExp(pid),out=Math.max(0,outToday(pid)),v=D.counts[pid],cur=D.cur!==undefined&&D.cur!==null?D.cur:(v!==undefined?String(v):'');
   return `<div class="minv">
     <div class="mprog"><span>${D.i+1} / ${D.list.length}</span><i style="--w:${Math.round(D.i/D.list.length*100)}%"></i><button class="lnk" data-act="minvfin">Terminer</button></div>
-    <div class="mcard">${p.photo?`<img src="${p.photo}" alt="">`:`<span class="mini">${esc(ini(p.name))}</span>`}<div><b>${esc(p.name)}</b><small>${[p.ref,p.cat].filter(Boolean).map(esc).join(' · ')}</small></div></div>
+    <div class="mcard">${p.photo?`<img src="${esc(p.photo)}" alt="">`:`<span class="mini">${esc(ini(p.name))}</span>`}<div><b>${esc(p.name)}</b><small>${[p.ref,p.cat].filter(Boolean).map(esc).join(' · ')}</small></div></div>
     <div class="mexp"><span>Prévu à l'entrepôt</span><b>${exp}</b>${out?`<small>${p.qty} au total − ${out} sorti${out>1?'s':''} sur chantier</small>`:''}</div>
     <div class="mlab">En bon état</div><div class="mval${cur===''?' empty':''}">${cur===''?'Combien en bon état ?':cur}</div>
     <div class="msteps">${[['rep','À réparer',D.rep&&D.rep[pid]!==undefined?D.rep[pid]:repNow(pid)],['cas','Cassés',D.cas&&D.cas[pid]!==undefined?D.cas[pid]:0]].map(([k,l,n])=>`<div class="mstep ${k}"><span>${l}</span><button data-act="minvst" data-k="${k}" data-v="-1" aria-label="${l} moins un">−</button><b>${n}</b><button data-act="minvst" data-k="${k}" data-v="1" aria-label="${l} plus un">+</button></div>`).join('')}</div>
@@ -3739,7 +3759,7 @@ const A={
   glogout:async()=>{await API.gLogout();await gStatus();GS.err=null;render();toast('Déconnecté de Google sur ce PC. Reconnecte-toi avec le même compte pour retrouver le même agenda.')},
   folder:()=>API?API.openDataFolder():toast('Disponible dans l\'app installée'),
   export:async()=>{if(!API)return toast('Disponible dans l\'app installée');const f=await API.exportData(JSON.stringify(S,null,1));if(f)toast('Données exportées')},
-  import:async()=>{if(!API)return toast('Disponible dans l\'app installée');const t=await API.importData();if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.products)||!Array.isArray(o.events))throw 0;const keepDb={dbm:S.dbm,dbcur:S.dbcur};S=o;S.dbm=keepDb.dbm;S.dbcur=keepDb.dbcur;S.cfg=Object.assign({read:true,auto:'15',kits:true},S.cfg||{});migrateCals();S.ui=S.ui||{};S.packs=S.packs||[];
+  import:async()=>{if(!API)return toast('Disponible dans l\'app installée');const t=await API.importData();if(!t)return;try{const o=sanitState(JSON.parse(t));if(!Array.isArray(o.products)||!Array.isArray(o.events))throw 0;const keepDb={dbm:S.dbm,dbcur:S.dbcur};S=o;S.dbm=keepDb.dbm;S.dbcur=keepDb.dbcur;S.cfg=Object.assign({read:true,auto:'15',kits:true},S.cfg||{});migrateCals();S.ui=S.ui||{};S.packs=S.packs||[];
     // une sauvegarde remise : ses chantiers sont renvoyés vers Google (et non pris pour des chantiers supprimés)
     {const ids=new Set(S.events.map(e=>e.id));S.events.forEach(e=>{delete e.gh;delete e.gcal});S.cfg.gdel=(S.cfg.gdel||[]).filter(x=>!ids.has(x))}
     save();render();gSoon(300);toast('Données importées')}catch(e){toast('Ce fichier n\'est pas une sauvegarde StockInfos')}},
