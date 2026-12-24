@@ -16,5 +16,10 @@ desktop.ini
 # codes de connexion Google (ajoutés seulement au moment de fabriquer le .exe)
 app/google.json
 
-# fichiers fabriqués à publier (installateur PC, APK)
+# fichiers fabriqués à publier (installateur PC, APK), rangés par version
 .exe/
+Versions/
+
+# codes de connexion à la base : secrets, ne jamais publier
+Codes de connexion*/
+code-connexion*.txt

@@ -1481,6 +1481,38 @@ html:not(.mob) .wdash .wg .wk{grid-template-columns:repeat(auto-fit,minmax(150px
 .wgrid.edit .wg:has(.wgchips) .wgname{display:none}
 @media (max-width:900px){.wgrid .wg{container-type:inline-size}}
 @media (max-width:900px){.wgrid{display:flex;flex-direction:column;gap:14px}.wg{height:auto}.wg>.dsec>.dsb{overflow:visible}.wgperso,.wgdock{display:none}}
+
+/* ---------- tablette ---------- */
+/* accueil du téléphone : même ordre qu'avant (nouvelle demande, tuiles, à venir, raccourcis) */
+.mcols{display:flex;flex-direction:column}.mcol{display:contents}
+.mc1{order:1}.mc2{order:2}.mc3{order:3}.mc4{order:4}
+/* tablette, portrait ou paysage : fenêtres centrées au lieu de plein écran */
+.mob.tab .ov{align-items:center;padding:24px}
+.mob.tab .dlg{width:min(820px,100%)!important;max-height:calc(100% - 48px);border-radius:18px;align-self:center}
+.mob.tab main{padding:0 20px 28px}
+.mob.tab .mhead{margin:0 -20px 14px;padding:14px 20px 10px}
+/* tablette en paysage : menu à gauche comme sur PC */
+.mob.land .body{grid-template-columns:264px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.mob.land nav{display:flex!important;order:0;flex-direction:column;justify-content:flex-start;gap:4px;padding:18px 10px calc(16px + env(safe-area-inset-bottom));border-top:0;border-right:1px solid var(--line);overflow-y:auto}
+.mob.land nav::before{content:"StockInfos";font-size:20px;font-weight:800;letter-spacing:-.01em;padding:2px 14px 14px;color:var(--ink)}
+.mob.land .nb{flex-direction:row;flex:none;gap:14px;height:54px;padding:0 14px;font-size:16px;align-items:center;justify-content:flex-start;text-align:left;border-radius:12px}
+.mob.land .nb svg{width:24px;height:24px}
+.mob.land .nb>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mob.land .nb .badge{position:static;margin-left:auto}
+.mob.land .nb.on::before{top:14px;bottom:14px}
+.mob.land nav .grow{display:block}.mob.land nav .dbs{display:flex}
+.mob.land #fab,.mob.land #fabm{display:none!important}
+.mob.land .mhead>.ib:first-child{display:none}
+.mob.land main{padding:0 24px 28px}
+.mob.land .mhead{margin:0 -24px 16px;padding:16px 24px 12px}
+/* tablette en paysage : alertes, Nouvelle demande, tuiles côte à côte, À venir, Raccourcis */
+.mob.land .mcols{display:flex;flex-direction:column;gap:16px}
+.mob.land .mcols .mc1,.mob.land .mcols .mc2,.mob.land .mcols .mc3,.mob.land .mcols .mc4{margin:0!important}
+.mob.land .hero.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mob.land .wk{grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}
+.mob.land .mc4 .dbar-b{flex:1 1 100%}
+.invpap{flex-wrap:wrap}.invpap>div{flex:1 1 220px;min-width:0}
+.invpapb{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}.invpapb .btn{flex:1 1 200px;justify-content:center}
 </style>
 </head>
 <body>
@@ -1567,6 +1599,11 @@ const CALC=['#2563eb','#0e7490','#7c3aed','#be185d','#15803d','#b45309','#c2410c
 const KEY='stockinfos-v4';
 const API=window.api||null;
 const MOB=!!(API&&API.platform==='android');if(MOB)document.documentElement.classList.add('mob');
+// tablette : « tab » dès que l'écran est large ; « land » en paysage → menu à gauche et tableau de bord sur deux colonnes, comme sur PC.
+// En portrait, la tablette garde l'affichage du téléphone (place restreinte), avec juste des fenêtres centrées.
+function tabMode(){if(!MOB)return false;const h=document.documentElement,z=parseFloat(h.style.zoom)||1,w=innerWidth/z,ht=innerHeight/z,t=w>=700,l=t&&w>=960&&w>ht;
+  const ch=h.classList.contains('tab')!==t||h.classList.contains('land')!==l;h.classList.toggle('tab',t);h.classList.toggle('land',l);return ch}
+tabMode();
 // ---- filtre de sécurité : tout ce qui entre (base partagée, fichier, import) est remis au bon format ----
 // une quantité est un nombre, une heure « 08:30 », une date « 2026-12-15 », une photo une vraie image, un identifiant un code simple ;
 // sinon la valeur est rejetée : impossible de glisser du code dans ces champs pour le faire exécuter dans l'appli d'un autre appareil
@@ -1742,7 +1779,7 @@ function whenTxt(ev,short){const r=rng(ev),f=d=>short?fmt(d,{weekday:'short',day
 
 /* ---------- vues ---------- */
 const NAV=[['dash','Tableau de bord','home'],['stock','Stock','box'],['minv','Inventaire','check'],['packs','Kits','pack'],['plan','Planning','cal'],['ret','Retours','back'],['set','Paramètres','gear']];
-function navHTML(){const rc=retToCheck().length,showRet=rc||retSoon(7).length||U.view==='ret';return NAV.filter(([v])=>(v!=='ret'||showRet)).map(([v,l,i])=>`<button class="nb${U.view===v?' on':''}${v==='ret'&&rc?' alert':''}" data-act="view" data-v="${v}" title="${l}">${ic(i)}<span>${l}</span>${v==='dash'&&SH.length?`<b class="badge">${SH.length}</b>`:''}${v==='ret'&&rc?`<b class="badge pulse" title="${rc} retour${rc>1?'s':''} à vérifier">${rc}</b>`:''}</button>`).join('')+`<div class="grow"></div>${dbNavHTML()}<div class="gs" title="Google Agenda">${gSrvOn()?`<i class="dot${S.cfg.gsrv&&S.cfg.gsrv.err?' err':''}"></i><span>${S.cfg.gsrv&&S.cfg.gsrv.err?'Google : synchro en erreur':'Google Agenda · par le serveur'}</span></div>`:`<i class="dot${!(GS.st&&GS.st.connected)?' off':GS.err?' err':''}"></i><span>${!(GS.st&&GS.st.connected)?'Google non connecté':GS.err?'Synchro en échec':GS.busy?'Synchro en cours…':'Google Agenda · synchro '+(GS.last?new Date(GS.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—')}</span></div>`}`}
+function navHTML(){const rc=retToCheck().length,showRet=rc||retSoon(7).length||U.view==='ret';return NAV.filter(([v])=>(v!=='ret'||showRet)).map(([v,l,i])=>`<button class="nb${U.view===v||(MOB&&v==='dash'&&U.view==='home')?' on':''}${v==='ret'&&rc?' alert':''}" data-act="view" data-v="${MOB&&v==='dash'?'home':v}" title="${l}">${ic(i)}<span>${l}</span>${v==='dash'&&SH.length?`<b class="badge">${SH.length}</b>`:''}${v==='ret'&&rc?`<b class="badge pulse" title="${rc} retour${rc>1?'s':''} à vérifier">${rc}</b>`:''}</button>`).join('')+`<div class="grow"></div>${dbNavHTML()}<div class="gs" title="Google Agenda">${gSrvOn()?`<i class="dot${S.cfg.gsrv&&S.cfg.gsrv.err?' err':''}"></i><span>${S.cfg.gsrv&&S.cfg.gsrv.err?'Google : synchro en erreur':'Google Agenda · par le serveur'}</span></div>`:`<i class="dot${!(GS.st&&GS.st.connected)?' off':GS.err?' err':''}"></i><span>${!(GS.st&&GS.st.connected)?'Google non connecté':GS.err?'Synchro en échec':GS.busy?'Synchro en cours…':'Google Agenda · synchro '+(GS.last?new Date(GS.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—')}</span></div>`}`}
 function isDark(){if(S.theme!=='auto')return S.theme==='dark';const r=document.documentElement.dataset.theme;if(r==='dark'||r==='light')return r==='dark';return matchMedia('(prefers-color-scheme: dark)').matches}
 function dateHTML(){
   const per=U.mode==='periode';let pop='';
@@ -1792,7 +1829,18 @@ function qcToChip(id,i,j,isK){const Q=U.qc,pr=isK?byPack(id):byId(id);if(!Q||!pr
   const el=document.querySelector('[data-qc=txt]');if(el){el.value=t;el.placeholder='Ajoute un autre produit…';el.focus();const c=Math.min(st,t.length);el.setSelectionRange(c,c)}
   $('#qcchips').innerHTML=qcChips();const r=$('#qcr');if(r)r.innerHTML=qcRes();qcSuggest();qcGrow()}
 // la zone d'écriture s'agrandit avec le texte : jamais de défilement dedans
-function qcGrow(){const t=document.querySelector('[data-qc=txt]');if(!t)return;t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,30)+'px'}
+function qcGrow(){const t=document.querySelector('[data-qc=txt]');if(!t)return;t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,30)+'px';qcFit()}
+// PC : le widget « Nouvelle demande » s'allonge pour tout montrer (jamais de résultat coupé), puis revient à la taille choisie.
+// Rien n'est enregistré : la taille choisie reste le minimum.
+function qcObs(){if(window.__qcRO){window.__qcRO.disconnect();window.__qcRO=null}const sec=!MOB&&document.querySelector('#wgrid .wg>section.qc');if(!sec||!window.ResizeObserver)return;
+  const ro=new ResizeObserver(()=>qcFit());sec.querySelectorAll('.dsb>*').forEach(c=>ro.observe(c));window.__qcRO=ro;qcFit()}
+function qcFit(){const g=$('#wgrid');if(MOB||!g||(typeof WD!=='undefined'&&WD.on)||getComputedStyle(g).display!=='grid')return;
+  const sec=g.querySelector('.wg>section.qc');if(!sec)return;const el=sec.parentElement,dsb=sec.querySelector('.dsb'),hd=sec.querySelector('.dsh');if(!dsb)return;
+  const L=wgLoad(),it=L.find(x=>x.i===el.dataset.g);if(!it)return;
+  const top=dsb.getBoundingClientRect().top;let bot=top;for(const c of dsb.children){const r=c.getBoundingClientRect();if(r.height)bot=Math.max(bot,r.bottom)}
+  const pad=parseFloat(getComputedStyle(dsb).paddingBottom)||0,need=((hd?hd.offsetHeight:0)+(bot-top)+pad)/ZF+6;
+  const h=Math.max(it.h,Math.ceil((need+16)/32));if(+el.dataset.fh===h)return;el.dataset.fh=h;
+  it.h=h;wgFlow(L,it.i);g.querySelectorAll('.wg').forEach(w=>{const x=L.find(y=>y.i===w.dataset.g);if(x)wgPos(w,x)})}
 function qcDates(){const Q=U.qc,a=Q.a<=Q.b?Q.a:Q.b,b=Q.a<=Q.b?Q.b:Q.a,n=diff(a,b)+1,F=d=>fmt(d,{weekday:'short',day:'numeric',month:'short'});
   const sat=add(TODAY,(6-dt(TODAY).getDay()+7)%7);
   const quick=[["Aujourd'hui",TODAY,TODAY],['Demain',add(TODAY,1),add(TODAY,1)],['Ce week-end',sat,add(sat,1)],['7 jours',TODAY,add(TODAY,6)]];
@@ -1931,7 +1979,7 @@ VIEWS.dash=()=>{
     return `<div class="dbar" role="navigation" aria-label="Autres informations">${unk.length?B('al','Mots non reconnus',unk.length,'warn'):''}${B('top','Matériel le plus demandé','')}${B('hs','À réparer',hsN,hsN?'warn':'')}${B('loss','Casse et pertes',lossN,lossN?'bad':'')}</div>`})()}`};
   const avLink=`<button class="lnk" data-act="view" data-v="plan" style="margin-left:auto">Ouvrir le planning</button><div class="seg wks" role="tablist"><button class="${(U.wkm||'out')==='out'?'on':''}" data-act="wkm" data-v="out" role="tab">Montages <span class="wkn">${wkCount('out')}</span></button><button class="${U.wkm==='in'?'on':''}" data-act="wkm" data-v="in" role="tab">Démontages <span class="wkn">${wkCount('in')}</span></button></div>`;
   const qcSub='Un client appelle : écris le matériel et les dates, tu vois tout de suite si c\'est bon, puis tu crées le chantier';
-  if(MOB)return `<div class="dash">${PT.al}${sec('search','Nouvelle demande',qcSub,qcHTML(),{cls:'qc qcbig qctop'})}<div class="hero three">${PT.next}${PT.man}${PT.out}</div>${sec('truck','À venir',WKN()+' prochains jours',weekHTML(),{link:avLink})}${PT.dbar}</div>`;
+  if(MOB)return `<div class="dash">${PT.al}<div class="mcols"><div class="mcol">${sec('search','Nouvelle demande',qcSub,qcHTML(),{cls:'qc qcbig qctop mc1'})}</div><div class="mcol"><div class="hero three mc2">${PT.next}${PT.man}${PT.out}</div><div class="mc4">${PT.dbar}</div></div>${sec('truck','À venir',WKN()+' prochains jours',weekHTML(),{link:avLink,cls:'mc3'})}</div></div>`;
   const dp=k=>({t:DPANELS[k].t,i:DPANELS[k].i,body:()=>DPANELS[k].h});
   const W={
     al:{t:'Alertes',i:'alert',tile:()=>PT.al||`<div class="card wgok">${ic('check')}<span>Rien à signaler : pas de retour en retard ni de chantier sans date.</span></div>`},
@@ -2094,7 +2142,7 @@ function plistHTML(){
 VIEWS.stock=()=>{
   const cats=[...new Set(S.products.map(p=>p.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
   const all=S.products.map(p=>({p,I:stockInfo(p)})),miss=all.filter(x=>x.I.a<0),out=all.reduce((n,x)=>n+x.I.u,0);
-  return `<div class="tools"><label class="search">${ic('search')}<input id="q" data-in="q" placeholder="Rechercher un produit ou une référence" value="${esc(U.q)}" autocomplete="off"></label><select id="sort" data-in="sort" aria-label="Trier par">${[['az','Nom A → Z'],['za','Nom Z → A'],['dispo','Le moins dispo d\'abord'],['qty','Plus grand stock d\'abord']].map(([v,l])=>`<option value="${v}"${U.sort===v?' selected':''}>${l}</option>`).join('')}</select><span class="sp"></span><button class="btn" data-act="impopen">${ic('ul')}Importer</button><button class="btn pri" data-act="addp">${ic('plus')}Ajouter un produit</button></div>
+  return `<div class="tools"><label class="search">${ic('search')}<input id="q" data-in="q" placeholder="Rechercher un produit ou une référence" value="${esc(U.q)}" autocomplete="off"></label><select id="sort" data-in="sort" aria-label="Trier par">${[['az','Nom A → Z'],['za','Nom Z → A'],['dispo','Le moins dispo d\'abord'],['qty','Plus grand stock d\'abord']].map(([v,l])=>`<option value="${v}"${U.sort===v?' selected':''}>${l}</option>`).join('')}</select><span class="sp"></span><button class="btn pri" data-act="addp">${ic('plus')}Ajouter un produit</button></div>
   ${cats.length?`<div class="cchips"><button class="${!U.cat?'on':''}" data-act="catf" data-v="">Tout <small>${S.products.length}</small></button>${cats.map(c=>`<button class="${U.cat===c?'on':''}" data-act="catf" data-v="${esc(c)}" style="--k:${catCol(c)}"><i class="cdot"></i>${esc(c)} <small>${S.products.filter(p=>p.cat===c).length}</small></button>`).join('')}</div>`:''}
   <p class="note">${U.mode==='periode'?`Du <b>${fmt(U.a,{weekday:'long',day:'numeric',month:'long'})}</b> au <b>${fmt(U.b,{weekday:'long',day:'numeric',month:'long'})}</b> : en grand, ce que tu auras une fois les retours faits ; en dessous, le jour le plus juste`:`Le <b>${fmt(U.date,{weekday:'long',day:'numeric',month:'long'})}</b> : ${out} pièce${out>1?'s':''} sortie${out>1?'s':''}`}${miss.length?` · <b style="color:var(--red)">${miss.length} produit${miss.length>1?'s':''} en manque</b>`:' · aucun manque'}. <span class="h">Clique sur la date en haut pour choisir un jour ou une période.</span></p>
   <div id="plist">${plistHTML()}</div>`};
@@ -2490,7 +2538,7 @@ async function readInventoryFiles(files,onStep){
 function invImpHTML(){const I=MD.inv;
   if(I.busy)return{body:`<div class="wel invbusy"><span class="spin"></span><b>Lecture de la feuille…</b><span class="h">${esc(I.busy)}</span></div>`,foot:`<button class="btn" data-act="close">Annuler</button>`};
   if(!I.rows){return{body:`<div class="wel"><label class="impdrop" id="invdrop" tabindex="0">${ic('cam')}<b>Glisse le scan ou les photos de ta feuille</b><span>ou clique pour les choisir · PDF, JPG ou PNG · plusieurs pages possibles</span><input type="file" id="invfile" accept=".pdf,.jpg,.jpeg,.png,.webp" multiple hidden></label>
-      <p class="note" style="margin:0">Utilise une feuille imprimée depuis <b>Stock › Inventaire</b> : son QR code permet à StockInfos de savoir quelle feuille et quelle ligne il lit. Tout se passe sur ce PC, rien n'est envoyé.</p>
+      <p class="note" style="margin:0">Utilise une feuille imprimée depuis <b>Inventaire › Feuille à imprimer</b> : son QR code permet à StockInfos de savoir quelle feuille et quelle ligne il lit. Tout se passe sur ce PC, rien n'est envoyé.</p>
       <p class="note" style="margin:0">Pour une photo au téléphone : feuille à plat, bien éclairée, les 4 carrés noirs des coins visibles.</p></div>`,foot:`<button class="btn l" data-act="impback0">Retour</button><button class="btn" data-act="close">Annuler</button>`}}
   const R=I.rows,act=R.filter(r=>r.touched),idle=R.length-act.length,warn=act.filter(r=>r.warn).length;
   const head=`<div class="invsum"><span><b>${I.pages}</b> page${I.pages>1?'s':''} lue${I.pages>1?'s':''}</span><span><b>${act.length}</b> ligne${act.length>1?'s':''} remplie${act.length>1?'s':''}</span>${warn?`<span class="w">${ic('alert')}<b>${warn}</b> à vérifier</span>`:''}${idle?`<span class="h">${idle} ligne${idle>1?'s':''} vide${idle>1?'s':''} : rien ne change</span>`:''}</div>
@@ -2533,7 +2581,7 @@ function invApply(){const I=MD.inv;let nq=0,nh=0,nr=0;const d=fmt(TODAY,{day:'nu
     if(k.hs!==cur){p.hs=k.hs>0?[{q:k.hs,from:TODAY,until:'',note:rem||'Inventaire'}]:[];logP(p,'hs',`Inventaire du ${d} : hors service ${cur} → ${k.hs}`);nh++}
     if(rem){logP(p,'note',`Remarque d'inventaire : ${rem}`);nr++}});
   S.cfg.lastInv=TODAY;save();closeM();U.view='stock';render();toast(`Inventaire appliqué : ${nq} quantité${nq>1?'s':''}, ${nh} hors service, ${nr} remarque${nr>1?'s':''}`)}
-function openImp(){MD={k:'imp',step:0};drawImp()}
+function openImp(){MD={k:'imp',step:1};drawImp()}
 function drawImp(){
   const I=MD.imp;let body,foot;
   if(MD.step===0){
@@ -2608,7 +2656,8 @@ function openInv(){const R2=invRows(),tq=R2.reduce((n,r)=>n+r.p.qty,0),th=R2.red
   <div class="wel"><p style="margin:0">${R2.length} produits · ${tq} pièces · <b>${th} hors service</b> · ${tq-th} restantes</p>
   <button class="btn" data-act="invpdf"><span><b>${ic('dl')} Enregistrer en PDF</b><small>Crée un fichier PDF avec tout le matériel et le détail du hors service, et l'ouvre.</small></span></button>
   <button class="btn" data-act="invprint"><span><b>${ic('print')} Imprimer</b><small>Envoie la même feuille à l'imprimante.</small></span></button>
-  <button class="btn" data-act="invcsv"><span><b>${ic('dl')} Fichier Excel (CSV)</b><small>S'ouvre dans Excel : une ligne par produit.</small></span></button></div></div></div>`}
+  <button class="btn" data-act="invcsv"><span><b>${ic('dl')} Fichier Excel (CSV)</b><small>S'ouvre dans Excel : une ligne par produit.</small></span></button>
+  <button class="btn" data-act="invimp"><span><b>${ic('cam')} Importer une feuille remplie</b><small>Le scan ou la photo de la feuille remplie à la main : met à jour les quantités et le hors service.</small></span></button></div></div></div>`}
 function invCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const lines=[['Produit','Référence','Quantité totale','Hors service','Restant','Détail hors service','En état'].map(q).join(';')];
   for(const r of invRows())lines.push([q(r.p.name),q(r.p.ref||''),r.p.qty,r.hs,r.rest,q(r.hl.map(hsTxt).join(' / ')),''].join(';'));
@@ -2681,11 +2730,12 @@ VIEWS.set=()=>{const cals=S.cfg.cals;
 
 if(S&&S.cfg&&(S.cfg.logo||S.cfg.site)){delete S.cfg.logo;delete S.cfg.site}
 // taille de l'affichage : Auto (grossit sur grand écran) / Petit / Normal / Grand
+window.addEventListener('resize',()=>{if(MOB){clearTimeout(window.__tbz);window.__tbz=setTimeout(()=>{if(tabMode())render()},120)}});
 let ZF=1;function applyZoom(){const z=(S.ui&&S.ui.zoom)||'auto',w=window.innerWidth;let f=z==='s'?0.9:z==='n'?1:z==='l'?(MOB?1.1:1.15):(MOB?1:w>=1800?1.15:w>=1500?1.07:1);
   if(f!==ZF||document.documentElement.style.zoom!==String(f)){ZF=f;document.documentElement.style.zoom=f===1?'':String(f);if(MOB)setTimeout(()=>{if(typeof fabPlace==='function')fabPlace()},0)}}
 window.addEventListener('resize',()=>{const o=ZF;applyZoom();if(o!==ZF)render()});
-function render(){applyZoom();setTimeout(()=>{tgScroll();if($("#qcsug")){qcSuggest();qcGrow()}},0);
-  if(!VIEWS[U.view])U.view=MOB?'home':'dash';if(!MOB&&['home','qc','avenir'].includes(U.view))U.view='dash';
+function render(){applyZoom();tabMode();setTimeout(()=>{tgScroll();qcObs();if($("#qcsug")){qcSuggest();qcGrow()}},0);
+  if(!VIEWS[U.view])U.view=MOB?'home':'dash';if(MOB&&U.view==='dash')U.view='home';if(!MOB&&['home','qc','avenir'].includes(U.view))U.view='dash';
   {const t=iso(new Date());if(t!==TODAY){if(U.date===TODAY)U.date=t;TODAY=t;PC.clear()}}
   SH=shortages();
   document.querySelector('.win').className='win'+(S.theme==='auto'?'':' t-'+S.theme);
@@ -3493,7 +3543,7 @@ function invHome(){const cats=[...new Set(S.products.map(p=>p.cat).filter(Boolea
     <p class="h">Compte ce qui est à l'entrepôt, produit par produit${MOB?'':' (au clavier : le chiffre puis Entrée)'}. Le matériel parti sur un chantier est déduit tout seul.</p>
     <button class="btn pri big" data-act="minvgo" data-v="">${ic('box')}Tout le stock · ${S.products.length} produit${S.products.length>1?'s':''}</button>
     ${cats.length?`<p class="h" style="margin:12px 0 6px">Ou une catégorie :</p><div class="mcats">${cats.map(c=>`<button class="btn" data-act="minvgo" data-v="${esc(c)}">${esc(c)} <small>${S.products.filter(p=>p.cat===c).length}</small></button>`).join('')}</div>`:''}
-    ${MOB?'':`<div class="invpap"><span class="seti">${ic('dl')}</span><div><b>Sur papier</b><small>Imprime la feuille, remplis-la dans l'entrepôt, puis scanne-la : l'appli lit les chiffres.</small></div><button class="btn" data-act="invopen">Feuille papier</button></div>`}</section>`;
+    ${MOB?'':`<div class="invpap"><span class="seti">${ic('dl')}</span><div><b>Sur papier</b><small>Imprime la feuille, remplis-la dans l'entrepôt, puis scanne-la : l'appli lit les chiffres.</small></div><span class="invpapb"><button class="btn" data-act="invopen">${ic('print')}Feuille à imprimer</button><button class="btn pri" data-act="invimp">${ic('cam')}Importer la feuille remplie</button></span></div>`}</section>`;
   const hi=`<section class="card invhist"><h3>${ic('print')}Historique des inventaires</h3>${invSync()}${invHist()}</section>`;
   return `<div class="minvh">${nw}${hi}</div>`}
 function invSummary(D){const L=D.list.map(pid=>{const p=byId(pid);if(!p)return null;const e=invExp(pid),t=invTot(D,pid);return{p,e,t,c:t?t.all:undefined,d:t?t.all-e:null}}).filter(Boolean);
@@ -3740,7 +3790,7 @@ const A={
   addp:()=>openP(null),openp:b=>openP(b.dataset.id),openev:b=>openR(b.dataset.id),newev:()=>openE(null),
   palclose:(b,e)=>{},palgo:b=>{const r=PAL.res[+b.dataset.i];closePal();if(r)r.act()},
   pal:()=>openPal(),
-  invopen:()=>openInv(),invpdf:()=>{closeM();printInv('pdf')},invprint:()=>{closeM();printInv('print')},
+  invopen:()=>openInv(),invimp:()=>{closeM();MD={k:'imp',step:'inv',inv:{rows:null,errs:[]}};drawImp()},invpdf:()=>{closeM();printInv('pdf')},invprint:()=>{closeM();printInv('print')},
   invcsv:async()=>{const c=invCSV(),name=`Inventaire-${TODAY}.csv`;if(!API||!API.saveFile){toast('Ferme complètement l\'app et relance Lancer.bat pour activer l\'export Excel');return}
     try{const f=await API.saveFile({name,content:c,ext:'csv',label:'Fichier Excel (CSV)',open:true});if(f){closeM();toast('Fichier Excel enregistré et ouvert')}}catch(e){toast('Export impossible : '+String(e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,'').replace(/No handler registered.*/,'ferme complètement l\'app et relance Lancer.bat'))}},
   occday:b=>{U.date=b.dataset.d;setView('stock')},
